@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Different uses of 'will'</title>
+<style>
+:root{--ink:#252839;--muted:#606679;--paper:#fffdf8;--ground:#f4f1e9;--blue:#284ed8;--pale:#edf1ff;--yellow:#ffe66d;--line:#d8dce8;--green:#21623d;--red:#a12c3c}*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:920px;margin:auto;padding:28px 20px 70px}header{background:var(--yellow);padding:30px;border-radius:20px;margin-bottom:24px}h1{font-size:clamp(28px,5vw,44px);line-height:1.15;letter-spacing:-1px;margin:0}h2{font-size:24px;line-height:1.3;margin:0 0 10px;display:flex;align-items:center;gap:12px}.number{background:var(--ink);color:#fff;border-radius:9px;min-width:42px;height:42px;display:grid;place-items:center;font-size:23px}h3{font-size:18px;margin:14px 0 6px}.setup{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:0 0 24px}.setup label{font-weight:650}.setup input{width:220px;max-width:100%}.progress{margin-left:auto;font-size:15px;color:var(--muted)}section{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px;margin:24px 0}.instruction{margin:0 0 20px;color:var(--muted)}.example,.bank{background:var(--pale);padding:13px 16px;border-radius:10px;margin-bottom:18px}.bank{font-size:16px}.item{padding:18px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}.prompt{margin:0 0 9px}.qnum{font-weight:750;color:var(--blue)}.context{display:block;color:var(--muted);font-size:15px;margin-top:3px}input,select,textarea,button{font:inherit}input[type=text],select,textarea{width:100%;border:2px solid #aeb8d2;border-radius:9px;padding:10px 12px;color:var(--ink);background:#fff;min-height:48px}textarea{resize:vertical;min-height:88px}select{font-size:16px}button{border:0;border-radius:10px;background:var(--blue);color:#fff;cursor:pointer;padding:11px 18px;font-weight:700;touch-action:manipulation}.secondary{background:var(--pale);color:var(--blue)}button:hover{filter:brightness(.93)}:focus-visible{outline:3px solid #b07516;outline-offset:3px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.section-status{min-height:26px;font-weight:650;margin:10px 0 0;color:var(--blue)}.options{display:grid;gap:8px}.option{display:flex;gap:10px;align-items:flex-start;background:#f4f5fb;border:2px solid transparent;border-radius:9px;padding:9px 12px;cursor:pointer}.option:has(input:checked){border-color:var(--blue);background:var(--pale)}input[type=radio]{accent-color:var(--blue);margin-top:7px;flex:none}.feedback{font-size:15px;line-height:1.5;margin:9px 0 0}.feedback:empty{display:none}.correct .feedback{color:var(--green)}.wrong .feedback{color:var(--red)}.correct select,.correct input[type=text]{border-color:var(--green)}.wrong select,.wrong input[type=text]{border-color:var(--red)}.empty .feedback{color:#765014}.reading{margin:0 0 16px;padding:14px 16px;border-radius:10px;background:var(--pale)}.reading p{margin:6px 0}.finish{background:var(--yellow);padding:24px;border-radius:20px;margin-top:24px}.finish .actions{margin-top:0}.copy-status{font-weight:650;margin:10px 0 0}.saved{font-size:14px;color:var(--muted);margin:14px 0 0}.manual{margin-top:14px}.manual textarea{min-height:220px}.review{color:var(--muted);font-size:15px}a{color:var(--blue)}@media(max-width:600px){main{padding:16px 12px 40px}header,section,.finish{padding:20px 17px;border-radius:16px}h2{font-size:21px}.setup{gap:10px}.setup input{width:100%}.progress{margin-left:0;width:100%}button{padding:11px 14px}}@media print{body{background:#fff}header{background:#fff;padding:0}.setup,.actions,.finish,.saved{display:none}section{break-inside:avoid}.feedback{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Different uses of ‘will’</h1></header>
+<div class="setup"><label for="student-name">Your name</label><input id="student-name" type="text" autocomplete="name" maxlength="100"><div class="progress" id="progress" role="status" aria-live="polite"></div></div>
+<noscript><p>JavaScript is needed for checking and copying results. Open this file in a browser with JavaScript enabled.</p></noscript>
+<div id="tasks"></div>
+<div class="finish"><div class="actions"><button id="check-all" type="button">Check all answers</button><button id="copy-results" type="button">Copy Results</button></div><p id="overall" class="section-status" role="status" aria-live="polite"></p><p id="copy-status" class="copy-status" role="status" aria-live="polite"></p><div id="manual" class="manual" hidden><label for="report">Select and copy your results:</label><textarea id="report" readonly></textarea></div></div>
+<p id="saved" class="saved">Your work is saved in this browser.</p>
+</main>
+<script id="task-data" type="application/json">
+[
+ {"title":"What does the speaker mean?","type":"select","instruction":"Read the context and the sentence in bold. Choose the main use of will. Each use appears once. The option order stays the same in every dropdown.","options":["a guess about now","refusal or something failing to work","an offer or a promise","a prediction about the future","a request","typical repeated behaviour","a decision made now"],"items":[
+  {"prompt":"The doorbell rings. You are expecting a food delivery. <b>“That’ll be the delivery driver.”</b>","answer":"a guess about now","note":"The speaker guesses who is at the door now, using what they know."},
+  {"prompt":"Your friend is worried you might cancel again. <b>“I’ll be there at six. You have my word.”</b>","answer":"an offer or a promise","note":"You have my word makes this a promise: the speaker commits to arriving."},
+  {"prompt":"You describe your dad’s usual Sunday routine. <b>“He’ll spend hours in the garden, then fall asleep in his chair.”</b>","answer":"typical repeated behaviour","note":"This describes a familiar routine, rather than one particular future Sunday."},
+  {"prompt":"You need information from a colleague. <b>“Will you email me the address before lunch, please?”</b>","answer":"a request","note":"The speaker asks another person to do something."},
+  {"prompt":"You discuss life in twenty years. <b>“I think more people will work from home.”</b>","answer":"a prediction about the future","note":"The speaker expresses a belief about what is likely to happen."},
+  {"prompt":"You have pressed the button several times. <b>“The printer won’t switch on.”</b>","answer":"refusal or something failing to work","note":"The printer is failing to work now. This is not a prediction about tomorrow."},
+  {"prompt":"You have just discovered there are no eggs. <b>“Oh, I’ll make toast instead.”</b>","answer":"a decision made now","note":"Oh and instead show a new decision in response to the situation."}
+ ]},
+ {"title":"Choose the reply that fits","type":"choice","instruction":"Choose the reply that achieves the purpose in the instruction. Read the whole situation: the direction of help and the speaker’s intention matter.","items":[
+  {"prompt":"Your colleague is struggling to finish a report. <b>Offer practical help.</b>","options":["Will you finish my report as well?","I’ll check the figures while you write the conclusion.","I won’t touch your report."],"answer":"I’ll check the figures while you write the conclusion.","note":"I’ll check offers to do a specific part of the work."},
+  {"prompt":"You missed a class. <b>Ask a friend to send you their notes tonight.</b>","options":["I’ll send you my notes tonight.","You’ll probably send me your notes tonight.","Will you send me your notes tonight, please?"],"answer":"Will you send me your notes tonight, please?","note":"Will you…? is a request. The first reply offers notes in the opposite direction."},
+  {"prompt":"A friend says a photo is private. <b>Make a clear promise to protect their privacy.</b>","options":["I promise I won’t share it with anyone.","I think you won’t share my photos.","Will you share it with the group?"],"answer":"I promise I won’t share it with anyone.","note":"The speaker makes a personal commitment not to share the photo."},
+  {"prompt":"Your neighbour regularly makes noise late at night. <b>Describe that annoying habit.</b>","options":["I’ll ask him to be quieter tonight.","He’ll start playing music just as I’m going to bed, night after night.","Will you ask him about tomorrow’s party?"],"answer":"He’ll start playing music just as I’m going to bed, night after night.","note":"Night after night makes the repeated behaviour clear."},
+  {"prompt":"Someone knocks. Your sister texted that she was nearly at your house. <b>Say who you think is at the door now.</b>","options":["That’ll be my sister. She said she was nearly here.","My sister will visit us next summer.","Will you invite my sister?"],"answer":"That’ll be my sister. She said she was nearly here.","note":"That’ll be… expresses an assumption about the present situation."},
+  {"prompt":"A colleague asks why you cannot print their ticket. <b>Explain that the machine is failing to work.</b>","options":["I won’t print tickets for anyone again.","Will you print my ticket?","The printer won’t connect to my laptop, even after a restart."],"answer":"The printer won’t connect to my laptop, even after a restart.","note":"The machine is not working. I won’t print… would express the person’s refusal."}
+ ]},
+ {"title":"Complete the sentences","type":"gap","instruction":"Type will or won’t plus one verb from the box. Use each verb once. Do not repeat the subject. Example: I ___ you with that. → will help.","bank":["forget","have","arrive","carry","be","complain","start"],"items":[
+  {"prompt":"That bag looks heavy. I ___ it for you.","answer":"will carry","note":"I will carry it is an offer of help."},
+  {"prompt":"The doorbell is ringing. That ___ our taxi driver; he texted that he was outside.","answer":"will be","note":"That will be… is a guess about who is there now."},
+  {"prompt":"I ___ your birthday this time. I promise.","answer":"won’t forget","note":"Won’t forget gives the promised negative action."},
+  {"prompt":"My car ___, although I’ve tried three times.","answer":"won’t start","note":"Won’t start describes something failing to work."},
+  {"prompt":"No chicken left? All right, I ___ the vegetable soup instead.","answer":"will have","note":"The speaker makes a decision at the moment of speaking."},
+  {"prompt":"I’m sure the parcel ___ before noon tomorrow.","answer":"will arrive","note":"The speaker predicts a future arrival."},
+  {"prompt":"That’s typical of Ben. He ___ about even the smallest problem.","answer":"will complain","note":"Typical of Ben shows that this describes his usual behaviour."}
+ ]},
+ {"title":"Correct the grammar","type":"repair","instruction":"Rewrite the whole sentence correctly. Keep the meaning and the other words. Contractions and full forms are both accepted. Example: I will to call. → I will call.","items":[
+  {"prompt":"She wills call you tomorrow.","answer":"She will call you tomorrow.","note":"Will has the same form with every subject; do not add -s."},
+  {"prompt":"Will you to help me with this bag?","answer":"Will you help me with this bag?","note":"Use the base verb after will, without to."},
+  {"prompt":"I don’t will lend him my laptop again.","answer":"I won’t lend him my laptop again.","note":"Use will not / won’t for the negative, without don’t."},
+  {"prompt":"I promise I will not to tell anyone.","answer":"I promise I won’t tell anyone.","note":"After will not, use the base verb: tell."},
+  {"prompt":"If it will rain, we’ll stay inside.","answer":"If it rains, we’ll stay inside.","note":"For this future condition, use the present simple in the if-clause."},
+  {"prompt":"He will can help us tomorrow.","answer":"He will be able to help us tomorrow.","note":"Do not put can after will. Use will be able to."}
+ ]},
+ {"title":"Complete one conversation","type":"reading","instruction":"Three friends are preparing for a camping trip. Choose the missing reply in each gap. Use each reply once. Every dropdown contains the same complete list in the same order.","options":["I’ll carry it for you.","That’ll be Noah. He said he was five minutes away.","He’ll leave everything until the last minute.","I promise I won’t forget it this time.","My car won’t start. I’ve tried it three times.","I think the weather will improve by lunchtime.","I’ll get some at the supermarket.","Will you bring a torch, please?"],"items":[
+  {"prompt":"<b>Nina:</b> The forecast says rain in the morning. Do you think it will rain all day?<br><b>Leo:</b> [1]","answer":"I think the weather will improve by lunchtime.","note":"Leo gives his prediction about the weather later in the day."},
+  {"prompt":"<b>Nina:</b> We’ve got the food, but I’ve just noticed there are no paper cups.<br><b>Leo:</b> [2]","answer":"I’ll get some at the supermarket.","note":"Leo makes a decision in response to a problem he has just heard about."},
+  {"prompt":"<b>Nina:</b> Thanks. Can you see this box? It’s too heavy for me.<br><b>Leo:</b> [3]","answer":"I’ll carry it for you.","note":"Leo offers help with the heavy box."},
+  {"prompt":"<b>Leo:</b> It’ll be dark when we get back. Nina, [4]<br><b>Nina:</b> Yes, of course.","answer":"Will you bring a torch, please?","note":"Leo asks Nina to bring something useful for the trip."},
+  {"prompt":"<b>Leo:</b> You left the torch at home last time. Can I rely on you?<br><b>Nina:</b> [5]","answer":"I promise I won’t forget it this time.","note":"Nina promises not to repeat her earlier mistake."},
+  {"prompt":"<b>Nina:</b> What’s Noah usually like before a trip?<br><b>Leo:</b> [6]","answer":"He’ll leave everything until the last minute.","note":"The question usually like asks about typical behaviour."},
+  {"prompt":"<i>Someone knocks.</i><br><b>Nina:</b> [7]<br><b>Leo:</b> I’ll open the door.","answer":"That’ll be Noah. He said he was five minutes away.","note":"Nina guesses who is at the door now, based on Noah’s message."},
+  {"prompt":"<b>Noah:</b> Hi! Sorry, I had to get a taxi. [8]<br><b>Leo:</b> That’s frustrating. Let’s sort it out after the trip.","answer":"My car won’t start. I’ve tried it three times.","note":"Won’t start explains that the car is failing to work."}
+ ]},
+ {"title":"Finish the sentence starters","type":"writing","instruction":"Complete every part of each starter with your own ideas. Write the whole sentence, not just the missing words. Keep the reason, condition or second action. This task is for your teacher to review; it is not included in the automatic score.","example":"I think online shopping will probably become more popular because it saves time.","items":[
+  {"prompt":"I think … will probably … because …"},
+  {"prompt":"I wasn’t going to …, but I’ll … because …"},
+  {"prompt":"If you’re having trouble with …, I’ll …"},
+  {"prompt":"I promise I won’t … again, even if …"},
+  {"prompt":"Will you … while I …?"},
+  {"prompt":"My … will spend hours … whenever …"},
+  {"prompt":"I’ve tried …, but … won’t …, so …"},
+  {"prompt":"That’ll be … at the door because …"}
+ ]}
+]
+</script>
+<script>
+(()=>{
+'use strict';
+const tasks=JSON.parse(document.getElementById('task-data').textContent);
+const KEY='different-uses-of-will-v1';
+const total=tasks.filter(t=>t.type!=='writing').reduce((n,t)=>n+t.items.length,0);
+const $=id=>document.getElementById(id);
+const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=s=>String(s).replace(/<br\s*\/?\s*>/gi,' ').replace(/<[^>]*>/g,'');
+function normalise(s){return String(s).normalize('NFKC').toLowerCase().replace(/[‘’]/g,"'").replace(/\bwon't\b/g,'will not').replace(/\b(i|you|he|she|it|we|they|that|there)'ll\b/g,'$1 will').replace(/^'ll\b/,'will').replace(/[.,!?;:“”"']/g,'').replace(/\s+/g,' ').trim();}
+const fresh=()=>tasks.map(t=>({answers:t.items.map(()=>''),checked:t.items.map(()=>false)}));
+let state=fresh(),name='',history=[],storage=true;
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved){name=typeof saved.name==='string'?saved.name.slice(0,100):'';if(Array.isArray(saved.state)&&saved.state.length===tasks.length)state=saved.state.map((s,e)=>({answers:tasks[e].items.map((_,i)=>typeof s?.answers?.[i]==='string'?s.answers[i].slice(0,3000):''),checked:tasks[e].items.map((_,i)=>Boolean(s?.checked?.[i]))}));if(Array.isArray(saved.history))history=saved.history.filter(h=>h&&Number.isInteger(h.e)&&Number.isInteger(h.i)&&tasks[h.e]?.items[h.i]?.answer&&typeof h.answer==='string').map(h=>({e:h.e,i:h.i,answer:h.answer.slice(0,3000)}));}}catch{storage=false;}
+$('student-name').value=name;
+function save(){try{localStorage.setItem(KEY,JSON.stringify({name,state,history}));}catch{storage=false;}$('saved').textContent=storage?'Your work is saved in this browser.':'Your work is kept while this page remains open.';}
+const answered=(e,i)=>Boolean(state[e].answers[i].trim());
+const correct=(e,i)=>normalise(state[e].answers[i])===normalise(tasks[e].items[i].answer);
+function itemFeedback(e,i){
+ const row=$(`item-${e}-${i}`),out=$(`feedback-${e}-${i}`),control=row.querySelector('select,input[type=text]');row.classList.remove('correct','wrong','empty');if(control)control.removeAttribute('aria-invalid');
+ if(!state[e].checked[i]){out.textContent='';return;}
+ const item=tasks[e].items[i];
+ if(!answered(e,i)){row.classList.add('empty');out.textContent='Unanswered. Answer: '+item.answer+' '+item.note;return;}
+ const ok=correct(e,i);row.classList.add(ok?'correct':'wrong');if(control&&!ok)control.setAttribute('aria-invalid','true');out.textContent=(ok?'Correct. ':'Your answer: '+state[e].answers[i]+'. Answer: '+item.answer+'. ')+item.note;
+}
+function sectionSummary(e){
+ const t=tasks[e],s=state[e],done=s.answers.filter(a=>a.trim()).length;
+ if(t.type==='writing')return `${done} / ${t.items.length} responses written. Teacher review; not scored.`;
+ const checked=s.checked.filter(Boolean).length,score=t.items.filter((_,i)=>s.checked[i]&&correct(e,i)).length;
+ return `${score} / ${t.items.length} correct · ${checked} checked · ${t.items.length-done} unanswered`;
+}
+function update(){
+ let done=0,checked=0,score=0;tasks.forEach((t,e)=>{if(t.type==='writing')return;t.items.forEach((_,i)=>{if(answered(e,i))done++;if(state[e].checked[i]){checked++;if(correct(e,i))score++;}});});
+ $('progress').textContent=`${done} / ${total} answered · ${checked} checked`;
+ $('overall').textContent=`${score} / ${total} correct (checked answers only). Task 6 is for teacher review.`;
+ tasks.forEach((_,e)=>$('status-'+e).textContent=sectionSummary(e));save();
+}
+function clearCopy(){ $('copy-status').textContent='';$('manual').hidden=true; }
+function check(e){
+ if(tasks[e].type==='writing')return;
+ tasks[e].items.forEach((_,i)=>{if(answered(e,i)&&!correct(e,i)&&!history.some(h=>h.e===e&&h.i===i&&h.answer===state[e].answers[i]))history.push({e,i,answer:state[e].answers[i]});state[e].checked[i]=true;itemFeedback(e,i);});clearCopy();update();
+}
+function render(){
+ $('tasks').innerHTML=tasks.map((t,e)=>`<section id="task-${e}" aria-labelledby="heading-${e}"><h2 id="heading-${e}"><span class="number" aria-hidden="true">${e+1}</span>${escape(t.title)}</h2><p class="instruction">${escape(t.instruction)}</p>${t.bank?`<div class="bank"><b>Verb box:</b> ${t.bank.map(escape).join(' · ')}</div>`:''}${t.example?`<div class="example"><b>Example:</b> ${escape(t.example)}</div>`:''}<div class="items">${t.items.map((it,i)=>{
+ const id=`q-${e}-${i}`,attrs=`data-e="${e}" data-i="${i}"`,label=`<span class="qnum">${i+1}.</span> ${it.prompt}`;let body='';
+ if(t.type==='select'||t.type==='reading')body=`<label class="prompt" for="${id}">${label}</label><select id="${id}" ${attrs} aria-describedby="feedback-${e}-${i}"><option value="">Choose…</option>${t.options.map(o=>`<option value="${escape(o)}" ${state[e].answers[i]===o?'selected':''}>${escape(o)}</option>`).join('')}</select>`;
+ else if(t.type==='choice')body=`<fieldset style="border:0;margin:0;padding:0;min-width:0"><legend class="prompt">${label}</legend><div class="options">${it.options.map(o=>`<label class="option"><input type="radio" name="${id}" value="${escape(o)}" ${attrs} ${state[e].answers[i]===o?'checked':''} aria-describedby="feedback-${e}-${i}"><span>${escape(o)}</span></label>`).join('')}</div></fieldset>`;
+ else if(t.type==='writing')body=`<label class="prompt" for="${id}">${label}</label><textarea id="${id}" ${attrs} maxlength="3000" placeholder="Write your complete sentence here">${escape(state[e].answers[i])}</textarea>`;
+ else body=`<label class="prompt" for="${id}">${label}</label><input type="text" id="${id}" ${attrs} value="${escape(state[e].answers[i])}" maxlength="500" autocomplete="off" spellcheck="false" placeholder="${t.type==='repair'?'Write the corrected sentence':'Type the missing words'}" aria-describedby="feedback-${e}-${i}">`;
+ return `<div class="item" id="item-${e}-${i}">${body}<p class="feedback" id="feedback-${e}-${i}" aria-live="polite"></p></div>`;
+ }).join('')}</div><div class="actions">${t.type!=='writing'?`<button type="button" data-action="check" data-e="${e}">Check answers</button>`:''}<button type="button" class="secondary" data-action="retry" data-e="${e}">Try again</button></div><p class="section-status ${t.type==='writing'?'review':''}" id="status-${e}" role="status" aria-live="polite"></p></section>`).join('');
+ tasks.forEach((t,e)=>{if(t.type!=='writing')t.items.forEach((_,i)=>itemFeedback(e,i));});update();
+}
+function changed(e,i,value){state[e].answers[i]=value;state[e].checked[i]=false;if(tasks[e].type!=='writing')itemFeedback(e,i);clearCopy();update();}
+document.addEventListener('input',event=>{const t=event.target;if(t.id==='student-name'){name=t.value;clearCopy();save();return;}if(t.matches('input[type=text][data-e],textarea[data-e]'))changed(+t.dataset.e,+t.dataset.i,t.value);});
+document.addEventListener('change',event=>{const t=event.target;if(t.matches('select[data-e],input[type=radio][data-e]'))changed(+t.dataset.e,+t.dataset.i,t.value);});
+function report(){
+ const lines=["Different uses of 'will'",'Name: '+(name.trim()||'not given'),'Date: '+new Date().toLocaleString('en-GB'),''];let earned=0;
+ tasks.forEach((t,e)=>{lines.push(`Task ${e+1} — ${t.title}: ${sectionSummary(e)}`);if(t.type!=='writing')t.items.forEach((_,i)=>{if(state[e].checked[i]&&correct(e,i))earned++;});});
+ lines.push(`Total: ${earned} / ${total} correct (checked answers only; Task 6 is not scored).`,'','ANSWERS');
+ tasks.forEach((t,e)=>{lines.push('',`Task ${e+1} — ${t.title}`);t.items.forEach((it,i)=>{const a=state[e].answers[i].trim(),status=t.type==='writing'?(a?'teacher review':'unanswered') :!a?'unanswered':!state[e].checked[i]?'unchecked':correct(e,i)?'correct':'incorrect';lines.push(`${i+1}. ${plain(it.prompt)}`,`My answer: ${a||'(unanswered)'} [${status}]`);if(t.type!=='writing'&&state[e].checked[i]&&!correct(e,i))lines.push('Correct answer: '+it.answer);});});
+ lines.push('','MISTAKES FROM CHECKED ATTEMPTS (including mistakes later corrected)');
+ if(!history.length)lines.push('(no incorrect attempts recorded)');
+ history.forEach(h=>{const status=state[h.e].checked[h.i]&&correct(h.e,h.i)?'fixed on retry':'not yet corrected and checked';lines.push(`Task ${h.e+1}, item ${h.i+1}: ${plain(tasks[h.e].items[h.i].prompt)}`,`Chosen answer: ${h.answer}`,`Correct answer: ${tasks[h.e].items[h.i].answer} [${status}]`);});return lines.join('\n');
+}
+async function copyResults(){
+ const value=report();let copied=false;
+ try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(value);copied=true;}}catch{}
+ if(!copied){$('manual').hidden=false;$('report').value=value;$('report').focus();$('report').select();try{copied=document.execCommand('copy');}catch{}}
+ if(copied){$('manual').hidden=true;$('copy-results').focus();$('copy-status').textContent='Copied. Paste your results into the chat.';}else $('copy-status').textContent='Automatic copying is unavailable. Select the text below and copy it manually.';
+}
+document.addEventListener('click',event=>{const b=event.target.closest('button');if(!b)return;if(b.id==='check-all'){tasks.forEach((_,e)=>check(e));return;}if(b.id==='copy-results'){copyResults();return;}if(!b.dataset.action)return;const e=+b.dataset.e;if(b.dataset.action==='check'){check(e);return;}if(b.dataset.action==='retry'){state[e]={answers:tasks[e].items.map(()=>''),checked:tasks[e].items.map(()=>false)};clearCopy();render();document.querySelector(`#task-${e} select,#task-${e} input,#task-${e} textarea`).focus();}});
+render();
+})();
+</script>
+</body>
+</html>
