@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.3 Vocabulary development — Homework</title><style>
+:root{color-scheme:light;--ink:#262626;--blue:#284ed8;--paper:#fffcf5;--yellow:#ffe66d;--line:#d5cdbb;--soft:#edf1ff;--green:#146343;--red:#a02f2a}
+*{box-sizing:border-box}
+body{margin:0;background:#f4efe4;color:var(--ink);font:1rem/1.55 Arial,sans-serif}
+main{width:min(960px,100%);margin:auto;padding:2rem clamp(1rem,4vw,2.4rem) 4rem}
+header{background:var(--yellow);padding:clamp(1.35rem,5vw,3rem);border:2px solid var(--ink);border-radius:1.15rem;box-shadow:5px 5px var(--ink)}
+h1{font-size:clamp(1.85rem,5vw,3.2rem);line-height:1.08;margin:0;color:#1738b1}
+h2{font-size:1.4rem;line-height:1.25;margin:0 0 .7rem}
+h3{font-size:1.27rem;margin:0 0 .7rem}
+section,.results{margin-top:1.25rem;padding:clamp(.95rem,3vw,1.6rem);background:var(--paper);border:1px solid var(--line);border-radius:1rem}
+.results{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1rem}
+.results p{margin:0;flex:1 1 17rem}
+nav{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.25rem}
+a{color:var(--blue)}nav a{padding:.32rem .62rem;background:var(--soft);border-radius:.5rem;font-size:.86rem}
+.eyebrow{display:block;color:#554b3b;font-size:.82rem;font-weight:bold;margin-bottom:.3rem}
+.badge{display:inline-grid;place-items:center;min-width:2.1rem;height:2rem;padding:0 .4rem;border-radius:.45rem;background:var(--ink);color:white;margin-right:.45rem;font-size:1rem;vertical-align:.12em}
+.bank,.inset{background:var(--soft);border-radius:.65rem;padding:.75rem 1rem}
+.bank{display:flex;flex-wrap:wrap;gap:.35rem .85rem;margin:.75rem 0 1rem}
+.bank span{white-space:normal}
+.example{margin:.65rem 0 1rem}.example span{display:block;font-weight:bold;color:#23438f}
+ol,ul{padding-inline-start:1.45rem}ol li,ul li{padding-left:.2rem;margin:.6rem 0}
+input[type=text],textarea{font:inherit;background:#fff;color:inherit;border:1.5px solid #7283ba;border-radius:.45rem;width:100%;padding:.4rem .6rem}
+input[type=text]{min-height:2.5rem} label.stacked input{margin-top:.35rem}
+input.inline{width:min(100%,var(--width,12.25rem));margin:.2rem .1em;vertical-align:baseline}
+:focus-visible{outline:3px solid #1738b1;outline-offset:3px}
+[data-status=right] input{border-color:var(--green)}[data-status=wrong] input{border-color:var(--red)}
+.feedback{display:block;font-size:.88rem;margin:.13rem 0 .3rem}
+[data-status=right] .feedback{color:var(--green)}[data-status=wrong] .feedback{color:var(--red)}[data-status=blank] .feedback{color:#705314}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;margin-top:1.05rem}
+button{color:#fff;background:var(--blue);border:1px solid transparent;border-radius:.55rem;padding:.55rem .82rem;min-height:2.55rem;font:600 .94rem Arial,sans-serif;cursor:pointer}
+button.secondary{color:var(--blue);background:#fff;border-color:#aab8e7}
+button:hover{filter:brightness(.92)}
+audio{display:block;width:min(100%,34rem);margin:.55rem 0}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{border-bottom:1px solid #d5d9e8;padding:.35rem .33rem;text-align:center}th[scope=row]{text-align:left}
+.article{margin-top:.95rem;background:#fff;border:1px solid #d9deee;border-top:5px solid var(--blue);padding:clamp(.76rem,3vw,1.2rem);border-radius:.68rem}
+.article li{margin:.74rem 0}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:.8rem;margin-top:.7rem}
+figure{margin:0}.photo-grid img{display:block;width:100%;aspect-ratio:220/201;object-fit:cover;border-radius:.55rem}
+figcaption{margin-top:.3rem}
+fieldset{padding:.52rem .7rem .62rem;border:1px solid #ddd7c8;border-radius:.55rem;margin:.55rem 0;min-width:0}
+legend{font-weight:bold;padding:0 .4rem}.choices{display:flex;flex-wrap:wrap;gap:.25rem .95rem}
+.choices label,.self-row label{display:inline-flex;align-items:center;gap:.35rem;min-height:2rem;cursor:pointer}
+input[type=radio]{accent-color:var(--blue);width:1.15rem;height:1.15rem;margin:0}
+.self-row+.self-row{margin-top:.65rem}
+textarea{margin-top:.6rem;min-height:13rem;flex:1 0 100%}
+[hidden]{display:none!important}
+
+.part{margin:.45rem 0}
+:where(input,select){max-width:100%}
+select{font:inherit;background:#fff;color:inherit;border:1.5px solid #7283ba;border-radius:.45rem;padding:.4rem .55rem;min-height:2.5rem}
+[data-status=right] select{border-color:var(--green)}[data-status=wrong] select{border-color:var(--red)}
+.pair-list li{padding:.42rem .5rem;border-bottom:1px solid var(--line)}
+.match-grid,.headings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.65rem}
+.match-grid label{display:grid;gap:.22rem;padding:.55rem .65rem;background:#fff;border:1px solid var(--line);border-radius:.5rem}
+.headings-grid > div{background:var(--soft);border-radius:.7rem;padding:.7rem .85rem}
+.headings-grid ol,.headings-grid ul{margin:.25rem 0;padding-inline-start:1.25rem}
+.headings-grid ul{list-style:none;padding-inline-start:0}
+.headings-grid li{margin:.2rem 0}
+label.inline-gap{display:inline}
+[data-item]>.feedback:empty{display:none}
+.article p{margin:.45rem 0}
+</style></head>
+<body><main id="homework"><header><h1>1.3 Vocabulary development — Homework</h1></header>
+<nav aria-label="Workbook exercises"><a href="#task1">1 Conversations</a><a href="#task2">2 Article</a><a href="#task3">3 Verb phrases</a><a href="#task4">4 Free-time activities</a><a href="#task5">5 Noun phrases</a></nav>
+<section id="task1" data-title="Conversations">
+<span class="eyebrow">Vocabulary · Nouns and verbs with the same form</span>
+<h2><span class="badge">1</span>Complete the conversations with the words in the box. Use the correct form of the same word for each conversation.</h2>
+<div class="bank"><span>dream</span><span>experience</span><span><s>photograph</s></span><span>plan</span><span>post</span><span>promise</span><span>text</span></div>
+<p class="example">1. <b>A</b> Do you take many <strong>photographs</strong>?<br><b>B</b> No, I only <strong>photograph</strong> things that interest me.</p><ol start="2" class="pair-list">
+<li><div class="part"><b>A</b> <label data-item="1-2a">Who do you tell first if you have a bad <input class="inline" type="text" autocomplete="off" aria-label="Exercise 1, item 2a">?</label></div><div class="part"><b>B</b> <label data-item="1-2b">If I <input class="inline" type="text" autocomplete="off" aria-label="Exercise 1, item 2b"> something awful, I always tell my best friend.</label></div></li>
+<li><div class="part"><b>A</b> <label data-item="1-3a">Do you make a <input class="inline" type="text" autocomplete="off" aria-label="Exercise 1, item 3a"> for the week every Monday morning?</label></div><div class="part"><b>B</b> <label data-item="1-3b">Yes, I <input class="inline" type="text" autocomplete="off" aria-label="Exercise 1, item 3b"> exactly what I’m going to do.</label></div></li>
+<li><div class="part"><b>A</b> <label data-item="1-4a">Do you often have the same <input class="inline" type="text" autocomplete="off" aria-label="Exercise 1, item 4a"> every night?</label></div><div class="part"><b>B</b> <label data-item="1-4b">Yes, I <input class="inline" type="text" autocomplete="off" aria-label="Exercise 1, item 4b"> that I am falling into a dark hole.</label></div></li>
+<li><div class="part"><b>A</b> <label data-item="1-5a">Do you usually call your friends or do you write a <input class="inline" type="text" autocomplete="off" aria-label="Exercise 1, item 5a">?</label></div><div class="part"><b>B</b> <label data-item="1-5b">I always <input class="inline" type="text" autocomplete="off" aria-label="Exercise 1, item 5b"> them before we go out.</label></div></li>
+<li><div class="part"><b>A</b> <label data-item="1-6a">Do you always think hard before you make a <input class="inline" type="text" autocomplete="off" aria-label="Exercise 1, item 6a">?</label></div><div class="part"><b>B</b> <label data-item="1-6b">No. I often <input class="inline" type="text" autocomplete="off" aria-label="Exercise 1, item 6b"> to phone my parents and then I forget.</label></div></li>
+<li><div class="part"><b>A</b> <label data-item="1-7a">Do you often write <input class="inline" type="text" autocomplete="off" aria-label="Exercise 1, item 7a"> on Facebook?</label></div><div class="part"><b>B</b> <label data-item="1-7b">No, but I often <input class="inline" type="text" autocomplete="off" aria-label="Exercise 1, item 7b"> music videos.</label></div></li>
+</ol>
+<div class="actions"></div></section>
+<section id="task2" data-title="Mobile phones">
+<h2><span class="badge">2</span>Complete the article with the correct form of some of the words in exercise 1.</h2>
+<article class="article"><p>Mobile phones can do more things today than ever before. Of course, you can use them to make calls and write <sup>1</sup> <strong>texts</strong>, but they are also great for taking <sup>2</sup> 
+<label data-item="2-2"><input class="inline" type="text" autocomplete="off" aria-label="Exercise 2, item 2">.</label>
+ A phone camera is better than a digital camera because it is always with you. You don’t usually <sup>3</sup> 
+<label data-item="2-3"><input class="inline" type="text" autocomplete="off" aria-label="Exercise 2, item 3"> to photograph something when you leave home,</label>
+ but if you see something interesting or have an unusual <sup>4</sup> 
+<label data-item="2-4"><input class="inline" type="text" autocomplete="off" aria-label="Exercise 2, item 4">,</label>
+ you can take out your phone and <sup>5</sup> 
+<label data-item="2-5"><input class="inline" type="text" autocomplete="off" aria-label="Exercise 2, item 5"> it.</label>
+ Today, you can also have more fun with your photos. In the past, you put a photo on your computer, and you hardly ever had a look at it again. But now, you can go on Facebook and <sup>6</sup> 
+<label data-item="2-6"><input class="inline" type="text" autocomplete="off" aria-label="Exercise 2, item 6"> your photos on your profile.</label>
+ You can also publish them on a blog. With all of this new technology, we can do things that people didn’t <sup>7</sup> 
+<label data-item="2-7"><input class="inline" type="text" autocomplete="off" aria-label="Exercise 2, item 7"> of in the past.</label>
+</p></article>
+<div class="actions"></div></section>
+<section id="task3" data-title="Daily-life verb phrases">
+<span class="eyebrow">Vocabulary review</span>
+<h2><span class="badge">3</span>Complete the table with the phrases in the box.</h2>
+<p class="inset"><b>Study tip</b> When you come across new verb phrases, record them under the verb in your notebooks. This will make it easier for you to learn them.</p>
+<p>Add each phrase to the table by choosing its verb.</p><p class="example">Example <strong>have a family meal</strong></p><div class="match-grid">
+<label data-item="3-1">a good time <select aria-label="Exercise 3, item 1"><option value="">Choose…</option><option>make</option><option>stay</option><option>do</option><option>chat</option><option>have</option><option>spend</option><option>go</option><option>eat</option></select></label>
+<label data-item="3-2">a lie-in <select aria-label="Exercise 3, item 2"><option value="">Choose…</option><option>make</option><option>stay</option><option>do</option><option>chat</option><option>have</option><option>spend</option><option>go</option><option>eat</option></select></label>
+<label data-item="3-3">a to-do list <select aria-label="Exercise 3, item 3"><option value="">Choose…</option><option>make</option><option>stay</option><option>do</option><option>chat</option><option>have</option><option>spend</option><option>go</option><option>eat</option></select></label>
+<label data-item="3-4">an early night <select aria-label="Exercise 3, item 4"><option value="">Choose…</option><option>make</option><option>stay</option><option>do</option><option>chat</option><option>have</option><option>spend</option><option>go</option><option>eat</option></select></label>
+<label data-item="3-5">fun <select aria-label="Exercise 3, item 5"><option value="">Choose…</option><option>make</option><option>stay</option><option>do</option><option>chat</option><option>have</option><option>spend</option><option>go</option><option>eat</option></select></label>
+<label data-item="3-6">future plans <select aria-label="Exercise 3, item 6"><option value="">Choose…</option><option>make</option><option>stay</option><option>do</option><option>chat</option><option>have</option><option>spend</option><option>go</option><option>eat</option></select></label>
+<label data-item="3-7">healthy food <select aria-label="Exercise 3, item 7"><option value="">Choose…</option><option>make</option><option>stay</option><option>do</option><option>chat</option><option>have</option><option>spend</option><option>go</option><option>eat</option></select></label>
+<label data-item="3-8">homework <select aria-label="Exercise 3, item 8"><option value="">Choose…</option><option>make</option><option>stay</option><option>do</option><option>chat</option><option>have</option><option>spend</option><option>go</option><option>eat</option></select></label>
+<label data-item="3-9">housework <select aria-label="Exercise 3, item 9"><option value="">Choose…</option><option>make</option><option>stay</option><option>do</option><option>chat</option><option>have</option><option>spend</option><option>go</option><option>eat</option></select></label>
+<label data-item="3-10">in <select aria-label="Exercise 3, item 10"><option value="">Choose…</option><option>make</option><option>stay</option><option>do</option><option>chat</option><option>have</option><option>spend</option><option>go</option><option>eat</option></select></label>
+<label data-item="3-11">on a trip <select aria-label="Exercise 3, item 11"><option value="">Choose…</option><option>make</option><option>stay</option><option>do</option><option>chat</option><option>have</option><option>spend</option><option>go</option><option>eat</option></select></label>
+<label data-item="3-12">shopping <select aria-label="Exercise 3, item 12"><option value="">Choose…</option><option>make</option><option>stay</option><option>do</option><option>chat</option><option>have</option><option>spend</option><option>go</option><option>eat</option></select></label>
+<label data-item="3-13">some exercise <select aria-label="Exercise 3, item 13"><option value="">Choose…</option><option>make</option><option>stay</option><option>do</option><option>chat</option><option>have</option><option>spend</option><option>go</option><option>eat</option></select></label>
+<label data-item="3-14">some work <select aria-label="Exercise 3, item 14"><option value="">Choose…</option><option>make</option><option>stay</option><option>do</option><option>chat</option><option>have</option><option>spend</option><option>go</option><option>eat</option></select></label>
+<label data-item="3-15">the shopping <select aria-label="Exercise 3, item 15"><option value="">Choose…</option><option>make</option><option>stay</option><option>do</option><option>chat</option><option>have</option><option>spend</option><option>go</option><option>eat</option></select></label>
+<label data-item="3-16">time with relatives <select aria-label="Exercise 3, item 16"><option value="">Choose…</option><option>make</option><option>stay</option><option>do</option><option>chat</option><option>have</option><option>spend</option><option>go</option><option>eat</option></select></label>
+<label data-item="3-17">to bed late <select aria-label="Exercise 3, item 17"><option value="">Choose…</option><option>make</option><option>stay</option><option>do</option><option>chat</option><option>have</option><option>spend</option><option>go</option><option>eat</option></select></label>
+<label data-item="3-18">with friends online <select aria-label="Exercise 3, item 18"><option value="">Choose…</option><option>make</option><option>stay</option><option>do</option><option>chat</option><option>have</option><option>spend</option><option>go</option><option>eat</option></select></label>
+</div>
+<div class="actions"></div></section>
+<section id="task4" data-title="Free-time activity headings">
+<h2><span class="badge">4</span>Complete the table with the headings in the box.</h2>
+<div class="bank"><span>do</span><span>go</span><span>play</span></div>
+<div class="headings-grid">
+<div><div data-item="4-1">1. <select aria-label="Exercise 4, item 1"><option value="">Choose…</option><option>do</option><option>go</option><option>play</option></select></div>
+<ul aria-label="Phrases in column 1"><li>camping</li><li>clubbing</li><li>for a walk</li><li>on Facebook</li><li>out for coffee/a meal</li><li>running</li><li>swimming</li><li>to the gym</li></ul></div>
+<div><div data-item="4-2">2. <select aria-label="Exercise 4, item 2"><option value="">Choose…</option><option>do</option><option>go</option><option>play</option></select></div>
+<ul aria-label="Phrases in column 2"><li>cards</li><li>chess</li><li>computer games</li><li>football</li><li>golf</li><li>basketball</li></ul></div>
+<div><div data-item="4-3">3. <select aria-label="Exercise 4, item 3"><option value="">Choose…</option><option>do</option><option>go</option><option>play</option></select></div>
+<ul aria-label="Phrases in column 3"><li>aerobics</li><li>exercise</li><li>karate</li><li>yoga</li></ul></div>
+</div>
+<div class="actions"></div></section>
+<section id="task5" data-title="Noun phrase headings">
+<h2><span class="badge">5</span>Complete the table with the correct headings.</h2>
+<div class="headings-grid">
+<div><div data-item="5-1">1. <input class="inline" type="text" autocomplete="off" aria-label="Exercise 5, item 1"></div>
+<ul aria-label="Phrases in column 1"><li>a look</li><li>an experience</li><li>a dream</li></ul></div>
+<div><div data-item="5-2">2. <input class="inline" type="text" autocomplete="off" aria-label="Exercise 5, item 2"></div>
+<ul aria-label="Phrases in column 2"><li>a photograph</li></ul></div>
+<div><div data-item="5-3">3. <input class="inline" type="text" autocomplete="off" aria-label="Exercise 5, item 3"></div>
+<ul aria-label="Phrases in column 3"><li>a film</li><li>a record</li><li>a promise</li></ul></div>
+</div>
+<div class="actions"></div></section>
+
+<section aria-labelledby="self"><h2 id="self">I can …</h2><div id="self-check"></div></section>
+<div class="results" role="region" aria-label="Homework results">
+<p id="total" aria-live="polite"></p><button type="button" id="copy">Copy results</button>
+<span id="copy-status" role="status"></span><textarea id="export" readonly hidden aria-label="Results to copy"></textarea>
+</div></main><script>
+const keys = {"1": {"2a": {"answers": ["experience"], "question": "Who do you tell first if you have a bad ___?"}, "2b": {"answers": ["experience"], "question": "If I ___ something awful, I always tell my best friend."}, "3a": {"answers": ["plan"], "question": "Do you make a ___ for the week every Monday morning?"}, "3b": {"answers": ["plan"], "question": "Yes, I ___ exactly what I’m going to do."}, "4a": {"answers": ["dream"], "question": "Do you often have the same ___ every night?"}, "4b": {"answers": ["dream"], "question": "Yes, I ___ that I am falling into a dark hole."}, "5a": {"answers": ["text"], "question": "Do you usually call your friends or do you write a ___?"}, "5b": {"answers": ["text"], "question": "I always ___ them before we go out."}, "6a": {"answers": ["promise"], "question": "Do you always think hard before you make a ___?"}, "6b": {"answers": ["promise"], "question": "No. I often ___ to phone my parents and then I forget."}, "7a": {"answers": ["posts"], "question": "Do you often write ___ on Facebook?"}, "7b": {"answers": ["post"], "question": "No, but I often ___ music videos."}}, "2": {"2": {"answers": ["photographs"], "question": "___."}, "3": {"answers": ["plan"], "question": "___ to photograph something when you leave home,"}, "4": {"answers": ["experience"], "question": "___,"}, "5": {"answers": ["photograph"], "question": "___ it."}, "6": {"answers": ["post"], "question": "___ your photos on your profile."}, "7": {"answers": ["dream"], "question": "___ of in the past."}}, "3": {"1": {"answers": ["have"], "question": "a good time ___"}, "2": {"answers": ["have"], "question": "a lie-in ___"}, "3": {"answers": ["make"], "question": "a to-do list ___"}, "4": {"answers": ["have"], "question": "an early night ___"}, "5": {"answers": ["have"], "question": "fun ___"}, "6": {"answers": ["make"], "question": "future plans ___"}, "7": {"answers": ["eat"], "question": "healthy food ___"}, "8": {"answers": ["do"], "question": "homework ___"}, "9": {"answers": ["do"], "question": "housework ___"}, "10": {"answers": ["stay"], "question": "in ___"}, "11": {"answers": ["go"], "question": "on a trip ___"}, "12": {"answers": ["go"], "question": "shopping ___"}, "13": {"answers": ["do"], "question": "some exercise ___"}, "14": {"answers": ["do"], "question": "some work ___"}, "15": {"answers": ["do"], "question": "the shopping ___"}, "16": {"answers": ["spend"], "question": "time with relatives ___"}, "17": {"answers": ["go"], "question": "to bed late ___"}, "18": {"answers": ["chat"], "question": "with friends online ___"}}, "4": {"1": {"answers": ["go"], "question": "camping, clubbing, for a walk, on Facebook, out for coffee/a meal, running, swimming, to the gym"}, "2": {"answers": ["play"], "question": "cards, chess, computer games, football, golf, basketball"}, "3": {"answers": ["do"], "question": "aerobics, exercise, karate, yoga"}}, "5": {"1": {"answers": ["have"], "question": "a look, an experience, a dream"}, "2": {"answers": ["take"], "question": "a photograph"}, "3": {"answers": ["make"], "question": "a film, a record, a promise"}}};
+const selfStatements = ['understand and use nouns and verbs with the same form.'];
+const selfOptions = ['Very well', 'Quite well', 'More practice'];
+const tasks = new Map(Array.from(document.querySelectorAll('section[data-title]'), section => [Number(section.id.slice(4)), { section, items: [] }]));
+const total = document.querySelector('#total');
+const exportBox = document.querySelector('#export');
+const copyStatus = document.querySelector('#copy-status');
+
+function element(tag, value = '', className = '') {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  node.className = className;
+  return node;
+}
+
+function register(task, index, field, inputs, answers, question) {
+  const feedback = element('span', '', 'feedback');
+  feedback.id = `feedback-${task}-${index}`;
+  field.append(feedback);
+  inputs.forEach(input => input.setAttribute('aria-describedby', feedback.id));
+  const read = inputs[0].type === 'radio'
+    ? () => inputs.find(input => input.checked)?.value || ''
+    : () => inputs[0].value.trim();
+  const item = { index, field, inputs, answers, question, feedback, read, status: 'unchecked' };
+  const entry = tasks.get(task);
+  entry.items.push(item);
+  inputs.forEach(input => input.addEventListener('input', () => {
+    paint(item, 'unchecked');
+    updateSummary();
+  }));
+}
+
+function radioOptions(group, options, container) {
+  return options.map(option => {
+    const label = element('label');
+    const radio = element('input');
+    radio.type = 'radio';
+    radio.name = group;
+    radio.value = option;
+    label.append(radio, document.createTextNode(option));
+    container.append(label);
+    return radio;
+  });
+}
+
+function normalized(value) {
+  return value.toLowerCase().replace(/[‘’]/g, "'").replace(/\bdon't\b/g, 'do not')
+    .replace(/[.,!?]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function paint(item, status) {
+  item.status = status;
+  item.field.dataset.status = status;
+  item.feedback.textContent = {
+    unchecked: '', right: 'Correct.', wrong: `Correct answer: ${item.answers[0]}`, blank: 'Unanswered.'
+  }[status];
+  item.inputs.forEach(input => input.setAttribute('aria-invalid', String(status === 'wrong')));
+}
+
+function check(task) {
+  task.items.forEach(item => {
+    const value = normalized(item.read());
+    const matches = item.answers.some(answer => normalized(answer) === value);
+    paint(item, value === '' ? 'blank' : matches ? 'right' : 'wrong');
+  });
+  updateSummary();
+}
+
+function reset(task) {
+  for (const item of task.items) {
+    for (const input of item.inputs) {
+      input.value = '';
+    }
+    paint(item, 'unchecked');
+  }
+  task.items[0].inputs[0].focus();
+  updateSummary();
+}
+
+function stats(task) {
+  const right = task.items.filter(item => item.status === 'right').length;
+  const empty = task.items.filter(item => !item.read()).length;
+  const unchecked = task.items.filter(item => item.read() && item.status === 'unchecked').length;
+  const count = task.items.length;
+  return { right, count, empty, unchecked };
+}
+
+function formatStats({ right, count, empty, unchecked }) {
+  return `${right}/${count} correct · ${empty} unanswered · ${unchecked} entered but unchecked`;
+}
+
+function totals() {
+  const sum = { right: 0, count: 0, empty: 0, unchecked: 0 };
+  for (const task of tasks.values()) {
+    const result = stats(task);
+    for (const key of Object.keys(sum)) sum[key] += result[key];
+  }
+  return sum;
+}
+
+function updateSummary() {
+  for (const task of tasks.values()) task.score.textContent = formatStats(stats(task));
+  total.textContent = `Total · ${formatStats(totals())}`;
+  exportBox.hidden = true;
+  copyStatus.textContent = '';
+}
+
+function report() {
+  const lines = ['1.3 Vocabulary development — Homework', `Total · ${formatStats(totals())}`];
+  for (const [number, task] of tasks) {
+    lines.push('', `Exercise ${number} · ${task.section.dataset.title} · ${formatStats(stats(task))}`);
+    for (const item of task.items) {
+      if (item.status === 'wrong') lines.push(`  ${item.index}. ${item.question} | Your answer: ${item.read()} | Correct answer: ${item.answers[0]}`);
+      else if (!item.read()) lines.push(`  ${item.index}. Unanswered`);
+      else if (item.status === 'unchecked') lines.push(`  ${item.index}. Unchecked | Your answer: ${item.read()}`);
+    }
+  }
+  const ratings = selfStatements.map((prompt, index) => {
+    const value = document.querySelector(`input[name="self-${index}"]:checked`)?.value;
+    return value ? `  I can ${prompt} · ${value}` : '';
+  }).filter(Boolean);
+  if (ratings.length) lines.push('', 'Self-assessment', ...ratings);
+  return lines.join('\n');
+}
+
+
+for (const field of document.querySelectorAll('[data-item]')) {
+  const [number, item] = field.dataset.item.split('-');
+  const {answers, question} = keys[number][item];
+  register(Number(number), item, field, [field.querySelector('input,select')], answers, question);
+}
+
+  selfStatements.forEach((prompt, index) => {
+    const group = element('fieldset', '', 'self-row');
+    const options = element('div', '', 'choices');
+    group.append(element('legend', prompt), options);
+    radioOptions(`self-${index}`, selfOptions, options).forEach(input => input.addEventListener('change', updateSummary));
+    document.querySelector('#self-check').append(group);
+  });
+
+  for (const task of tasks.values()) {
+    const checkButton = element('button', 'Check answers');
+    const resetButton = element('button', 'Try again', 'secondary');
+    checkButton.type = resetButton.type = 'button';
+    checkButton.addEventListener('click', () => check(task));
+    resetButton.addEventListener('click', () => reset(task));
+    task.score = element('span', '', 'feedback');
+    task.score.setAttribute('aria-live', 'polite');
+    task.section.querySelector('.actions').append(checkButton, resetButton, task.score);
+  }
+
+  document.querySelector('#copy').addEventListener('click', async () => {
+    const value = report();
+    try {
+      await navigator.clipboard.writeText(value);
+      copyStatus.textContent = 'Results copied.';
+    } catch {
+      exportBox.hidden = false;
+      exportBox.value = value;
+      exportBox.focus();
+      exportBox.select();
+      copyStatus.textContent = 'Select and copy the results below.';
+    }
+  });
+  updateSummary();
+</script></body></html>
