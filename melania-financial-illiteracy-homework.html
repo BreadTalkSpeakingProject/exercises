@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial Illiteracy</title>
+<style>
+:root{color-scheme:light;--ink:#172e2b;--muted:#52645f;--green:#146252;--line:#d7e2db;--cream:#f4f4ec;--red:#992e37}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header,main,footer{max-width:960px;margin:auto;padding:26px 28px}header{padding-top:48px;padding-bottom:8px}h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.13;letter-spacing:-.04em;margin:0}h2{font-size:1.4rem;line-height:1.3;margin:0 0 12px}h3{font-size:1.05rem;margin:0 0 8px}p{margin:8px 0 16px}.intro{margin-bottom:28px}.intro p{max-width:760px}.muted,.instructions{color:var(--muted)}nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}nav a{padding:7px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--green);background:#fff}a{color:var(--green)}section.task,.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 24px}section{scroll-margin-top:16px}.score{font-size:.92rem;color:var(--muted);margin:12px 0 0}.overall{border-left:4px solid var(--green);padding:12px 16px;background:#e6eee7;border-radius:0 10px 10px 0}.overall p{margin:0}ol.questions{padding:0;list-style:none;counter-reset:item}.question{counter-increment:item;padding:22px 0;border-top:1px solid var(--line)}.prompt{display:block;font-weight:550;margin:0 0 12px}.prompt:before{content:counter(item) ". ";color:var(--green);font-weight:750}.question:first-child{margin-top:22px}.context{background:#f2f5ef;border-radius:10px;padding:16px 18px;font-size:.98rem}.question select,.answer-input,textarea{width:100%;border:1.5px solid #879e95;border-radius:9px;background:#fff;color:var(--ink);font:inherit;padding:12px;min-height:48px}select{max-width:440px}.answer-input{max-width:490px}button{font:inherit;font-weight:650;border:1.5px solid var(--green);border-radius:9px;padding:10px 17px;min-height:46px;cursor:pointer;background:var(--green);color:white}button.secondary{color:var(--green);background:white}button:hover{filter:brightness(.94)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #d88a21;outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.feedback{margin:10px 0 0;padding:10px 12px;border-radius:8px;font-size:.95rem}.feedback:empty{display:none}.correct .feedback{background:#e5f4e9;color:#1b573a}.incorrect .feedback{background:#fff0ee;color:#8c2630}.unanswered .feedback{background:#fff5da;color:#70500d}.correct select,.correct .answer-input{border-color:#24824b}.incorrect select,.incorrect .answer-input{border-color:var(--red)}fieldset{border:0;padding:0;margin:0;min-width:0}legend.prompt{width:100%}.choices{display:grid;gap:8px}.choice{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border:1px solid var(--line);border-radius:9px;cursor:pointer}.choice input{margin-top:7px;accent-color:var(--green);flex:none}.choice:has(input:checked){background:#edf4ee;border-color:var(--green)}.hint{font-size:.9rem;color:var(--muted);margin:6px 0 10px}.bank{border:1px dashed #b5c6b8;background:#fafbf7;padding:13px 15px;border-radius:9px;margin:15px 0}.bank p{margin:0}.checklist label{display:block;margin:10px 0}.checklist input{accent-color:var(--green);width:18px;height:18px;vertical-align:middle}.results-box{margin-top:18px}.results-box textarea{min-height:260px;font:14px/1.5 ui-monospace,monospace}.optional-label{font-size:.85em;color:var(--muted);font-weight:400}footer{font-size:.85rem;color:var(--muted);padding-top:0;padding-bottom:40px}details summary{cursor:pointer;color:var(--green)}.word-count{font-size:.9rem;color:var(--muted)}[hidden]{display:none!important}@media(max-width:600px){header,main,footer{padding-left:16px;padding-right:16px}header{padding-top:30px}.task,section.task,.panel{padding:20px 17px;border-radius:13px}body{font-size:16px}button{flex:1}select,.answer-input{max-width:100%}.question{padding:20px 0}h2{font-size:1.25rem}}@media print{body{background:white}header,main{max-width:none}button,nav,.results-box{display:none}section.task,.panel{break-inside:avoid;border-radius:0}.feedback{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><h1>Financial Illiteracy</h1></header>
+<main>
+<div class="intro">
+<p>Melania, practise the language from your December 4 lesson in new situations. Work from meaning to context, then try using the expressions yourself. Allow about 30–40 minutes.</p>
+<p class="muted">Complete each task, then select <strong>Check answers</strong>. Feedback will show the answer and explain it. <strong>Try again</strong> clears only that task. Capitalisation and extra spaces do not affect typed answers.</p>
+<nav aria-label="Homework tasks"><a href="#task1">1 · Money</a><a href="#task2">2 · Tactics</a><a href="#task3">3 · Expressions</a><a href="#task4">4 · Meaning</a><a href="#task5">5 · Repairs</a><a href="#writing">Optional writing</a></nav>
+<div class="overall" aria-live="polite" aria-atomic="true"><p id="overall"></p></div>
+<p class="hint" id="save-status">Your answers are saved in this browser when local storage is available. Nothing is submitted online.</p>
+</div>
+<div id="tasks"></div>
+<section class="panel" id="writing" aria-labelledby="writing-title">
+<h2 id="writing-title">6. A message to a friend <span class="optional-label">· optional</span></h2>
+<p>Your friend wants to buy headphones after seeing an online offer. The page shows “Only 2 left”, hundreds of positive reviews and a preselected paid protection plan. Payment takes one click, and the price is displayed as several small installments.</p>
+<p>Write a message of <strong>70–100 words</strong>. Explain two tactics you notice, describe one possible money consequence, and suggest one way to pause before buying. Use at least <strong>two financial terms</strong> and <strong>two expressions about shopping psychology</strong> from the homework.</p>
+<label for="writing-answer"><strong>Your message</strong></label>
+<textarea id="writing-answer" rows="7" placeholder="Hi! Before you buy those headphones, …"></textarea>
+<p id="word-count" class="word-count" aria-live="polite">0 words · suggested length: 70–100</p>
+<details><summary>Self-review checklist</summary><div class="checklist"><label><input type="checkbox" id="review1"> I explained two tactics using details from the offer.</label><label><input type="checkbox" id="review2"> I described a possible consequence and suggested a way to pause.</label><label><input type="checkbox" id="review3"> I used two financial terms and two shopping expressions naturally.</label><label><input type="checkbox" id="review4"> I checked the complete phrases and sentence grammar.</label></div><p class="hint">This is an open task: there is no single correct answer. It is included in copied results for teacher feedback and is not part of the automatic score.</p></details>
+</section>
+<section class="panel" aria-labelledby="results-title"><h2 id="results-title">Your results</h2><p>Copy your scores, any errors and your optional message to share with your teacher. Unchecked answers and unanswered questions are listed separately.</p><button id="copy-results" type="button">Copy Results</button><p id="copy-status" role="status"></p><div id="results-box" class="results-box" hidden><label for="results-text">Results text — you can select and copy it manually</label><textarea id="results-text" readonly spellcheck="false"></textarea></div></section>
+</main>
+<footer>Based on the <a href="https://miro.com/app/board/uXjVEQHU2Hk=/?moveToWidget=3458764691268607324&amp;cot=14" target="_blank" rel="noopener noreferrer">December 4 Miro lesson</a>. All practice situations are new. Works offline; only the source link needs an internet connection.</footer>
+<noscript><p>This homework needs JavaScript enabled for its exercises and self-check.</p></noscript>
+<script>
+'use strict';
+const tasks = [
+{id:'task1',title:'1. Money in everyday life',instructions:'Choose the financial term that fits each situation. Use each option once. Read the whole sentence before choosing.',type:'select',bank:['interest','broke','down payment','finance','401(k)','installments','credit score','drown in debt','budget','take out a loan'],items:[
+{q:'Maya checks a number in her credit report that lenders may use when deciding whether to lend to her. This number is her ___.',a:'credit score',why:'A credit score indicates creditworthiness; it is not the amount of money in a bank account.'},
+{q:'The course costs $360. Instead of paying it all today, Leo makes six monthly payments of $60. He pays in ___.',a:'installments',why:'Installments are parts of a total amount paid at different times.'},
+{q:'Each payday, Jo plans how much she can spend on food, travel and leisure. She knows how to ___.',a:'budget',why:'To budget is to plan how much money you will spend.'},
+{q:'At his new US job, Omar joins an employer-sponsored retirement savings plan called a ___.',a:'401(k)',why:'A 401(k), also written 401k in the lesson, is a US employer-sponsored retirement savings plan.'},
+{q:'“I have no money left until Friday. I’m ___,” Ben says to a friend.',a:'broke',why:'Broke means having no money. It is informal, so it fits a conversation with a friend.'},
+{q:'The flat costs $200,000. Priya pays $20,000 at the time of purchase and borrows the rest. The $20,000 is a ___.',a:'down payment',why:'A down payment is an initial payment covering part of the purchase price.'},
+{q:'A bank charges Noor an extra amount for borrowing money. That extra charge is called ___.',a:'interest',why:'Interest is charged on borrowing. The word can also refer to money earned on savings.'},
+{q:'Sam cannot pay the full price of a work van today. The dealer lets him ___ it: buy it using borrowed money and repay the cost over time.',a:'finance',why:'Finance takes the purchase directly as its object: finance a van.'},
+{q:'Debt repayments already exceed what Ella can manage. If she keeps borrowing, she could completely ___.',a:'drown in debt',why:'Drown in debt means have more debt than you can manage; it is stronger than simply owe money.'},
+{q:'To cover a repair, Kim decides to ___ from a bank and repay the borrowed amount over a year.',a:'take out a loan',why:'Take out a loan means formally borrow money. Here, from a bank follows the whole expression.'}
+]},
+{id:'task2',title:'2. Spot the shopping tactic',instructions:'Identify the main tactic in each example. Each example highlights one mechanism. Use each option once.',type:'select',bank:['default choices','frictionless paying','social proof','scarcity','framing'],items:[
+{q:'Two pages show the same annual fee. One puts “Less than $1 a day” in large type and the annual total in tiny type. The presentation changes how cheap it feels.',a:'framing',why:'Framing changes the way information is presented, influencing how we perceive the same price.'},
+{q:'“Only one room available for these dates.” The message makes a traveller feel they need to book immediately.',a:'scarcity',why:'Limited availability creates urgency and a fear of losing the opportunity.'},
+{q:'An online shop stores your payment details so the next purchase needs only one click, with no extra checkout steps.',a:'frictionless paying',why:'Removing payment steps makes buying quick and leaves less time to reconsider.'},
+{q:'A delivery subscription is already selected in the basket. The customer keeps it because changing the selection takes effort.',a:'default choices',why:'A default is a preselected option that people may keep without actively choosing it.'},
+{q:'“8,000 shoppers recommend this coat.” The page uses other people’s approval to make the coat feel like a safe choice.',a:'social proof',why:'Social proof draws on other people’s recommendations or behaviour.'}
+]},
+{id:'task3',title:'3. Inside the shopping decision',instructions:'Complete each sentence with an expression. The options already have the form needed. Use each option once.',type:'select',bank:['second thoughts','tap into','fall prey to','sweeten the deal','kick in','miss out','play down','nudge shoppers into'],items:[
+{q:'The discount was not enough to convince Jo, so the seller offered a free case to ___.',a:'sweeten the deal',why:'Sweeten the deal means make an offer more attractive.'},
+{q:'The site says the price rises at midnight. It makes people worry that they will ___ on a bargain.',a:'miss out',why:'Miss out on something means lose an opportunity to benefit from it.'},
+{q:'Brands can ___ our desire to belong by showing products used by people we admire.',a:'tap into',why:'Tap into means make use of something, here a desire or feeling.'},
+{q:'After checking her bank balance, Nina began to have ___ about the purchase she had planned.',a:'second thoughts',why:'Have second thoughts means begin to doubt or reconsider a decision.'},
+{q:'A free-delivery message can ___ adding something they had not intended to buy.',a:'nudge shoppers into',why:'Nudge someone into doing something means gently encourage that action.'},
+{q:'The advert mentions tiny weekly payments to ___ the seriousness of the debt.',a:'play down',why:'Play something down means make it seem less important or serious.'},
+{q:'One-click checkout can complete a sale before a customer’s doubts have time to ___.',a:'kick in',why:'Kick in means start to take effect.'},
+{q:'Even shoppers who know about pressure tactics can ___ them when they are tired or distracted.',a:'fall prey to',why:'Fall prey to means become a victim of something harmful or deceptive.'}
+]},
+{id:'task4',title:'4. Read between the lines',instructions:'Choose the interpretation that matches the whole message. Focus on meaning, not whether you agree with the shopper.',type:'radio',items:[
+{q:'“I’m broke this week, but I don’t owe anyone money.” What does the speaker mean?',options:['My debt is too large to manage.','I have no money available at the moment.','My credit score has fallen.'],a:'I have no money available at the moment.',why:'Being broke describes having no money. It does not necessarily mean being in debt.'},
+{q:'“The extra bag would sweeten the deal, but it wouldn’t reduce the interest.” What would change?',options:['The offer would include an additional benefit.','The borrowing charge would disappear.','The shopper would stop needing a loan.'],a:'The offer would include an additional benefit.',why:'An extra item can make the offer more attractive without changing borrowing costs.'},
+{q:'“I had second thoughts before my payment went through.” What happened?',options:['I was automatically charged for a subscription.','I decided there was no reason to reconsider.','I began to question the purchase before paying.'],a:'I began to question the purchase before paying.',why:'Second thoughts are doubts about an earlier decision; they are not a second payment.'},
+{q:'“The app plays down the debt by showing installments instead of the total amount owed.” What is the criticism?',options:['The app displays other shoppers’ recommendations.','The presentation makes the borrowing seem less serious.','The app tells customers that stock is limited.'],a:'The presentation makes the borrowing seem less serious.',why:'Play down refers to reducing the apparent importance or seriousness of something.'}
+]},
+{id:'task5',title:'5. Repair the message',instructions:'Replace only the bold part with the correct expression from the lesson. Type the replacement, not the whole sentence. Keep the meaning in the clue.',type:'text',items:[
+{q:'The café paid for its new oven with borrowed money. It decided to <b>finance a loan</b> from the bank.',plain:'The café paid for its new oven with borrowed money. It decided to [finance a loan] from the bank.',a:'take out a loan',variants:['take a loan out'],why:'Take out a loan is the borrowing expression. Finance is followed by the thing purchased: finance an oven.'},
+{q:'I will pay the total over eight months in eight equal <b>interests</b>.',a:'installments',variants:['instalments'],why:'Installments are the separate payments. Both American installments and British instalments are accepted.'},
+{q:'Milo’s repayments are more than he can manage. He is <b>drowning on debt</b>.',a:'drowning in debt',why:'The expression is drown in debt; after is, use drowning in debt.'},
+{q:'The retailer hopes to <b>nudge customers to</b> buying a second item by offering a free gift.',a:'nudge customers into',why:'Use nudge someone into + -ing: nudge customers into buying.'},
+{q:'Her employer offers a US retirement savings plan. She puts part of her pay into a <b>credit score</b>.',a:'401(k)',variants:['401k','401 (k)','401 k'],why:'A 401(k) is a retirement savings plan. A credit score is a number used when assessing creditworthiness.'}
+]}
+];
+const storageKey='melania-financial-illiteracy-dec4-v1';
+const state={};
+const $=id=>document.getElementById(id);
+function el(tag,props={},text){const e=document.createElement(tag);Object.assign(e,props);if(text!==undefined)e.textContent=text;return e;}
+function norm(v){return v.normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").trim().replace(/\s+/g,' ').replace(/[.!?]+$/,'');}
+function accepted(item,value){return [item.a,...(item.variants||[])].some(a=>norm(a)===norm(value));}
+function questionText(item){const temp=el('div');temp.innerHTML=item.plain||item.q;return temp.textContent;}
+function render(){tasks.forEach(task=>{
+state[task.id]=task.items.map(()=>({value:'',checked:false}));
+const section=el('section',{className:'task',id:task.id});section.setAttribute('aria-labelledby',task.id+'-title');section.append(el('h2',{id:task.id+'-title'},task.title),el('p',{className:'instructions'},task.instructions));
+const list=el('ol',{className:'questions'});
+task.items.forEach((item,i)=>{const id=task.id+'-q'+i;const li=el('li',{className:'question',id});let label;
+if(task.type==='radio'){
+const field=el('fieldset');label=el('legend',{className:'prompt'},item.q);field.append(label);const choices=el('div',{className:'choices'});
+item.options.forEach((option,j)=>{const lab=el('label',{className:'choice'});const input=el('input',{type:'radio',name:id,value:option,id:id+'-opt'+j});input.setAttribute('aria-describedby',id+'-feedback');input.addEventListener('change',()=>edit(task.id,i,input.value));lab.append(input,el('span',{},option));choices.append(lab);});field.append(choices);li.append(field);
+}else{
+label=el('label',{className:'prompt',htmlFor:id+'-answer'});label.innerHTML=item.q;li.append(label);
+let control;if(task.type==='select'){control=el('select',{id:id+'-answer'});control.append(el('option',{value:''},'Choose an answer…'));task.bank.forEach(v=>control.append(el('option',{value:v},v)));}else{control=el('input',{type:'text',id:id+'-answer',className:'answer-input',autocomplete:'off',spellcheck:false});}
+control.setAttribute('aria-describedby',id+'-feedback');control.addEventListener(task.type==='select'?'change':'input',()=>edit(task.id,i,control.value));li.append(control);
+}
+const fb=el('p',{id:id+'-feedback',className:'feedback'});li.append(fb);list.append(li);});
+section.append(list);const actions=el('div',{className:'actions'});const check=el('button',{type:'button'},'Check answers');check.addEventListener('click',()=>checkTask(task.id));const retry=el('button',{type:'button',className:'secondary'},'Try again');retry.addEventListener('click',()=>retryTask(task.id));actions.append(check,retry);section.append(actions);const score=el('p',{id:task.id+'-score',className:'score'});score.setAttribute('role','status');section.append(score);$('tasks').append(section);
+});}
+function edit(id,i,value){state[id][i]={value,checked:false};feedback(id,i);updateScores();save();refreshResults();}
+function feedback(id,i){const task=tasks.find(t=>t.id===id),s=state[id][i],item=task.items[i],row=$(id+'-q'+i),fb=$(id+'-q'+i+'-feedback');row.className='question';fb.textContent='';row.querySelectorAll('select,input').forEach(e=>e.removeAttribute('aria-invalid'));if(!s.checked)return;
+if(!s.value.trim()){row.classList.add('unanswered');fb.textContent='Unanswered. Answer: '+item.a+'. '+item.why;}
+else if(accepted(item,s.value)){row.classList.add('correct');fb.textContent='Correct. '+item.why;}
+else{row.classList.add('incorrect');fb.textContent='Not quite. Answer: '+item.a+'. '+item.why;row.querySelectorAll('select,input').forEach(e=>e.setAttribute('aria-invalid','true'));}}
+function stats(task){const rows=state[task.id];return {total:rows.length,correct:rows.filter((s,i)=>s.checked&&s.value.trim()&&accepted(task.items[i],s.value)).length,checked:rows.filter(s=>s.checked).length,unanswered:rows.filter(s=>!s.value.trim()).length,unchecked:rows.filter(s=>s.value.trim()&&!s.checked).length,wrong:rows.filter((s,i)=>s.checked&&s.value.trim()&&!accepted(task.items[i],s.value)).length};}
+function summary(s){return s.correct+' / '+s.total+' correct · '+s.wrong+' incorrect · '+s.checked+' checked · '+s.unanswered+' unanswered · '+s.unchecked+' answered but unchecked';}
+function updateScores(){const total={total:0,correct:0,checked:0,unanswered:0,unchecked:0,wrong:0};tasks.forEach(t=>{const s=stats(t);$(t.id+'-score').textContent=summary(s);Object.keys(total).forEach(k=>total[k]+=s[k]);});$('overall').textContent='Overall: '+summary(total);}
+function checkTask(id){state[id].forEach((s,i)=>{s.checked=true;feedback(id,i);});updateScores();save();refreshResults();}
+function retryTask(id){state[id].forEach((s,i)=>{s.value='';s.checked=false;const row=$(id+'-q'+i);row.querySelectorAll('select,input').forEach(c=>{if(c.type==='radio')c.checked=false;else c.value='';});feedback(id,i);});updateScores();save();refreshResults();$(id+'-q0').querySelector('select,input').focus();}
+function wordCount(){const v=$('writing-answer').value.trim(),n=v?v.split(/\s+/).length:0;$('word-count').textContent=n+' word'+(n===1?'':'s')+' · suggested length: 70–100';}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify({state,writing:$('writing-answer').value,review:[1,2,3,4].map(i=>$('review'+i).checked)}));}catch{$('save-status').textContent='Saving is unavailable here. Keep this page open or use Copy Results before closing it. Nothing is submitted online.';}}
+function restore(){try{const data=JSON.parse(localStorage.getItem(storageKey)||'null');if(!data)return;tasks.forEach(t=>t.items.forEach((item,i)=>{const saved=data.state?.[t.id]?.[i];if(!saved||typeof saved.value!=='string')return;if((t.bank||item.options)&&saved.value&&!((t.bank||item.options).includes(saved.value)))return;state[t.id][i]={value:saved.value,checked:saved.checked===true};const row=$(t.id+'-q'+i);row.querySelectorAll('select,input').forEach(c=>{if(c.type==='radio')c.checked=c.value===saved.value;else c.value=saved.value;});feedback(t.id,i);}));$('writing-answer').value=typeof data.writing==='string'?data.writing:'';[1,2,3,4].forEach((n,i)=>$('review'+n).checked=data.review?.[i]===true);}catch{$('save-status').textContent='Saving is unavailable here. Keep this page open or use Copy Results before closing it. Nothing is submitted online.';}}
+function results(){const lines=['Financial Illiteracy','Melania · December 4 lesson',''];tasks.forEach(t=>{lines.push(t.title+': '+summary(stats(t)));state[t.id].forEach((s,i)=>{const item=t.items[i],q=(i+1)+'. '+questionText(item);if(!s.value.trim()){lines.push('  UNANSWERED'+(s.checked?' (checked)':' (unchecked)')+': '+q,'  Student answer: [blank]');if(s.checked)lines.push('  Correct answer: '+item.a);}else if(!s.checked){lines.push('  UNCHECKED: '+q,'  Student answer: '+s.value);}else if(!accepted(item,s.value)){lines.push('  INCORRECT: '+q,'  Student answer: '+s.value,'  Correct answer: '+item.a);} });lines.push('');});lines.push($('overall').textContent,'','Optional writing (not automatically graded):',$('writing-answer').value.trim()||'[not completed]');return lines.join('\n');}
+function refreshResults(){if(!$('results-box').hidden){$('results-text').value=results();$('copy-status').textContent='Results updated below. Select Copy Results again to copy the latest version.';}}
+$('copy-results').addEventListener('click',async()=>{const text=results();$('results-text').value=text;$('results-box').hidden=false;try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(text);$('copy-status').textContent='Results copied. You can also select the text below.';}catch{$('copy-status').textContent='Automatic copying is unavailable. The results are selected below: use Copy or Ctrl/Cmd+C.';$('results-text').focus();$('results-text').select();}});
+$('writing-answer').addEventListener('input',()=>{wordCount();save();refreshResults();});[1,2,3,4].forEach(i=>$('review'+i).addEventListener('change',save));
+render();restore();updateScores();wordCount();
+</script>
+</body>
+</html>
