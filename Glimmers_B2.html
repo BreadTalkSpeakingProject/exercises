@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glimmers</title>
+<style>
+:root{color-scheme:light;--ink:#252d27;--muted:#4e6055;--paper:#fbf9f2;--card:#fffefb;--green:#23533e;--line:#d6ded2;--wash:#edf4e9;--bad:#962e23;--gold:#ffdf91}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+main{width:min(100% - 2rem,830px);margin:0 auto;padding:2.5rem 0 3rem}
+header{margin-bottom:1.75rem;border-bottom:1px solid var(--line);padding-bottom:1.25rem}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1{font:500 clamp(3rem,9vw,5.25rem)/1 Georgia,serif;color:var(--green)}
+h2{font:500 clamp(1.6rem,5vw,2.1rem)/1.15 Georgia,serif;color:var(--green)}
+h3{font-size:1.05rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,4vw,2rem);margin-bottom:1rem}
+a{color:var(--green);text-underline-offset:.2em}
+a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #347758;outline-offset:3px}
+.context{margin:.75rem 0}
+.note,.prompt{border-radius:.65rem;background:var(--wash);padding:.75rem 1rem;margin:.75rem 0}
+label{display:block;font-weight:600;margin-bottom:.3rem}
+textarea,select,input{font:inherit;color:var(--ink);background:white;border:1px solid #7d8f81;border-radius:.45rem;padding:.45rem .6rem;max-width:100%}
+textarea{width:100%;min-height:4rem;resize:vertical;display:block}
+#message{min-height:8rem}
+select{max-width:100%;width:min(100%,22rem);min-height:2.7rem}
+input{width:min(12rem,100%);min-height:2.7rem}
+ol{padding-left:1.5rem;margin:.75rem 0}
+li{padding-left:.2rem;margin-bottom:.8rem}
+li::marker{font-weight:700;color:var(--green)}
+details{margin:.75rem 0 0}
+summary{cursor:pointer;color:var(--green);font-weight:650;width:fit-content}
+details p{margin:.5rem 0 0}
+.student-item{margin:0 0 1.15rem}
+.actions{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-top:1rem}
+button{border:1px solid var(--green);border-radius:.5rem;background:var(--green);color:white;cursor:pointer;font:650 1rem/1.3 system-ui,sans-serif;padding:.6rem .9rem;min-height:2.75rem}
+button.secondary{color:var(--green);background:var(--card)}
+button:hover{filter:brightness(.93)}
+.feedback{margin:.3rem 0 0;font-size:.95rem;color:var(--muted)}
+.feedback[data-state=correct]{color:var(--green)}
+.feedback[data-state=wrong]{color:var(--bad)}
+.feedback:empty{display:none}
+.score{color:var(--muted);font-size:.95rem}
+.bank{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;list-style:none;margin:.65rem 0 1rem}
+.bank li{padding:.1rem .5rem;margin:0;background:var(--wash);border-radius:.35rem}
+.starter{display:inline-block;font-weight:750;color:var(--green);min-width:1.2em}
+footer{padding:.65rem .15rem;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Glimmers</h1></header>
+<section aria-labelledby="watch-title">
+<h2 id="watch-title">1. Watch and take notes</h2>
+<p>A <strong>trigger</strong> is something that brings on a strong emotional reaction, such as fear, anxiety or anger.</p>
+<p><a href="https://youtu.be/84eBa4AhwFU" target="_blank" rel="noopener noreferrer">Watch the video on YouTube (opens in a new tab)</a></p>
+<h3>Part 1 · Up to 1:27</h3>
+<p>Answer in your own words, then compare your ideas with the key.</p>
+<div id="listening-one"></div>
+<h3>Part 2 · From 1:27</h3>
+<p>Write one tip from the video for each heading, then compare your notes with the key.</p>
+<div id="listening-two"></div>
+</section>
+<section aria-labelledby="match-title">
+<h2 id="match-title">2. Match the phrases to their meanings</h2>
+<p>Read how schools, workplaces and cities could help people notice glimmers. Then match each definition to a word or phrase in bold.</p>
+<div class="note">
+<p class="context"><strong>Schools.</strong> Teachers could give students a few minutes each week to <strong>reflect on</strong> what made them happy. School traditions can help students <strong>hold on to</strong> good memories long after graduation.</p>
+<p class="context"><strong>Workplaces.</strong> Constant interruptions can <strong>trigger</strong> stress. A quiet break can help workers <strong>take their minds off</strong> their problems and notice things that <strong>brighten up their day</strong>.</p>
+<p class="context"><strong>Cities.</strong> Small improvements to public spaces can <strong>go unnoticed</strong>. Adding plants and benches can help people slow down and <strong>savour</strong> the moment. Even a <strong>mundane</strong> activity like waiting for a bus can feel more pleasant.</p>
+</div>
+<div id="matching"></div>
+<details><summary>Pronunciation of <em>mundane</em></summary><p>The first syllable sounds like the first syllable of <em>Monday</em>. The stress falls on the second syllable, /mʌnˈdeɪn/.</p></details>
+</section>
+<section aria-labelledby="complete-title">
+<h2 id="complete-title">3. Complete the sentences</h2>
+<p>Use the first letter as a hint. Type the full missing word, including its first letter.</p>
+<div id="completion"></div>
+</section>
+<section aria-labelledby="review-title">
+<h2 id="review-title">4. Complete the review questions</h2>
+<p>Choose a word or phrase to complete each question.</p>
+<div id="revision"></div>
+</section>
+<section aria-labelledby="writing-title">
+<h2 id="writing-title">5. Write a message to a friend</h2>
+<p>Imagine your friend has never heard of glimmers. Write a short message explaining what they are and encouraging your friend to notice them. Use at least four of the expressions below.</p>
+<ul class="bank" id="word-bank"></ul>
+<label for="message">Your message</label>
+<textarea id="message" rows="5"></textarea>
+<div class="actions"><button type="button" class="secondary" id="check-vocab">Check for target phrases</button><span id="vocab-status" class="score" role="status"></span></div>
+<details><summary>See a sample message</summary><p>Have you heard of glimmers? They’re little things that can <strong>brighten up your day</strong>, like hearing your favourite song on the way home. These moments often <strong>go unnoticed</strong>, especially when you’re doing something <strong>mundane</strong> like washing up. Next time something makes you smile, slow down and <strong>savour</strong> it. It might <strong>take your mind off</strong> whatever’s been bothering you.</p></details>
+</section>
+<section aria-labelledby="results-title">
+<h2 id="results-title">Your results</h2>
+<p id="total" class="score" aria-live="polite"></p>
+<button type="button" id="copy">Copy results</button>
+<p id="copy-status" class="score" role="status"></p>
+<textarea id="copy-fallback" aria-label="Results to copy" rows="7" readonly hidden></textarea>
+</section>
+<footer>Adapted from ESL Brains, <em>Glimmers</em> (B2).</footer>
+</main>
+<script>
+"use strict";
+
+const listeningOne = [
+  ["Why does the speaker mention the smell of a barbecue?", "It could upset someone who has survived a fire by bringing back that experience. Someone with no such experience might be surprised by their reaction.", "0:16", 16],
+  ["What is a glimmer? Give one example.", "A glimmer is a brief moment of joy, gratitude or peace that comes from appreciating something simple. Examples include seeing a rainbow, smelling a flower, spending a moment with someone you love or taking the first sip of your morning coffee.", "0:34–0:44", 34],
+  ["Why are glimmers good for us, according to the video? Give at least one reason.", "The speaker says they help us feel calm and more open to connecting with other people. The video also mentions lower heart rate, blood pressure and cortisol levels, and slower breathing.", "0:52–1:08", 52]
+];
+
+const listeningTwo = [
+  ["People, places and things", "Think of the people, places and things that make you feel safe and calm.", "1:38", 98],
+  ["Glimmer tracker", "Use a tracker to acknowledge glimmers. You can also say the word ‘glimmer’ out loud when you notice one.", "1:44", 104],
+  ["Mindfulness", "Turn off your phone, focus on the present and pay attention to your senses.", "1:49", 109],
+  ["Gratitude", "Take time to notice the good things in your life.", "2:02", 122],
+  ["Hobbies and new experiences", "Try something new to discover more glimmers.", "2:07", 127],
+  ["Journal", "Write down the things that made you happy that day.", "2:13", 133],
+  ["Share your glimmers", "Talk about them with people you trust.", "2:18", 138],
+  ["Ordinary moments", "Look for glimmers in everyday tasks, such as organising your desk.", "2:22", 142]
+];
+
+const phraseBank = ["reflect on", "mundane", "take your mind off", "savour", "hold on to", "trigger", "go unnoticed", "brighten up your day"];
+const matching = [
+  ["Enjoy an experience fully, paying attention to it.", "savour", "You can savour a taste, a moment or an experience."],
+  ["Ordinary and not particularly exciting.", "mundane", "It often describes routine tasks or activities."],
+  ["Make you feel happier or more cheerful.", "brighten up your day", "A small thing can brighten up someone’s day."],
+  ["Cause an emotional reaction.", "trigger", "A smell, sound or event can trigger a reaction."],
+  ["Think carefully about something that has happened.", "reflect on", "Use on before the thing you’re thinking about."],
+  ["Help you stop thinking about something unpleasant.", "take your mind off", "Use off before the problem or worry."],
+  ["Fail to attract anyone’s attention.", "go unnoticed", "Something goes unnoticed when people don’t see it or pay attention to it."],
+  ["Keep something important.", "hold on to", "You can hold on to physical things as well as memories."]
+];
+
+const completion = [
+  ["The harder you try to notice and ", "s", " glimmers, the less natural and enjoyable they become.", "savour", "After try to, use the base form. The American spelling savor also works.", ["savor"]],
+  ["Even situations that ", "t", " stress or anxiety reactions can lead to small moments of joy if we change our attitude.", "trigger", "Trigger means cause here."],
+  ["Taking photos is the best way to ", "h", " on to happy moments because our memories are unreliable.", "hold", "The full phrase is hold on to something."],
+  ["Small pleasures often go ", "u", " when people go through a difficult period in life.", "unnoticed", "Go unnoticed means people don’t notice them."],
+  ["People who can find joy in ", "m", " activities don’t need exciting experiences to be happy.", "mundane", "Mundane is an adjective describing ordinary activities."],
+  ["Glimmers are too short to help take your ", "m", " off problems.", "mind", "The phrase is take your mind off something."],
+  ["Trying to ", "b", " up someone else’s day can bring you more joy than doing something for yourself.", "brighten", "Use the verb brighten before up."],
+  ["Constantly ", "r", " on positive experiences can make us less prepared to deal with life’s challenges.", "reflecting", "The -ing form makes reflecting on positive experiences the subject of the sentence."]
+];
+
+const revision = [
+  ["What kind of everyday experiences tend to ___ until someone points out how special they are?", "go unnoticed", "Until someone points them out, people may overlook them."],
+  ["What used to ___ as a child but no longer has the same effect?", "brighten up your day", "The question asks about something that used to cheer you up."],
+  ["Can you think of a smell or sound that will immediately ___ memories of a particular place?", "trigger", "A smell or sound can bring back a memory suddenly."],
+  ["What ___ activities do you think people secretly enjoy?", "mundane", "Mundane fits before activities and describes everyday routines."],
+  ["Why do people sometimes ___ possessions they no longer need or use?", "hold on to", "Holding on to possessions means keeping them."],
+  ["What activities are most effective when you need to ___ something that’s worrying you?", "take your mind off", "The activity distracts you from the worry."],
+  ["Do you think people would be happier if they decided to ___ simple pleasures instead of chasing big achievements?", "savour", "Savour fits with pleasures because it means taking time to enjoy them."],
+  ["In what situations should people ___ their mistakes rather than simply moving on?", "reflect on", "Reflect on means think carefully about what happened."]
+];
+
+function element(tag, value = "", className = "") {
+  const item = document.createElement(tag);
+  item.textContent = value;
+  item.className = className;
+  return item;
+}
+
+function renderListening(panelId, items, part) {
+  const list = element("ol");
+  list.type = "A";
+  items.forEach(([prompt, answer, timestamp, seconds], index) => {
+    const row = element("li");
+    const id = "listen-" + part + "-" + index;
+    const label = element("label", prompt);
+    label.htmlFor = id;
+    const input = element("textarea");
+    input.id = id;
+    input.rows = 2;
+    const details = element("details");
+    const link = element("a", "Rewatch at " + timestamp);
+    link.href = "https://youtu.be/84eBa4AhwFU?t=" + seconds;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    const timestampLine = element("p");
+    timestampLine.append(link);
+    details.append(element("summary", "Show answer"), element("p", answer), timestampLine);
+    row.append(label, input, details);
+    list.append(row);
+  });
+  document.getElementById(panelId).append(list);
+}
+
+const sections = [];
+const normalize = value => value.trim().toLowerCase().replace(/\s+/g, " ");
+
+function renderQuiz(id, name, entries, bank) {
+  const panel = document.getElementById(id);
+  const list = element("ol");
+  if (id !== "matching") list.type = "A";
+  const rows = entries.map((entry, index) => {
+    const item = element("li");
+    const label = element("label");
+    const input = element(bank ? "select" : "input");
+    const feedback = element("p", "", "feedback");
+    const fieldId = id + "-" + index;
+    input.id = fieldId;
+    label.htmlFor = fieldId;
+    feedback.id = fieldId + "-feedback";
+    input.setAttribute("aria-describedby", feedback.id);
+    let prompt, answer, explanation, equivalents = [];
+    if (bank) {
+      [prompt, answer, explanation] = entry;
+      label.textContent = prompt;
+      const blank = element("option", "Choose a phrase");
+      blank.value = "";
+      input.append(blank);
+      bank.forEach(option => {
+        const choice = element("option", option);
+        choice.value = option;
+        input.append(choice);
+      });
+    } else {
+      const [before, hint, after, solution, note, alternatives] = entry;
+      prompt = before + hint + "___" + after;
+      answer = solution;
+      explanation = note;
+      equivalents = alternatives || [];
+      label.append(before, element("span", hint + "___", "starter"), after);
+      input.type = "text";
+      input.autocomplete = "off";
+      input.spellcheck = false;
+      input.placeholder = "Full word";
+    }
+    item.append(label, input, feedback);
+    list.append(item);
+    const row = {prompt, input, feedback, answer, explanation, valid: [answer, ...equivalents], state: "unchecked"};
+    input.addEventListener(bank ? "change" : "input", () => {
+      clearFeedback(row);
+      updateScores();
+    });
+    input.addEventListener("keydown", event => {
+      if (!bank && event.key === "Enter") check.click();
+    });
+    return row;
+  });
+
+  const actions = element("div", "", "actions");
+  const check = element("button", "Check answers");
+  const retry = element("button", "Try again", "secondary");
+  const score = element("span", "", "score");
+  check.type = retry.type = "button";
+  score.setAttribute("role", "status");
+  const section = {name, rows, score};
+  sections.push(section);
+  check.addEventListener("click", () => {
+    rows.forEach(row => {
+      const chosen = normalize(row.input.value);
+      row.state = !chosen ? "unanswered" : row.valid.includes(chosen) ? "correct" : "wrong";
+      row.feedback.dataset.state = row.state;
+      const solution = "Answer: " + row.answer + ". " + row.explanation;
+      row.feedback.textContent = row.state === "correct" ? "Correct. " + row.explanation :
+        row.state === "wrong" ? "Try again. " + solution : "Unanswered. " + solution;
+      if (row.state === "wrong") row.input.setAttribute("aria-invalid", "true");
+      else row.input.removeAttribute("aria-invalid");
+    });
+    updateScores();
+  });
+  retry.addEventListener("click", () => {
+    rows.forEach(row => {
+      row.input.value = "";
+      clearFeedback(row);
+    });
+    updateScores();
+    rows[0].input.focus();
+  });
+  actions.append(check, retry, score);
+  panel.append(list, actions);
+}
+
+function clearFeedback(row) {
+  row.state = "unchecked";
+  row.feedback.textContent = "";
+  delete row.feedback.dataset.state;
+  row.input.removeAttribute("aria-invalid");
+}
+
+function scoreText(rows) {
+  const counts = {correct: 0, wrong: 0, unanswered: 0, unchecked: 0};
+  rows.forEach(row => counts[row.state]++);
+  const details = ["wrong", "unanswered", "unchecked"].filter(state => counts[state])
+    .map(state => counts[state] + " " + state).join(", ");
+  return counts.correct + "/" + rows.length + " correct" + (details ? " · " + details : "");
+}
+
+function updateScores() {
+  sections.forEach(section => {
+    section.score.textContent = scoreText(section.rows);
+  });
+  document.getElementById("total").textContent = "Vocabulary total · " + scoreText(sections.flatMap(section => section.rows));
+}
+
+renderListening("listening-one", listeningOne, 1);
+renderListening("listening-two", listeningTwo, 2);
+renderQuiz("matching", "Match the phrases", matching, phraseBank);
+renderQuiz("completion", "Complete the sentences", completion);
+renderQuiz("revision", "Complete the review questions", revision,
+  ["savour", "take your mind off", "go unnoticed", "trigger", "reflect on", "hold on to", "brighten up your day", "mundane"]);
+updateScores();
+
+const wordBank = document.getElementById("word-bank");
+phraseBank.forEach(phrase => wordBank.append(element("li", phrase)));
+const message = document.getElementById("message");
+const vocabStatus = document.getElementById("vocab-status");
+const phrasePatterns = [
+  /\breflect(?:s|ed|ing)?\s+on\b/i,
+  /\bmundane\b/i,
+  /\btak(?:e|es|ing|en)\s+(?:my|your|his|her|its|our|their|someone['’]s)\s+minds?\s+off\b|\btook\s+(?:my|your|his|her|its|our|their|someone['’]s)\s+minds?\s+off\b/i,
+  /\bsavou?r(?:s|ed|ing)?\b/i,
+  /\b(?:hold(?:s|ing)?|held)\s+on\s+to\b/i,
+  /\btrigger(?:s|ed|ing)?\b/i,
+  /\b(?:go(?:es|ing|ne)?|went)\s+unnoticed\b/i,
+  /\bbrighten(?:s|ed|ing)?\s+(?:up\s+)?(?:my|your|his|her|its|our|their|someone['’]s)\s+day(?:s)?\b/i
+];
+document.getElementById("check-vocab").addEventListener("click", () => {
+  const found = phraseBank.filter((phrase, index) => phrasePatterns[index].test(message.value));
+  vocabStatus.textContent = found.length + " target " + (found.length === 1 ? "phrase" : "phrases") +
+    " detected" + (found.length ? " (" + found.join(", ") + ")" : "") +
+    ". Check that each one fits your meaning.";
+});
+message.addEventListener("input", () => { vocabStatus.textContent = ""; });
+
+const copyStatus = document.getElementById("copy-status");
+const fallback = document.getElementById("copy-fallback");
+document.getElementById("copy").addEventListener("click", async () => {
+  const lines = ["Glimmers", document.getElementById("total").textContent];
+  sections.forEach(section => {
+    lines.push("", section.name + " · " + scoreText(section.rows));
+    section.rows.forEach(row => {
+      if (row.state === "correct") return;
+      const detail = row.state === "wrong" ? "Wrong | Your answer: " + row.input.value + " | Correct answer: " + row.answer :
+        row.state === "unanswered" ? "Unanswered | Correct answer: " + row.answer :
+        "Unchecked | Your answer: " + (row.input.value.trim() || "(blank)");
+      lines.push(row.prompt + " — " + detail);
+    });
+  });
+  const result = lines.join("\n");
+  try {
+    await navigator.clipboard.writeText(result);
+    fallback.hidden = true;
+    copyStatus.textContent = "Results copied.";
+  } catch {
+    fallback.value = result;
+    fallback.hidden = false;
+    fallback.focus();
+    fallback.select();
+    copyStatus.textContent = "Select and copy the results below.";
+  }
+});
+</script>
+</body>
+</html>
