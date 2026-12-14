@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phrasal verbs with look</title>
+<style>
+:root{--ink:#252839;--muted:#606679;--paper:#fffdf8;--ground:#f2eff7;--blue:#503494;--pale:#f1ebfa;--yellow:#e4d7f6;--line:#d8dce8;--green:#21623d;--red:#a12c3c}*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:920px;margin:auto;padding:28px 20px 70px}header{background:var(--yellow);padding:30px;border-radius:20px;margin-bottom:24px}h1{font-size:clamp(28px,5vw,44px);line-height:1.15;letter-spacing:-1px;margin:0}h2{font-size:24px;line-height:1.3;margin:0 0 10px;display:flex;align-items:center;gap:12px}.number{background:var(--ink);color:#fff;border-radius:9px;min-width:42px;height:42px;display:grid;place-items:center;font-size:23px}h3{font-size:18px;margin:14px 0 6px}.setup{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:0 0 24px}.setup label{font-weight:650}.setup input{width:220px;max-width:100%}.progress{margin-left:auto;font-size:15px;color:var(--muted)}section{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px;margin:24px 0}.instruction{margin:0 0 20px;color:var(--muted)}.example,.bank{background:var(--pale);padding:13px 16px;border-radius:10px;margin-bottom:18px}.bank{font-size:16px}.item{padding:18px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}.prompt{display:block;margin:0 0 9px}.qnum{font-weight:750;color:var(--blue)}.context{display:block;overflow-wrap:anywhere;color:var(--muted);font-size:15px;margin-top:3px}input,select,textarea,button{font:inherit}input[type=text],select,textarea{width:100%;border:2px solid #aeb8d2;border-radius:9px;padding:10px 12px;color:var(--ink);background:#fff;min-height:48px}textarea{resize:vertical;min-height:88px}select{font-size:16px}button{border:0;border-radius:10px;background:var(--blue);color:#fff;cursor:pointer;padding:11px 18px;font-weight:700;touch-action:manipulation}.secondary{background:var(--pale);color:var(--blue)}button:hover{filter:brightness(.93)}:focus-visible{outline:3px solid #b07516;outline-offset:3px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.section-status{min-height:26px;font-weight:650;margin:10px 0 0;color:var(--blue)}.options{display:grid;gap:8px}.option{display:flex;gap:10px;align-items:flex-start;background:#f4f5fb;border:2px solid transparent;border-radius:9px;padding:9px 12px;cursor:pointer}.option:has(input:checked){border-color:var(--blue);background:var(--pale)}input[type=radio]{accent-color:var(--blue);margin-top:7px;flex:none}.feedback{font-size:15px;line-height:1.5;margin:9px 0 0}.feedback:empty{display:none}.correct .feedback{color:var(--green)}.wrong .feedback{color:var(--red)}.correct select,.correct input[type=text]{border-color:var(--green)}.wrong select,.wrong input[type=text]{border-color:var(--red)}.empty .feedback{color:#765014}.reading{margin:0 0 16px;padding:14px 16px;border-radius:10px;background:var(--pale)}.reading p{margin:6px 0}.finish{background:var(--yellow);padding:24px;border-radius:20px;margin-top:24px}.finish .actions{margin-top:0}.copy-status{font-weight:650;margin:10px 0 0}.saved{font-size:14px;color:var(--muted);margin:14px 0 0}.manual{margin-top:14px}.manual textarea{min-height:220px}.review{color:var(--muted);font-size:15px}a{color:var(--blue)}@media(max-width:600px){main{padding:16px 12px 40px}header,section,.finish{padding:20px 17px;border-radius:16px}h2{font-size:21px}.setup{gap:10px}.setup input{width:100%}.progress{margin-left:0;width:100%}button{padding:11px 14px}}@media print{body{background:#fff}header{background:#fff;padding:0}.setup,.actions,.finish,.saved{display:none}section{break-inside:avoid}.feedback{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Phrasal verbs with look</h1></header>
+<div class="setup"><label for="student-name">Your name</label><input id="student-name" type="text" autocomplete="name" maxlength="100"><div class="progress" id="progress" role="status" aria-live="polite"></div></div>
+<noscript><p>JavaScript is needed for checking and copying results. Open this file in a browser with JavaScript enabled.</p></noscript>
+<div id="tasks"></div>
+<div class="finish"><div class="actions"><button id="check-all" type="button">Check all answers</button><button id="copy-results" type="button">Copy Results</button></div><p id="overall" class="section-status" role="status" aria-live="polite"></p><p id="copy-status" class="copy-status" role="status" aria-live="polite"></p><div id="manual" class="manual" hidden><label for="report">Select and copy your results:</label><textarea id="report" readonly></textarea></div></div>
+<p id="saved" class="saved">Your work is saved in this browser.</p>
+</main>
+<script id="task-data" type="application/json">
+[
+  {
+    "title": "Match the meaning",
+    "type": "select",
+    "options": [
+      "Check a reference for a specific piece of information.",
+      "Admire and respect someone.",
+      "Read or check the contents of something quickly.",
+      "Think you are better than someone else.",
+      "Be pleased about doing something in the future.",
+      "Stay alert to notice something or protect someone.",
+      "Take care of someone or something.",
+      "Investigate a problem to find out what happened.",
+      "Try to find someone or something."
+    ],
+    "instruction": "Read each example. Match the phrase in bold to its meaning in that sentence. Use each meaning once.",
+    "items": [
+      {
+        "prompt": "“Several strangers joined our private chat. The admins are <b>looking into</b> how they got in.”",
+        "answer": "Investigate a problem to find out what happened.",
+        "note": "The admins are investigating what happened."
+      },
+      {
+        "prompt": "“I <b>look up to</b> Priya. She stays calm and listens even when people disagree.”",
+        "answer": "Admire and respect someone.",
+        "note": "The speaker respects Priya for how she handles disagreements."
+      },
+      {
+        "prompt": "“Can you <b>look after</b> my dog while I’m at work? He needs a walk at lunchtime.”",
+        "answer": "Take care of someone or something.",
+        "note": "The dog needs care and attention."
+      },
+      {
+        "prompt": "“I <b>looked through</b> the screenshots quickly to get a general idea of the conversation.”",
+        "answer": "Read or check the contents of something quickly.",
+        "note": "The speaker skimmed a set of screenshots."
+      },
+      {
+        "prompt": "“If anyone sends you nasty messages, tell us. We <b>look out for</b> each other in this group.”",
+        "answer": "Stay alert to notice something or protect someone.",
+        "note": "Members pay attention and help when someone needs support."
+      },
+      {
+        "prompt": "“I don’t know what ‘ICYMI’ stands for. I’ll <b>look it up</b> in an online dictionary.”",
+        "answer": "Check a reference for a specific piece of information.",
+        "note": "The speaker wants a specific fact from a reference."
+      },
+      {
+        "prompt": "“I’m <b>looking forward to</b> meeting the people I’ve only spoken to online.”",
+        "answer": "Be pleased about doing something in the future.",
+        "note": "The speaker is excited about meeting them in the future."
+      },
+      {
+        "prompt": "“We’re <b>looking for</b> a quiet room where we can record the interview.”",
+        "answer": "Try to find someone or something.",
+        "note": "The speakers need to find a suitable room."
+      },
+      {
+        "prompt": "“Some group members <b>look down on</b> beginners just because they make mistakes.”",
+        "answer": "Think you are better than someone else.",
+        "note": "They treat beginners as if they were less capable or less worthy of respect."
+      }
+    ]
+  },
+  {
+    "title": "Choose the action that fits",
+    "type": "choice",
+    "instruction": "Read the situation and the goal. Choose the reply that matches both.",
+    "items": [
+      {
+        "prompt": "The group calendar shows two different start times. You want the time listed on the event’s official page.",
+        "answer": "I’ll look up the start time on the official page.",
+        "note": "Looking up checks one fact. Looking into the problem would mean finding out why it happened.",
+        "options": [
+          "I’ll look for a different event.",
+          "I’ll look up the start time on the official page.",
+          "I’ll look into why we have two times."
+        ]
+      },
+      {
+        "prompt": "Your phone isn’t in your pocket. You want someone to help you search the room now.",
+        "answer": "Could you help me look for my phone?",
+        "note": "Look for means actively try to find it.",
+        "options": [
+          "Could you look out for a message from me later?",
+          "Could you look after my phone while I’m away?",
+          "Could you help me look for my phone?"
+        ]
+      },
+      {
+        "prompt": "A friend sends you a draft group message. Before they post it, they want you to read it quickly from beginning to end.",
+        "answer": "I’ll look through the draft before you send it.",
+        "note": "Look through describes going over the draft itself.",
+        "options": [
+          "I’ll look through the draft before you send it.",
+          "I’ll look up the name of the venue before you send it.",
+          "I’ll look into what started the argument."
+        ]
+      },
+      {
+        "prompt": "You’ll be offline tomorrow. Ask a friend to watch for one particular notification that might arrive during the day.",
+        "answer": "Can you look out for a reply from the venue tomorrow?",
+        "note": "Look out for means stay alert so you notice the reply when it arrives.",
+        "options": [
+          "Can you look through yesterday’s notifications?",
+          "Can you look out for a reply from the venue tomorrow?",
+          "Can you look up the venue’s phone number?"
+        ]
+      },
+      {
+        "prompt": "A chat member makes fun of anyone who doesn’t know the latest slang. Describe how that person treats other members.",
+        "answer": "They look down on people who don’t know the latest slang.",
+        "note": "Looking down on people means treating them as inferior.",
+        "options": [
+          "They look up to members who use new slang.",
+          "They look out for people who are new to the chat.",
+          "They look down on people who don’t know the latest slang."
+        ]
+      },
+      {
+        "prompt": "Shared files keep disappearing. You need to find out what is causing it so it can be fixed.",
+        "answer": "I’ll look into why the files keep disappearing.",
+        "note": "Finding the cause calls for investigation, so look into fits.",
+        "options": [
+          "I’ll look through the list of files to see what’s there.",
+          "I’ll look into why the files keep disappearing.",
+          "I’ll look up the name of the shared folder."
+        ]
+      },
+      {
+        "prompt": "A new member has received an unkind message. Describe how the group supports its members.",
+        "answer": "We look out for each other. Let us know if this happens again.",
+        "note": "Look out for each other can mean watch for problems and help protect each other.",
+        "options": [
+          "We look out for each other. Let us know if this happens again.",
+          "We look up to members who speak up when others are treated unfairly.",
+          "We’re looking forward to meeting everyone on Friday."
+        ]
+      },
+      {
+        "prompt": "Your sister has asked you to feed her cat and give it fresh water for the next three days.",
+        "answer": "I’ll look after your cat while you’re away.",
+        "note": "Look after means take responsibility for the cat’s care.",
+        "options": [
+          "I’ll look out for your cat if I happen to see it.",
+          "I’ll look for a cat that needs a home.",
+          "I’ll look after your cat while you’re away."
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Complete the group chat",
+    "type": "select",
+    "instruction": "Read the chat from top to bottom. Choose a phrase for each gap. All phrases are in the base form. Use each phrase once.",
+    "options": [
+      "look down on",
+      "look through",
+      "look forward to",
+      "look for",
+      "look up to",
+      "look after",
+      "look up",
+      "look out for",
+      "look into"
+    ],
+    "items": [
+      {
+        "prompt": "<b>Mia:</b> The café we picked is closed on Saturday. Let’s ___ a new place for Saturday’s meetup.",
+        "answer": "look for",
+        "note": "They need to find a new place."
+      },
+      {
+        "prompt": "<b>Omar:</b> Good idea. First, I’ll ___ the opening times of the library on its website.",
+        "answer": "look up",
+        "note": "Opening times are a specific piece of information."
+      },
+      {
+        "prompt": "<b>Mia:</b> I’ll ___ the messages from last week to get a quick sense of what everyone suggested.",
+        "answer": "look through",
+        "note": "Mia will skim several messages for a general idea."
+      },
+      {
+        "prompt": "<b>Jules:</b> I asked the library to hold a room for us. Could you ___ their confirmation? It might arrive this afternoon.",
+        "answer": "look out for",
+        "note": "The confirmation may arrive later, so Mia should watch for it."
+      },
+      {
+        "prompt": "<b>Mia:</b> Sure. Omar, could you ___ why some members never receive our group invitations?",
+        "answer": "look into",
+        "note": "Omar needs to investigate the cause."
+      },
+      {
+        "prompt": "<b>Omar:</b> I can. When we set up the room, who can ___ my little brother for ten minutes and make sure he’s OK?",
+        "answer": "look after",
+        "note": "Someone needs to take responsibility for the child’s care."
+      },
+      {
+        "prompt": "<b>Jules:</b> I can do that. I really ___ your sister, by the way. She’s brilliant at helping shy people join in.",
+        "answer": "look up to",
+        "note": "Jules admires and respects Omar’s sister."
+      },
+      {
+        "prompt": "<b>Omar:</b> Thanks! She’s always telling us not to ___ people who aren’t confident in group chats yet.",
+        "answer": "look down on",
+        "note": "The advice is to avoid treating less confident people as inferior."
+      },
+      {
+        "prompt": "<b>Mia:</b> Exactly. I always ___ meeting new members in person. Saturday should be great!",
+        "answer": "look forward to",
+        "note": "Mia is excited about what will happen at the meetup."
+      }
+    ]
+  },
+  {
+    "title": "Fix the phrase",
+    "type": "repair",
+    "instruction": "Replace only the words in bold. Type the corrected words, leaving the rest of the sentence as it is.",
+    "example": "I look forward to meet you. → look forward to meeting",
+    "items": [
+      {
+        "prompt": "I’m <b>looking forward to see</b> what everyone brings on Saturday.",
+        "answer": "looking forward to seeing",
+        "note": "After look forward to, use the -ing form when the next word is a verb."
+      },
+      {
+        "prompt": "I admire my older cousin. I’ve always <b>looked up her</b>.",
+        "answer": "looked up to her",
+        "note": "Look up to means admire. The person comes after the complete phrase."
+      },
+      {
+        "prompt": "If you don’t know the word, <b>look up it</b> in a dictionary.",
+        "answer": "look it up",
+        "note": "With look up, a pronoun like it goes between look and up."
+      },
+      {
+        "prompt": "She thinks she’s better than the others and <b>looks down them</b> for asking questions.",
+        "answer": "looks down on them",
+        "note": "Use look down on plus the person being judged."
+      },
+      {
+        "prompt": "We’re <b>looking forward to hear</b> how your first day went.",
+        "answer": "looking forward to hearing",
+        "note": "Use hearing after look forward to."
+      },
+      {
+        "prompt": "Thanks for <b>looking after to</b> my plants while I was away.",
+        "answer": "looking after",
+        "note": "Put the thing you care for directly after look after."
+      },
+      {
+        "prompt": "We both <b>look forward to work</b> with you on the project.",
+        "answer": "look forward to working",
+        "note": "Use working after look forward to."
+      }
+    ]
+  },
+  {
+    "title": "Say it another way",
+    "type": "text",
+    "instruction": "Complete the second sentence so it means the same as the first. Use the cue in brackets. Include any object needed and use the correct form of look. Type only the words for the gap.",
+    "example": "I admire Lina. (UP TO) → I ___ Lina. → look up to",
+    "items": [
+      {
+        "prompt": "“The admin investigated the problem yesterday.” (INTO)<br>The admin ___ the problem yesterday.",
+        "answer": "looked into",
+        "note": "Yesterday calls for the past form looked."
+      },
+      {
+        "prompt": "“I’m excited about joining the call on Friday.” (FORWARD)<br>I’m ___ the call on Friday.",
+        "answer": "looking forward to joining",
+        "note": "Use looking after I’m and joining after forward to."
+      },
+      {
+        "prompt": "“If you don’t know the postcode, check it online.” (UP, use a pronoun)<br>If you don’t know the postcode, ___ online.",
+        "answer": "look it up",
+        "note": "It refers to the postcode and belongs between look and up."
+      },
+      {
+        "prompt": "“Pay attention so you notice the message from Sam.” (OUT)<br>___ the message from Sam.",
+        "answer": "Look out for",
+        "note": "Use look out for when you want someone to watch for a particular message."
+      },
+      {
+        "prompt": "“We skimmed the thread at breakfast.” (THROUGH)<br>We ___ the thread at breakfast.",
+        "answer": "looked through",
+        "note": "Look through means read or check quickly. Use the past here."
+      },
+      {
+        "prompt": "“I still haven’t found my headphones, so I’m trying to find them now.” (FOR, use a pronoun)<br>I’m ___ now.",
+        "answer": "looking for them",
+        "note": "Use looking after I’m. Them refers to the headphones and follows for."
+      },
+      {
+        "prompt": "“Jo takes care of the neighbours’ dog every Friday.” (AFTER)<br>Jo ___ the neighbours’ dog every Friday.",
+        "answer": "looks after",
+        "note": "Use looks with Jo in the present simple."
+      },
+      {
+        "prompt": "“She thinks she’s better than people who reply slowly.” (DOWN)<br>She ___ people who reply slowly.",
+        "answer": "looks down on",
+        "note": "Use looks with she and keep both particles, down and on."
+      }
+    ]
+  },
+  {
+    "title": "Finish the sentence starters",
+    "type": "writing",
+    "instruction": "Use real or invented examples. Write the whole sentence and complete both parts. Add a specific reason, example or next step. Your teacher will review these answers.",
+    "example": "I look up to my aunt because she listens to everyone before she gives advice.",
+    "items": [
+      {
+        "prompt": "I’m looking forward to <b>…</b> because <b>…</b>. <span class=\"context\">Use an -ing form after to. Choose a plan you’re excited about.</span>"
+      },
+      {
+        "prompt": "Before I post an important message, I look through <b>…</b> to make sure <b>…</b>. <span class=\"context\">What do you read quickly? What are you checking?</span>"
+      },
+      {
+        "prompt": "I usually look up <b>…</b> when <b>…</b>. <span class=\"context\">Choose a specific fact you might check online.</span>"
+      },
+      {
+        "prompt": "I once had to look after <b>…</b>, so I made sure <b>…</b>. <span class=\"context\">Say who or what you cared for and what you did.</span>"
+      },
+      {
+        "prompt": "If I were in charge of a group chat, I’d look into <b>…</b> by <b>…</b>. <span class=\"context\">Name a problem and give one practical way to investigate it.</span>"
+      },
+      {
+        "prompt": "If a friend is looking for <b>…</b>, I can help by <b>…</b>. <span class=\"context\">Choose something they need to find and say how you’d help.</span>"
+      },
+      {
+        "prompt": "In a good group chat, we look out for each other by <b>…</b>. For example, <b>…</b>. <span class=\"context\">Write two sentences. Describe a way to support people and give an example.</span>"
+      },
+      {
+        "prompt": "I don’t think people should look down on <b>…</b> just because <b>…</b>. <span class=\"context\">Describe an unfair judgment that can happen online.</span>"
+      },
+      {
+        "prompt": "I look up to <b>…</b> because they <b>…</b>. <span class=\"context\">Choose someone you respect and describe one thing they do.</span>"
+      }
+    ]
+  }
+]
+</script>
+<script>
+(()=>{
+'use strict';
+const tasks=JSON.parse(document.getElementById('task-data').textContent);
+const KEY='phrasal-verbs-with-look-v1';
+const total=tasks.filter(t=>t.type!=='writing').reduce((n,t)=>n+t.items.length,0);
+const $=id=>document.getElementById(id);
+const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=s=>String(s).replace(/<span class="context">/g,' — ').replace(/<br\s*\/?\s*>/gi,' ').replace(/<[^>]*>/g,'');
+function normalise(value) {
+ return String(value).normalize('NFKC').trim().toLowerCase().replace(/[‘’]/g, "'")
+  .replace(/[.!?]+$/, '').replace(/\s+/g, ' ').trim();
+}
+const fresh=()=>tasks.map(t=>({answers:t.items.map(()=>''),checked:t.items.map(()=>false)}));
+let state=fresh(),name='',history=[],storage=true;
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved){name=typeof saved.name==='string'?saved.name.slice(0,100):'';if(Array.isArray(saved.state)&&saved.state.length===tasks.length)state=saved.state.map((s,e)=>({answers:tasks[e].items.map((_,i)=>typeof s?.answers?.[i]==='string'?s.answers[i].slice(0,3000):''),checked:tasks[e].items.map((_,i)=>Boolean(s?.checked?.[i]))}));if(Array.isArray(saved.history))history=saved.history.filter(h=>h&&Number.isInteger(h.e)&&Number.isInteger(h.i)&&tasks[h.e]?.items[h.i]?.answer&&typeof h.answer==='string').map(h=>({e:h.e,i:h.i,answer:h.answer.slice(0,3000)}));}}catch{storage=false;}
+$('student-name').value=name;
+function save(){try{localStorage.setItem(KEY,JSON.stringify({name,state,history}));}catch{storage=false;}$('saved').textContent=storage?'Your work is saved in this browser.':'Your work is kept while this page remains open.';}
+const answered=(e,i)=>Boolean(state[e].answers[i].trim());
+const correct=(e,i)=>normalise(state[e].answers[i])===normalise(tasks[e].items[i].answer);
+function itemFeedback(e,i){
+ const row=$(`item-${e}-${i}`),out=$(`feedback-${e}-${i}`),control=row.querySelector('select,input[type=text]');row.classList.remove('correct','wrong','empty');if(control)control.removeAttribute('aria-invalid');
+ if(!state[e].checked[i]){out.textContent='';return;}
+ const item=tasks[e].items[i];
+ if(!answered(e,i)){row.classList.add('empty');out.textContent='Unanswered. Answer: '+item.answer+' — '+item.note;return;}
+ const ok=correct(e,i);row.classList.add(ok?'correct':'wrong');if(control&&!ok)control.setAttribute('aria-invalid','true');out.textContent=(ok?'Correct. ':'Your answer: '+state[e].answers[i]+' · Answer: '+item.answer+' — ')+item.note;
+}
+function sectionSummary(e){
+ const t=tasks[e],s=state[e],done=s.answers.filter(a=>a.trim()).length;
+ if(t.type==='writing')return `${done} / ${t.items.length} responses written. Teacher review; not scored.`;
+ const checked=t.items.filter((_,i)=>s.checked[i]&&answered(e,i)).length,score=t.items.filter((_,i)=>s.checked[i]&&correct(e,i)).length;
+ return `${score} / ${t.items.length} correct · ${done-checked} unchecked · ${t.items.length-done} unanswered`;
+}
+function update(){
+ let done=0,checked=0,score=0;tasks.forEach((t,e)=>{if(t.type==='writing')return;t.items.forEach((_,i)=>{if(answered(e,i))done++;if(state[e].checked[i]&&answered(e,i)){checked++;if(correct(e,i))score++;}});});
+ $('progress').textContent=`${done} / ${total} answered · ${checked} checked`;
+ $('overall').textContent=`${score} / ${total} correct (checked answers only). Task 6 is for teacher review.`;
+ tasks.forEach((_,e)=>$('status-'+e).textContent=sectionSummary(e));save();
+}
+function clearCopy(){ $('copy-status').textContent='';$('manual').hidden=true; }
+function check(e){
+ if(tasks[e].type==='writing')return;
+ tasks[e].items.forEach((_,i)=>{if(answered(e,i)&&!correct(e,i)&&!history.some(h=>h.e===e&&h.i===i&&h.answer===state[e].answers[i]))history.push({e,i,answer:state[e].answers[i]});state[e].checked[i]=true;itemFeedback(e,i);});clearCopy();update();
+}
+function render(){
+ $('tasks').innerHTML=tasks.map((t,e)=>`<section id="task-${e}" aria-labelledby="heading-${e}"><h2 id="heading-${e}"><span class="number" aria-hidden="true">${e+1}</span>${escape(t.title)}</h2><p class="instruction">${escape(t.instruction)}</p>${t.bank?`<div class="bank"><b>Verb box:</b> ${t.bank.map(escape).join(' · ')}</div>`:''}${t.example?`<div class="example"><b>Example:</b> ${escape(t.example)}</div>`:''}<div class="items">${t.items.map((it,i)=>{
+ const id=`q-${e}-${i}`,attrs=`data-e="${e}" data-i="${i}"`,label=`<span class="qnum">${i+1}.</span> ${it.prompt}`;let body='';
+ if(t.type==='select'||t.type==='reading')body=`<label class="prompt" for="${id}">${label}</label><select id="${id}" ${attrs} aria-describedby="feedback-${e}-${i}"><option value="">Choose…</option>${t.options.map(o=>`<option value="${escape(o)}" ${state[e].answers[i]===o?'selected':''}>${escape(o)}</option>`).join('')}</select>`;
+ else if(t.type==='choice')body=`<fieldset style="border:0;margin:0;padding:0;min-width:0"><legend class="prompt">${label}</legend><div class="options">${it.options.map(o=>`<label class="option"><input type="radio" name="${id}" value="${escape(o)}" ${attrs} ${state[e].answers[i]===o?'checked':''} aria-describedby="feedback-${e}-${i}"><span>${escape(o)}</span></label>`).join('')}</div></fieldset>`;
+ else if(t.type==='writing')body=`<label class="prompt" for="${id}">${label}</label><textarea id="${id}" ${attrs} maxlength="3000" placeholder="Write your response here">${escape(state[e].answers[i])}</textarea>`;
+ else body=`<label class="prompt" for="${id}">${label}</label><input type="text" id="${id}" ${attrs} value="${escape(state[e].answers[i])}" maxlength="500" autocomplete="off" spellcheck="false" placeholder="${t.type==='repair'?'Type the corrected words':'Type the missing words'}" aria-describedby="feedback-${e}-${i}">`;
+ return `<div class="item" id="item-${e}-${i}">${body}<p class="feedback" id="feedback-${e}-${i}" aria-live="polite"></p></div>`;
+ }).join('')}</div><div class="actions">${t.type!=='writing'?`<button type="button" data-action="check" data-e="${e}">Check answers</button>`:''}<button type="button" class="secondary" data-action="retry" data-e="${e}">Try again</button></div><p class="section-status ${t.type==='writing'?'review':''}" id="status-${e}" role="status" aria-live="polite"></p></section>`).join('');
+ tasks.forEach((t,e)=>{if(t.type!=='writing')t.items.forEach((_,i)=>itemFeedback(e,i));});update();
+}
+function changed(e,i,value){state[e].answers[i]=value;state[e].checked[i]=false;if(tasks[e].type!=='writing')itemFeedback(e,i);clearCopy();update();}
+document.addEventListener('input',event=>{const t=event.target;if(t.id==='student-name'){name=t.value;clearCopy();save();return;}if(t.matches('input[type=text][data-e],textarea[data-e]'))changed(+t.dataset.e,+t.dataset.i,t.value);});
+document.addEventListener('change',event=>{const t=event.target;if(t.matches('select[data-e],input[type=radio][data-e]'))changed(+t.dataset.e,+t.dataset.i,t.value);});
+function report(){
+ const lines=['Phrasal verbs with look','Name: '+(name.trim()||'not given'),'Date: '+new Date().toLocaleString('en-GB'),''];let earned=0;
+ tasks.forEach((t,e)=>{lines.push(`Task ${e+1} — ${t.title}: ${sectionSummary(e)}`);if(t.type!=='writing')t.items.forEach((_,i)=>{if(state[e].checked[i]&&correct(e,i))earned++;});});
+ lines.push(`Total: ${earned} / ${total} correct (checked answers only; Task 6 is not scored).`,'','ANSWERS');
+ tasks.forEach((t,e)=>{lines.push('',`Task ${e+1} — ${t.title}`);t.items.forEach((it,i)=>{const a=state[e].answers[i].trim(),status=t.type==='writing'?(a?'teacher review':'unanswered') :!a?'unanswered':!state[e].checked[i]?'unchecked':correct(e,i)?'correct':'incorrect';lines.push(`${i+1}. ${plain(it.prompt)}`,`My answer: ${a||'(unanswered)'} [${status}]`);if(t.type!=='writing'&&state[e].checked[i]&&!correct(e,i))lines.push('Correct answer: '+it.answer);});});
+ lines.push('','MISTAKES FROM CHECKED ATTEMPTS (including mistakes later corrected)');
+ if(!history.length)lines.push('(no incorrect attempts recorded)');
+ history.forEach(h=>{const status=state[h.e].checked[h.i]&&correct(h.e,h.i)?'corrected':'not yet corrected and checked';lines.push(`Task ${h.e+1}, item ${h.i+1}: ${plain(tasks[h.e].items[h.i].prompt)}`,`Chosen answer: ${h.answer}`,`Correct answer: ${tasks[h.e].items[h.i].answer} [${status}]`);});return lines.join('\n');
+}
+async function copyResults(){
+ const value=report();let copied=false;
+ try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(value);copied=true;}}catch{}
+ if(!copied){$('manual').hidden=false;$('report').value=value;$('report').focus();$('report').select();try{copied=document.execCommand('copy');}catch{}}
+ if(copied){$('manual').hidden=true;$('copy-results').focus();$('copy-status').textContent='Copied. Paste your results into the chat.';}else $('copy-status').textContent='Automatic copying is unavailable. Select the text below and copy it manually.';
+}
+document.addEventListener('click',event=>{const b=event.target.closest('button');if(!b)return;if(b.id==='check-all'){tasks.forEach((_,e)=>check(e));return;}if(b.id==='copy-results'){copyResults();return;}if(!b.dataset.action)return;const e=+b.dataset.e;if(b.dataset.action==='check'){check(e);return;}if(b.dataset.action==='retry'){state[e]={answers:tasks[e].items.map(()=>''),checked:tasks[e].items.map(()=>false)};clearCopy();render();document.querySelector(`#task-${e} select,#task-${e} input,#task-${e} textarea`).focus();}});
+render();
+})();
+</script>
+</body>
+</html>
