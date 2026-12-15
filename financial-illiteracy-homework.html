@@ -15,13 +15,13 @@
 <div class="intro">
 <p>Practise financial and shopping vocabulary in new situations. Work from meaning to context, then try using the expressions yourself. Allow about 30–40 minutes.</p>
 <p class="muted">Complete each task, then select <strong>Check answers</strong>. Feedback will show the answer and explain it. <strong>Try again</strong> clears only that task. Capitalisation and extra spaces do not affect typed answers.</p>
-<nav aria-label="Homework tasks"><a href="#task1">1 · Money</a><a href="#task2">2 · Tactics</a><a href="#task3">3 · Expressions</a><a href="#task4">4 · Meaning</a><a href="#task5">5 · Repairs</a><a href="#writing">Optional writing</a></nav>
+<nav aria-label="Homework tasks"><a href="#task1">1 · Money</a><a href="#task2">2 · Tactics</a><a href="#task4">3 · Meaning</a><a href="#task5">4 · Repairs</a><a href="#writing">Optional writing</a></nav>
 <div class="overall" aria-live="polite" aria-atomic="true"><p id="overall"></p></div>
 <p class="hint" id="save-status">Your answers are saved in this browser when local storage is available. Nothing is submitted online.</p>
 </div>
 <div id="tasks"></div>
 <section class="panel" id="writing" aria-labelledby="writing-title">
-<h2 id="writing-title">6. A message to a friend <span class="optional-label">· optional</span></h2>
+<h2 id="writing-title">5. A message to a friend <span class="optional-label">· optional</span></h2>
 <p>Your friend wants to buy headphones after seeing an online offer. The page shows “Only 2 left”, hundreds of positive reviews and a preselected paid protection plan. Payment takes one click, and the price is displayed as several small installments.</p>
 <p>Write a message of <strong>70–100 words</strong>. Explain two tactics you notice, describe one possible money consequence, and suggest one way to pause before buying. Use at least <strong>two financial terms</strong> and <strong>two expressions about shopping psychology</strong> from the homework.</p>
 <label for="writing-answer"><strong>Your message</strong></label>
@@ -55,23 +55,13 @@ const tasks = [
 {q:'A delivery subscription is already selected in the basket. The customer keeps it because changing the selection takes effort.',a:'default choices',why:'A default is a preselected option that people may keep without actively choosing it.'},
 {q:'“8,000 shoppers recommend this coat.” The page uses other people’s approval to make the coat feel like a safe choice.',a:'social proof',why:'Social proof draws on other people’s recommendations or behaviour.'}
 ]},
-{id:'task3',title:'3. Inside the shopping decision',instructions:'Complete each sentence with an expression. The options already have the form needed. Use each option once.',type:'select',bank:['second thoughts','tap into','fall prey to','sweeten the deal','kick in','miss out','play down','nudge shoppers into'],items:[
-{q:'The discount was not enough to convince Jo, so the seller offered a free case to ___.',a:'sweeten the deal',why:'Sweeten the deal means make an offer more attractive.'},
-{q:'The site says the price rises at midnight. It makes people worry that they will ___ on a bargain.',a:'miss out',why:'Miss out on something means lose an opportunity to benefit from it.'},
-{q:'Brands can ___ our desire to belong by showing products used by people we admire.',a:'tap into',why:'Tap into means make use of something, here a desire or feeling.'},
-{q:'After checking her bank balance, Nina began to have ___ about the purchase she had planned.',a:'second thoughts',why:'Have second thoughts means begin to doubt or reconsider a decision.'},
-{q:'A free-delivery message can ___ adding something they had not intended to buy.',a:'nudge shoppers into',why:'Nudge someone into doing something means gently encourage that action.'},
-{q:'The advert mentions tiny weekly payments to ___ the seriousness of the debt.',a:'play down',why:'Play something down means make it seem less important or serious.'},
-{q:'One-click checkout can complete a sale before a customer’s doubts have time to ___.',a:'kick in',why:'Kick in means start to take effect.'},
-{q:'Even shoppers who know about pressure tactics can ___ them when they are tired or distracted.',a:'fall prey to',why:'Fall prey to means become a victim of something harmful or deceptive.'}
-]},
-{id:'task4',title:'4. Read between the lines',instructions:'Choose the interpretation that matches the whole message. Focus on meaning, not whether you agree with the shopper.',type:'radio',items:[
+{id:'task4',title:'3. Read between the lines',instructions:'Choose the interpretation that matches the whole message. Focus on meaning, not whether you agree with the shopper.',type:'radio',items:[
 {q:'“I’m broke this week, but I don’t owe anyone money.” What does the speaker mean?',options:['My debt is too large to manage.','I have no money available at the moment.','My credit score has fallen.'],a:'I have no money available at the moment.',why:'Being broke describes having no money. It does not necessarily mean being in debt.'},
 {q:'“The extra bag would sweeten the deal, but it wouldn’t reduce the interest.” What would change?',options:['The offer would include an additional benefit.','The borrowing charge would disappear.','The shopper would stop needing a loan.'],a:'The offer would include an additional benefit.',why:'An extra item can make the offer more attractive without changing borrowing costs.'},
 {q:'“I had second thoughts before my payment went through.” What happened?',options:['I was automatically charged for a subscription.','I decided there was no reason to reconsider.','I began to question the purchase before paying.'],a:'I began to question the purchase before paying.',why:'Second thoughts are doubts about an earlier decision; they are not a second payment.'},
 {q:'“The app plays down the debt by showing installments instead of the total amount owed.” What is the criticism?',options:['The app displays other shoppers’ recommendations.','The presentation makes the borrowing seem less serious.','The app tells customers that stock is limited.'],a:'The presentation makes the borrowing seem less serious.',why:'Play down refers to reducing the apparent importance or seriousness of something.'}
 ]},
-{id:'task5',title:'5. Repair the message',instructions:'Replace only the bold part with the correct expression from the lesson. Type the replacement, not the whole sentence. Keep the meaning in the clue.',type:'text',items:[
+{id:'task5',title:'4. Repair the message',instructions:'Replace only the bold part with the correct expression from the lesson. Type the replacement, not the whole sentence. Keep the meaning in the clue.',type:'text',items:[
 {q:'The café paid for its new oven with borrowed money. It decided to <b>finance a loan</b> from the bank.',plain:'The café paid for its new oven with borrowed money. It decided to [finance a loan] from the bank.',a:'take out a loan',variants:['take a loan out'],why:'Take out a loan is the borrowing expression. Finance is followed by the thing purchased: finance an oven.'},
 {q:'I will pay the total over eight months in eight equal <b>interests</b>.',a:'installments',variants:['instalments'],why:'Installments are the separate payments. Both American installments and British instalments are accepted.'},
 {q:'Milo’s repayments are more than he can manage. He is <b>drowning on debt</b>.',a:'drowning in debt',why:'The expression is drown in debt; after is, use drowning in debt.'},
