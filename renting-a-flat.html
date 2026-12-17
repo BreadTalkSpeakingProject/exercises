@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Renting a flat</title>
+<style>
+:root{color-scheme:light;--ink:#20352f;--muted:#506659;--green:#25634d;--line:#dbe4dc;--paper:#fff;--bg:#f4f6f1;--good:#1d6b49;--bad:#a13b2e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:900px;margin:auto;padding:36px 22px 56px}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;letter-spacing:-.045em;margin:0 0 25px;color:#234d3d}section,.results{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:0 0 18px;padding:24px;box-shadow:0 2px 6px #19352306}h2{font-size:1.24rem;line-height:1.4;margin:0 0 17px}ol{margin:0;padding-left:28px}li{padding:10px 0;border-bottom:1px solid #e8eee8}li:last-child{border-bottom:0}li::marker{font-weight:600;color:var(--muted)}label{display:block}input,select{font:inherit;color:var(--ink);background:#fff;border:1px solid #aebfb4;border-radius:8px;padding:9px 10px;width:100%;max-width:335px;min-height:44px;margin:7px 0 0}input:focus,select:focus,button:focus-visible,textarea:focus{outline:3px solid #92b8a1;outline-offset:2px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}button{font:600 15px/1.3 system-ui,sans-serif;cursor:pointer;min-height:44px;border:1px solid var(--green);border-radius:8px;padding:10px 15px;color:#fff;background:var(--green)}button.secondary{color:var(--green);background:#fff}button:hover{filter:brightness(.93)}.score{font-weight:600;margin-left:auto}.feedback{font-size:.92rem;margin:6px 0 0;overflow-wrap:anywhere}.correct{color:var(--good)}.wrong{color:var(--bad)}.unanswered{color:var(--muted)}.good-control{border-color:var(--good);background:#f1faf3}.bad-control{border-color:var(--bad);background:#fff7f5}.reading{padding:16px;background:#eff4ed;border-radius:10px;margin-bottom:14px;line-height:1.75}.reading p{margin:0 0 10px}.reading p:last-child{margin:0}.blank{font-weight:700;color:var(--green)}.results{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:0}.results strong{font-size:1.1rem}.results button{margin-left:auto}.status{flex-basis:100%;font-size:.9rem;color:var(--muted)}textarea{width:100%;min-height:180px;font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px}.hint{color:var(--muted);font-size:.9rem}@media(max-width:480px){main{padding:24px 12px 32px}section,.results{padding:16px;border-radius:12px}ol{padding-left:22px}input,select{max-width:none}.score{margin-left:0;flex-basis:100%}.results button{margin-left:0}}
+</style>
+</head>
+<body><main><h1>Renting a flat</h1><div id="tasks"></div><div class="results"><strong id="total" aria-live="polite">Total: not checked</strong><button id="copy">Copy results</button><div id="copyStatus" class="status" role="status" hidden></div><textarea id="copyFallback" aria-label="Results to copy" readonly hidden></textarea></div></main>
+<script>
+'use strict';
+const tasks=[
+{title:'1. Match the words and phrases to their meanings.',bank:['viewing','rent out','landlady','tenant','evict','real estate agent','rent a flat','landlord'],items:[
+['A person who pays to live in someone else’s property.','tenant','A tenant rents a place from its owner.'],
+['To make a tenant leave a property.','evict','To evict someone means to make them leave the property they rent.'],
+['A visit to a property to decide if you want to live there.','viewing','You arrange a viewing to see a property before renting it.'],
+['A man who owns a property and lets other people pay to live there.','landlord','A landlord is the owner who rents the property out.'],
+['To pay an owner regularly to live in an apartment.','rent a flat','You rent a flat when you pay to live in it.'],
+['Someone whose job is to help people buy, sell or rent properties.','real estate agent','An agent helps people find and arrange properties.'],
+['To let someone live in your property in exchange for money.','rent out','The owner rents out their property; the tenant rents it.'],
+['A woman who owns a property and lets other people pay to live there.','landlady','Landlady is the female equivalent of landlord.']]},
+{title:'2. Complete the sentences with the correct words or phrases.',bank:['utility bills','move out','furnished','amenities','pet-friendly','move in','security deposit','unfurnished'],items:[
+['Our dog is coming with us, so the flat has to be ____.','pet-friendly','A pet-friendly flat allows pets.'],
+['The rent doesn’t cover electricity, water or heating. We pay the ____ separately.','utility bills','These are the bills for basic services such as electricity and water.'],
+['The flat is completely empty. There isn’t even a bed. It’s ____.','unfurnished','An unfurnished flat comes without furniture.'],
+['The building has a gym, a pool and underground parking. There are some great ____.','amenities','Amenities are useful facilities and features.'],
+['I have to leave my old flat by the end of May. I’ll ____ on the 28th.','move out','Move out means to leave the place where you live.'],
+['We don’t need to buy a sofa or a bed because the flat is fully ____.','furnished','A furnished flat already has furniture.'],
+['Before we get the keys, we have to pay an extra £600, which we can get back if we leave the flat in good condition. It’s our ____.','security deposit','A security deposit is money held to cover possible damage or other agreed costs.'],
+['We’ve signed the contract and booked a van to take all our things to the new flat. We can finally ____ on Saturday.','move in','Move in means to start living in a new place.']]},
+{title:'3. Complete the sentences from memory. Use the English equivalent of the words in brackets.',items:[
+['We booked a ____ for tomorrow afternoon. (просмотр квартиры)','viewing','A viewing is an arranged visit to see a property.'],
+['My aunt wants to ____ her spare apartment while she’s abroad. (сдавать в аренду)','rent out','Rent out is used when the owner lets someone pay to use their property.'],
+['Do you know if the ____ are included in the monthly rent? (коммунальные платежи)','utility bills','The plural phrase is utility bills.'],
+['The ____ lives upstairs and owns the whole building. (хозяйка, сдающая жильё)','landlady','A landlady is a female property owner who rents it out.'],
+['We need to ____ by the end of the month because our contract is ending. (съехать)','move out','Move out means leave your current home.'],
+['The owner threatened to ____ the tenant. (выселить)','evict','Use evict + person.'],
+['Do you have to pay a ____ before you get the keys? (залог за квартиру)','security deposit','This is money paid at the beginning of a rental and held against possible costs.'],
+['Luckily, the building is ____ and we can bring both our cats. (разрешено проживание с питомцами)','pet-friendly','Pet-friendly means pets are allowed.',['pet friendly']]]},
+{title:'4. Read the message and complete the gaps.',bank:['move in','tenant','unfurnished','amenities','rent a flat','real estate agent','landlord'],reading:'<p>Hey Ben,</p><p>I’m looking to <span class="blank">(1)</span> near work. Yesterday a <span class="blank">(2)</span> showed me a place I really liked. It’s <span class="blank">(3)</span>, so I’ll need to buy a bed and a table, but the building has great <span class="blank">(4)</span>, including a gym and a bike room.</p><p>The <span class="blank">(5)</span> owns the building and seems pretty friendly. The current <span class="blank">(6)</span> is staying until the end of the month, so I can <span class="blank">(7)</span> on the first of January.</p><p>Wish me luck!</p>',items:[
+['I’m looking to (1) ____ near work.','rent a flat','The speaker wants to pay to live in a flat.'],
+['(2) ____ showed me a place I really liked.','real estate agent','An agent shows potential renters properties.'],
+['It’s (3) ____, so I’ll need to buy a bed and a table.','unfurnished','The flat has no furniture.'],
+['The building has great (4) ____, including a gym and a bike room.','amenities','A gym and bike room are examples of amenities.'],
+['The (5) ____ owns the building and seems pretty friendly.','landlord','The landlord owns and rents out the building.'],
+['The current (6) ____ is staying until the end of the month.','tenant','The tenant is the person renting the flat now.'],
+['I can (7) ____ on the first of January.','move in','Move in means begin living in the new place.']]}
+];
+const norm=s=>s.trim().toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?]+$/,'').replace(/\s+/g,' ');
+const states=tasks.map(t=>t.items.map(()=>null));
+const root=document.querySelector('#tasks');
+const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+function score(i){let s=states[i];return {right:s.filter(r=>r?.status==='correct').length,wrong:s.filter(r=>r?.status==='wrong').length,blank:s.filter(r=>r?.status==='unanswered').length,unchecked:s.filter(r=>r===null).length,n:s.length}}
+function scoreText(s){return s.unchecked===s.n?'Not checked':s.right+'/'+s.n+(s.blank?' · '+s.blank+' unanswered':'')+(s.unchecked?' · '+s.unchecked+' unchecked':'')}
+function refresh(){const a=states.map((_,i)=>score(i));const n=a.reduce((o,s)=>{for(const k of Object.keys(s))o[k]=(o[k]||0)+s[k];return o},{});document.querySelector('#total').textContent='Total: '+scoreText(n)}
+tasks.forEach((t,i)=>{
+ const sec=make('section');sec.append(make('h2','',t.title));
+ if(t.reading){const r=make('div','reading');r.innerHTML=t.reading;sec.append(r)}
+ const list=make('ol');const controls=[];const feedback=[];
+ t.items.forEach((q,j)=>{
+  const li=make('li'), label=make('label','',q[0]);const control=make(t.bank?'select':'input');control.id='q-'+i+'-'+j;label.htmlFor=control.id;
+  if(t.bank){const ph=make('option','','Choose an answer');ph.value='';control.append(ph);for(const word of t.bank){const opt=make('option','',word);opt.value=word;control.append(opt)}}else{control.type='text';control.autocomplete='off';control.spellcheck=false;control.placeholder='Type your answer'}
+  const f=make('div','feedback');f.id='feedback-'+i+'-'+j;f.setAttribute('aria-live','polite');control.setAttribute('aria-describedby',f.id);
+  li.append(label,control,f);list.append(li);controls.push(control);feedback.push(f);
+  control.addEventListener('input',()=>{states[i][j]=null;control.classList.remove('good-control','bad-control');f.textContent='';f.className='feedback';scoreEl.textContent=scoreText(score(i));refresh()});
+ });
+ sec.append(list);
+ const bar=make('div','controls'),check=make('button','','Check answers'),retry=make('button','secondary','Try again'),scoreEl=make('span','score','Not checked');scoreEl.setAttribute('aria-live','polite');
+ check.onclick=()=>{t.items.forEach((q,j)=>{const val=controls[j].value.trim(), correct=[q[1],...(q[3]||[])].some(a=>norm(a)===norm(val)),status=!val?'unanswered':correct?'correct':'wrong';states[i][j]={status,value:val};controls[j].classList.toggle('good-control',status==='correct');controls[j].classList.toggle('bad-control',status==='wrong');feedback[j].className='feedback '+status;feedback[j].textContent=status==='correct'?'Correct. '+q[2]:(status==='unanswered'?'Unanswered. ':'Incorrect. ')+'Answer: '+q[1]+'. '+q[2]});scoreEl.textContent=scoreText(score(i));refresh()};
+ retry.onclick=()=>{controls.forEach((c,j)=>{c.value='';c.classList.remove('good-control','bad-control');feedback[j].textContent='';feedback[j].className='feedback';states[i][j]=null});scoreEl.textContent=scoreText(score(i));refresh();controls[0].focus()};
+ bar.append(check,retry,scoreEl);sec.append(bar);root.append(sec)
+});
+function buildResults(){const lines=['Renting a flat',document.querySelector('#total').textContent];tasks.forEach((t,i)=>{lines.push('', 'Task '+(i+1)+': '+scoreText(score(i)));t.items.forEach((q,j)=>{const r=states[i][j];if(r?.status==='correct')return;const current=document.getElementById('q-'+i+'-'+j).value.trim();lines.push((j+1)+'. '+q[0]);lines.push('Your answer: '+(current||'(blank)')+' ['+(r?.status||'unchecked')+']');if(r)lines.push('Correct answer: '+q[1])})});return lines.join('\n')}
+document.querySelector('#copy').onclick=async()=>{const text=buildResults(), status=document.querySelector('#copyStatus'), fallback=document.querySelector('#copyFallback');status.hidden=false;try{await navigator.clipboard.writeText(text);status.textContent='Results copied.';fallback.hidden=true}catch(e){fallback.hidden=false;fallback.value=text;fallback.focus();fallback.select();status.textContent='Select and copy the results below.'}};
+</script></body></html>
