@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Film vocabulary | Homework</title>
+<style>
+:root{color-scheme:dark;--bg:#11141a;--panel:#1b2029;--panel2:#232936;--text:#f4f3ef;--muted:#b9c0cc;--line:#343c4a;--accent:#f4c778;--green:#a4e7b6;--red:#ffc0b7;--blue:#aac7ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:14px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(920px,100% - 32px);margin:0 auto;padding:42px 0 56px}
+header{padding:24px 0 29px;border-bottom:1px solid var(--line);margin-bottom:24px}
+h1{font-size:clamp(2rem,7vw,3rem);line-height:1.08;letter-spacing:-.04em;margin:0 0 14px}
+header p{max-width:670px;color:var(--muted);margin:0}
+.progress{margin:20px 0 31px;display:grid;grid-template-columns:1fr auto;gap:7px 16px;align-items:center;color:var(--muted);font-size:.9rem}
+.progress strong{color:var(--text)}
+progress{grid-column:1/-1;width:100%;height:8px;appearance:none;border:0;border-radius:20px;background:#303746;overflow:hidden}
+progress::-webkit-progress-bar{background:#303746;border-radius:20px}
+progress::-webkit-progress-value{background:var(--accent);border-radius:20px}
+progress::-moz-progress-bar{background:var(--accent);border-radius:20px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+nav a{color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 12px;text-decoration:none;font-size:.88rem}
+nav a:hover{border-color:var(--accent);color:var(--accent)}
+section{background:var(--panel);margin-bottom:24px;border:1px solid var(--line);border-radius:16px;padding:clamp(17px,4vw,27px);scroll-margin-top:12px}
+h2{font-size:1.42rem;line-height:1.25;margin:0 0 8px;letter-spacing:-.025em}
+.instructions{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+.bank{border:1px solid var(--line);border-radius:10px;padding:13px;display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 16px;background:#171c24}
+.bank-label{width:100%;font-size:.77rem;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.chip{display:inline-block;background:var(--panel2);border-radius:6px;padding:4px 10px;color:var(--text);font-size:.91rem}
+.item{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
+.item-number{color:var(--accent);font-weight:600;font-size:.9rem;padding-top:1px}
+.prompt{display:block;margin:0 0 11px;line-height:1.53}
+select,input[type=text]{font:inherit;color:var(--text);background:#121720;border:1px solid #495364;border-radius:8px;padding:10px 12px;width:100%;max-width:430px;min-height:44px}
+select:invalid{color:var(--muted)}
+select:focus,input:focus,button:focus-visible,a:focus-visible,.option:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.option-grid{display:flex;flex-wrap:wrap;gap:8px}
+.option{background:#121720;border:1px solid #495364;border-radius:8px;padding:8px 11px;display:flex;align-items:center;gap:8px;cursor:pointer;min-height:42px;line-height:1.25}
+.option:hover{border-color:var(--accent)}
+.option:has(input:checked){border-color:var(--accent);background:#353024}
+.option input{accent-color:var(--accent);margin:0}
+.feedback{margin:9px 0 0;font-size:.9rem;line-height:1.45}
+.feedback:empty{display:none}
+.feedback.good{color:var(--green)} .feedback.bad{color:var(--red)} .feedback.blank{color:var(--muted)}
+.item.correct select,.item.correct input[type=text]{border-color:#72af86}.item.incorrect select,.item.incorrect input[type=text]{border-color:#be756e}
+.controls{border-top:1px solid var(--line);padding-top:17px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+button{border:1px solid transparent;border-radius:9px;font:inherit;font-weight:650;font-size:.93rem;cursor:pointer;min-height:44px;padding:9px 15px}
+.check{background:var(--accent);color:#242016}
+.check:hover{background:#ffdb97}
+.reset{border-color:#495364;color:var(--text);background:transparent}
+.reset:hover{border-color:var(--accent)}
+.result{margin:0 0 0 auto;font-size:.92rem;color:var(--muted)}
+footer{color:var(--muted);font-size:.87rem;text-align:center;padding:4px 0 0}
+@media(min-width:710px){.compact .item-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,235px);align-items:center;gap:10px 20px}.compact .prompt{margin:0}.compact .feedback{grid-column:1/-1;margin:0}}
+@media(max-width:500px){main{width:calc(100% - 24px);padding-top:14px}header{padding-top:15px}.item{grid-template-columns:22px minmax(0,1fr);gap:6px}.result{width:100%;margin:1px 0 0}nav a{padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Film vocabulary</h1>
+<p>Practise describing films, talking about franchises and identifying common story tropes. Check each exercise when you finish. You can try it again with the questions and answers in a new order.</p>
+</header>
+<div class="progress"><span><strong id="progress-count">0 / 0</strong> answers checked and correct</span><span id="completed-count">0 / 5 tasks checked</span><progress id="overall" value="0" max="1" aria-label="Correct answers"></progress></div>
+<nav id="navigation" aria-label="Exercises"></nav>
+<div id="exercises"></div>
+<footer>British and American spelling variants are accepted where appropriate.</footer>
+<noscript><p>Please enable JavaScript to use the self-checking exercises.</p></noscript>
+</main>
+<script>
+"use strict";
+const adjectives = ["acclaimed","clunky","formulaic","lacklustre","panned","profound","riveting"];
+const terms = ["sequel","prequel","spin-off","remake","franchise","trilogy","CGI","merchandise","character development","slapstick comedy","trope"];
+const tropes = ["coming-of-age","fall from grace","love triangle","rags to riches","redemption arc","underdog"];
+const phrases = ["well received","lack of substance","over-reliance on","tackles","light-hearted","live up to expectations","spark interest","a huge gamble","let down by","audience engagement","face overwhelming odds"];
+const q = (prompt, answer, why, choices, alternatives=[]) => ({prompt,answer,why,choices,alternatives});
+const data = [
+ {id:"descriptions",label:"1. Meanings",title:"1. What do these words mean?",instruction:"Choose the adjective that matches each definition.",kind:"select",compact:true,bank:adjectives,items:[
+  q("Publicly praised for being excellent.","acclaimed","An acclaimed film has received a lot of praise."),
+  q("Awkward, poorly put together or difficult to follow.","clunky","Clunky dialogue or storytelling feels awkward or unnatural."),
+  q("Following a familiar, predictable pattern.","formulaic","A formulaic film follows a familiar formula rather than surprising you."),
+  q("Disappointingly dull or uninspiring.","lacklustre","Lacklustre describes something that lacks energy, interest or quality."),
+  q("Strongly criticised in reviews.","panned","If a film is panned, critics have given it very negative reviews."),
+  q("Dealing with serious, meaningful ideas in a thoughtful way.","profound","A profound film or idea has depth and significance."),
+  q("So interesting or exciting that you cannot stop paying attention.","riveting","Riveting describes something that keeps you completely absorbed.")
+ ]},
+ {id:"reviews",label:"2. Film reviews",title:"2. Read the film reviews",instruction:"Choose the most accurate word for each review.",kind:"radio",items:[
+  q("The cast was excellent, and I was on the edge of my seat right through to the credits. A completely ___ film.","riveting","The reviewer could not stop watching.",["riveting","profound","lacklustre"]),
+  q("The plot contains exactly the same twists as every other romantic comedy. It's incredibly ___.","formulaic","The film follows an overly familiar pattern.",["formulaic","clunky","acclaimed"]),
+  q("The characters' conversations sound unnatural, and the scenes don't fit together smoothly. The storytelling is ___.","clunky","Clunky describes awkward construction or execution.",["clunky","panned","profound"]),
+  q("The film was ___ at several festivals, where reviewers praised its performances and direction.","acclaimed","The positive reception is what makes it acclaimed.",["acclaimed","panned","lacklustre"]),
+  q("I expected much more. The performances had no energy, and I didn't care what happened to the characters. It was ___.","lacklustre","The reviewer found the film dull and disappointing.",["lacklustre","riveting","profound"]),
+  q("Almost every reviewer gave the film a terrible rating. It was ___ by the critics.","panned","Panned refers to strong criticism in reviews.",["panned","acclaimed","formulaic"]),
+  q("The film left me thinking about grief, forgiveness and what it means to have a good life. It was a genuinely ___ experience.","profound","The film explored deep, meaningful ideas.",["profound","clunky","lacklustre"])
+ ]},
+ {id:"terms",label:"3. Film terminology",title:"3. Talk about the film industry",instruction:"Complete each definition with a term from the box. Type the whole term.",kind:"text",bank:terms,items:[
+  q("A film that continues the story of an earlier film is a ___.","sequel","A sequel takes place after the original story."),
+  q("A film that tells the story of events before an existing film is a ___.","prequel","A prequel explores earlier events."),
+  q("A new film or series focusing on a character or setting from an existing production is a ___.","spin-off","A spin-off branches away from the original production.",null,["spinoff","spin off"]),
+  q("A newer version of an existing film is a ___.","remake","A remake tells an existing film's story again."),
+  q("A group of related films and associated products or productions is a ___.","franchise","A franchise can include several films, spin-offs and related products."),
+  q("A series of exactly three films is a ___.","trilogy","A trilogy consists of three works."),
+  q("Visual material created using computers is called ___.","CGI","CGI stands for computer-generated imagery.",null,["computer-generated imagery","computer generated imagery"]),
+  q("Products connected to a film, such as branded toys or clothing, are called ___.","merchandise","Merchandise includes products sold in connection with a film."),
+  q("The way a fictional person grows, changes or becomes more complex throughout a story is called ___.","character development","Character development describes how a character changes or is explored."),
+  q("Humour based on exaggerated physical actions, such as slipping, falling or bumping into things, is ___.","slapstick comedy","Slapstick comedy uses physical humour.",null,["slapstick"]),
+  q("A recognisable, recurring theme, plot device or character type in stories is a ___.","trope","A trope is a familiar storytelling pattern.")
+ ]},
+ {id:"tropes",label:"4. Story tropes",title:"4. Identify the story trope",instruction:"Read each fictional story summary and choose the trope that fits best.",kind:"select",bank:tropes,compact:true,items:[
+  q("A shy teenager leaves home for the first time and gradually learns to make independent decisions.","coming-of-age","A coming-of-age story focuses on growing up and becoming more mature.",null,["coming of age"]),
+  q("A powerful, respected politician loses their reputation, career and influence after a scandal.","fall from grace","A fall from grace involves losing a previously admired or powerful position."),
+  q("Maya must choose between her childhood sweetheart and someone she has recently fallen in love with.","love triangle","A love triangle involves romantic feelings among three people."),
+  q("A young person grows up in poverty and eventually builds a successful business and becomes wealthy.","rags to riches","Rags to riches describes a journey from poverty to wealth.",null,["rags-to-riches"]),
+  q("After years of betraying their friends, a selfish character accepts responsibility and works to put things right.","redemption arc","A redemption arc follows a character who tries to make amends for past wrongs."),
+  q("An inexperienced local football team with very few resources competes against a much stronger team. Everyone expects them to lose.","underdog","The underdog is the character or team expected to lose against stronger opponents.",null,["underdog story","the underdog"])
+ ]},
+ {id:"phrases",label:"5. Expressions",title:"5. Complete the sentences",instruction:"Use the expressions in the box. Type the missing word or phrase without adding extra words.",kind:"text",bank:phrases,items:[
+  q("The film was ___ by critics and audiences alike; most of the reviews were positive.","well received","Well received means that something has been appreciated or praised.",null,["well-received"]),
+  q("The film looks spectacular, but its shallow story and forgettable characters reveal a real ___.","lack of substance","A lack of substance is a lack of meaningful or important content."),
+  q("The director's ___ CGI leaves little room for practical effects or convincing performances.","over-reliance on","Over-reliance on something means depending on it too much.",null,["overreliance on","over reliance on"]),
+  q("The film ___ profound themes, including loneliness and the fear of growing old.","tackles","To tackle a theme is to deal with or explore it."),
+  q("I didn't want to watch anything serious, so I chose a ___ comedy.","light-hearted","A light-hearted film is cheerful rather than serious.",null,["lighthearted","light hearted"]),
+  q("With so much excitement surrounding the release, it's going to be difficult for the sequel to ___.","live up to expectations","To live up to expectations means to be as good as people hoped.",null,["live up to people's expectations","live up to audience expectations","live up to the audience's expectations"]),
+  q("The studio released a short trailer to ___ in the upcoming film.","spark interest","To spark interest is to make people curious or interested."),
+  q("Financing an expensive film with an entirely new story and no established audience can be ___.","a huge gamble","A huge gamble is a decision involving a lot of risk."),
+  q("I loved the first two films, but I felt ___ the final instalment.","let down by","To feel let down by something is to be disappointed by it."),
+  q("The filmmakers monitor ___ to see how actively viewers interact with trailers, posts and other promotional content.","audience engagement","Audience engagement is the extent to which viewers take an active interest."),
+  q("The heroes must ___ if they want to survive against a much more powerful enemy.","face overwhelming odds","Facing overwhelming odds means dealing with an extremely difficult situation.")
+ ]}
+];
+const variants={"lacklustre":["lackluster"],"spin-off":["spinoff","spin off"],"coming-of-age":["coming of age"],"rags to riches":["rags-to-riches"],"underdog":["underdog story","the underdog"]};
+const state=new Map();
+const make=(tag,cls,content)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(content!==undefined)node.textContent=content;return node;};
+const shuffle=list=>{const out=[...list];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;};
+const normalize=s=>s.trim().toLowerCase().replace(/[‘’]/g,"'").replace(/[‐‑‒–—]/g,"-").replace(/[.!?;]+$/,"").replace(/\s+/g," ").trim();
+const answersFor=item=>[item.answer,...(variants[item.answer]||[]),...item.alternatives].map(normalize);
+const total=data.reduce((sum,section)=>sum+section.items.length,0);
+function refresh(){
+ let score=0,checked=0;
+ for(const entry of state.values())if(entry.checked){score+=entry.score;checked++;}
+ document.querySelector("#progress-count").textContent=score+" / "+total;
+ document.querySelector("#completed-count").textContent=checked+" / "+data.length+" tasks checked";
+ const bar=document.querySelector("#overall");bar.max=total;bar.value=score;
+}
+function makeSection(section){
+ const existing=document.getElementById(section.id);
+ const root=make("section",section.compact?"compact":"");root.id=section.id;
+ const heading=make("h2","",section.title);heading.id=section.id+"-title";root.setAttribute("aria-labelledby",heading.id);root.append(heading,make("p","instructions",section.instruction));
+ if(section.kind==="text"){
+  const bank=make("div","bank");
+  bank.append(make("span","bank-label","WORD BANK"));
+  for(const word of shuffle(section.bank))bank.append(make("span","chip",word));
+  root.append(bank);
+ }
+ const rows=[];
+ const items=shuffle(section.items);
+ const result=make("p","result","Not checked yet");result.setAttribute("aria-live","polite");
+ const entry={checked:false,score:0};state.set(section.id,entry);
+ function changed(row){
+  row.node.classList.remove("correct","incorrect");
+  row.feedback.className="feedback";row.feedback.textContent="";
+  if(entry.checked){entry.checked=false;entry.score=0;result.textContent="Answers changed. Check again.";refresh();}
+ }
+ items.forEach((item,index)=>{
+  const itemId=section.id+"-"+index;
+  const row=make("div","item");row.append(make("span","item-number",(index+1)+"."));
+  const body=make("div","item-body"),prompt=make(section.kind==="radio"?"p":"label","prompt",item.prompt);
+  prompt.id=itemId+"-prompt";if(section.kind!=="radio")prompt.htmlFor=itemId;
+  body.append(prompt);
+  let control,read;
+  const feedback=make("p","feedback");feedback.id=itemId+"-feedback";feedback.setAttribute("aria-live","polite");
+  if(section.kind==="select"){
+   control=make("select");control.id=itemId;control.setAttribute("aria-describedby",feedback.id);
+   const defaultOption=make("option","","Choose an answer");defaultOption.value="";defaultOption.disabled=true;defaultOption.selected=true;control.append(defaultOption);
+   for(const option of shuffle(section.bank)){const o=make("option","",option);o.value=option;control.append(o);}
+   read=()=>control.value;
+  }else if(section.kind==="radio"){
+   control=make("div","option-grid");control.setAttribute("role","radiogroup");control.setAttribute("aria-labelledby",prompt.id);control.setAttribute("aria-describedby",feedback.id);
+   for(const option of shuffle(item.choices)){const label=make("label","option"),input=make("input");input.type="radio";input.name=itemId;input.value=option;label.append(input,make("span","",option));control.append(label);}
+   read=()=>control.querySelector("input:checked")?.value||"";
+  }else{
+   control=make("input");control.type="text";control.id=itemId;control.placeholder="Type your answer";control.autocomplete="off";control.autocapitalize="off";control.spellcheck=false;control.setAttribute("aria-describedby",feedback.id);
+   read=()=>control.value;
+  }
+  body.append(control,feedback);row.append(body);root.append(row);
+  const rec={node:row,feedback,read,item,control};rows.push(rec);
+  control.addEventListener(section.kind==="text"?"input":"change",()=>changed(rec));
+ });
+ const buttons=make("div","controls"),check=make("button","check","Check answers"),reset=make("button","reset","Try again");
+ check.type=reset.type="button";
+ check.addEventListener("click",()=>{
+  let correct=0,empty=0;
+  for(const row of rows){
+   const value=normalize(row.read());row.node.classList.remove("correct","incorrect");row.feedback.className="feedback";
+   if(!value){empty++;row.feedback.classList.add("blank");row.feedback.textContent="Not answered yet.";continue;}
+   if(answersFor(row.item).includes(value)){
+    correct++;row.node.classList.add("correct");row.feedback.classList.add("good");row.feedback.textContent="Correct. "+row.item.why;
+   }else{
+    row.node.classList.add("incorrect");row.feedback.classList.add("bad");row.feedback.textContent="Answer: "+row.item.answer+". "+row.item.why;
+   }
+  }
+  entry.checked=true;entry.score=correct;
+  result.textContent=correct+" / "+items.length+" correct"+(empty?" · "+empty+" unanswered":"")+(correct===items.length?" · All correct!":"");
+  refresh();
+ });
+ reset.addEventListener("click",()=>{const newRoot=makeSection(section);newRoot.querySelector("h2").tabIndex=-1;newRoot.querySelector("h2").focus({preventScroll:true});newRoot.scrollIntoView({block:"start",behavior:"auto"});});
+ buttons.append(check,reset,result);root.append(buttons);
+ if(existing)existing.replaceWith(root);else document.querySelector("#exercises").append(root);
+ refresh();return root;
+}
+for(const section of data){
+ const link=make("a","",section.label);link.href="#"+section.id;document.querySelector("#navigation").append(link);makeSection(section);
+}
+</script>
+</body>
+</html>
