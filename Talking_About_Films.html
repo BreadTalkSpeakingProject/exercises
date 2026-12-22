@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Talking about films</title>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:800px;background:#fff9e9;color:#202336;font:17px/1.5 system-ui;padding:16px}h1{background:#ffe575;padding:24px;border:2px solid;border-radius:20px;box-shadow:4px 5px #202336;font-size:clamp(28px,6vw,46px);letter-spacing:-1px}section,footer{background:white;border:1px solid #d5d4ce;border-radius:18px;padding:clamp(14px,4vw,30px);margin:22px 0}h2{color:#254bb5;margin:0;font-size:23px}article,details{padding:14px;margin:12px 0;border-radius:12px;background:#edf2ff}article:nth-of-type(even),details:nth-of-type(even){background:#ffede7}button,select{font:inherit;border:1px solid #989fb8;background:white;color:inherit;padding:10px;border-radius:10px;cursor:pointer;margin:6px 4px 0 0;max-width:100%}select,textarea,audio{width:100%}button:first-of-type{background:#284eb9;color:white;border-color:#284eb9}label{display:block;background:#ffffffbb;border-radius:9px;padding:9px;margin-top:6px;cursor:pointer}input{accent-color:#234bbc}small,output{display:block;font-weight:600;margin-top:6px}summary{cursor:pointer;font-weight:650}textarea{height:160px}button:disabled{opacity:.55}mark{background:#fff1a7}</style>
+<h1>Talking about films</h1><main></main><footer><strong id=total></strong><br><button id=copy>Copy Results</button><textarea hidden readonly aria-label="Results"></textarea></footer>
+<section id=days><h2>4. Seven days of film stories</h2><p>Choose one prompt each day. Record a voice message, listen back, improve one or two phrases and record your answer again. Keep your main point and one specific detail in the second recording.</p><p>Use your phone’s voice recorder. Tick off each step here. Only your checklist is saved in this browser.</p></section>
+<script>
+const tasks=[
+["Keep the conversation going","Choose the phrase that fits each conversation. Use each phrase once.",["Come to think of it…","What I’m trying to say is…","Let me think for a second.","It’s kind of like…","Actually, let me rephrase that.","Anyway, getting back to…"],[
+["You’ve been talking about lunch during a meeting. ___ the budget, can we afford a new laptop?",5],
+["A friend has never seen a tram. “___ a train that runs along city streets.”",3],
+["“Which day works best for you?” “___ I need to check my calendar.”",2],
+["You’ve just remembered an exception. “I’ve never missed a flight. ___ I did miss one in May!”",0],
+["Your friend looks confused. Clarify your point. “___ I’d love to come, but I can’t afford the trip.”",1],
+["You called the hotel terrible. Correct that description. “___ The hotel was fine. It was the location I hated.”",4]]],
+["Avoid repetition","Replace the highlighted words. Type one word beginning with the letter shown. The rest of the sentence is already written.",null,[
+["I’d say the cast was great. <mark>I’d say</mark> the script needed work. → The way I ___ it, the script needed work. (s)", "see"],
+["We got tickets and then grabbed dinner. <mark>And then</mark> we went inside. → After ___, we went inside. (t)","that"],
+["I left because I was tired and <mark>because</mark> the noise was unbearable. → I was tired. On ___ of that, the noise was unbearable. (t)","top"],
+["I think it’s funny. <mark>I think</mark> you’d enjoy it too. → I have a ___ you’d enjoy it too. (f)","feeling"],
+["We sat down and then the lights went out. <mark>And then</mark> the film began. → A few moments ___, the film began. (l)","later"],
+["I’d say it’s overrated. <mark>I’d say</mark> the book is better. → If you ___ me, the book is better. (a)","ask"]]],
+["Make it sound natural","Choose the sentence you’d use in conversation.",null,[
+["Talking about your first viewing",1,"When I first time watched it, I was surprised.","The first time I watched it, I was surprised."],
+["Describing a slow film",0,"There isn’t much action in it.","There aren’t much action in it."],
+["Describing an ambiguous ending",0,"The ending leaves you wondering what really happened.","The ending leaves you wonder what really happened."],
+["Comparing superhero movies",1,"The plot always feel the same.","The plot always feels the same."],
+["Explaining why viewers disagree",1,"The film leaves plenty room for interpretation.","The film leaves plenty of room for interpretation."],
+["Describing the two neighbors",0,"They find out their spouses are having an affair.","They find out their spouses having an affair."]]]]
+const $=s=>document.querySelector(s),groups=[]
+tasks.forEach(([title,hint,bank,rows],i)=>{
+let box=document.createElement('section');$('main').append(box);box.innerHTML='<h2>'+(i+1)+'. '+title+'</h2><p>'+hint+'</p>'
+let items=rows.map(([q,k,...opts],j)=>{
+let a=document.createElement('article');box.append(a);let name='q'+i+j
+a.innerHTML=(j+1)+'. '+q+'<br>'+(bank?'<select aria-label="Phrase '+(j+1)+'"><option value="">Choose a phrase</option>'+bank.map(x=>'<option>'+x+'</option>').join('')+'</select>':i===1?'<input aria-label="Missing word '+(j+1)+'" style="font:inherit;padding:9px;width:100%;margin-top:8px" autocomplete=off>':opts.map(x=>'<label><input type=radio name='+name+' value="'+x+'"> '+x+'</label>').join(''))+'<small></small>'
+return {q:a.textContent.split('Choose a phrase')[0].split(opts[0]||'§')[0],key:bank?bank[k]:opts[k]||k,read:()=> (a.querySelector(i===2?'input:checked':'select,input')?.value||'').trim(),msg:a.querySelector('small')}
+})
+box.insertAdjacentHTML('beforeend','<button>Check answers</button><button>Try again</button><output aria-live=polite></output>')
+let g={title,items,box,checked:false};groups.push(g)
+box.oninput=()=>{g.checked=false;render()}
+box.querySelector('button').onclick=()=>{g.checked=true;render()}
+box.querySelectorAll('button')[1].onclick=()=>{box.querySelectorAll('input,select').forEach(e=>e.type==='radio'?e.checked=false:e.value='');g.checked=false;render()}
+})
+function render(){
+let score=0,checked=0,lines=[document.title]
+groups.forEach(g=>{let n=0,empty=0,errors=[]
+g.items.forEach(({q,key,read,msg})=>{let v=read(),ok=v.toLowerCase()===key.toLowerCase();if(!v)empty++
+if(g.checked&&ok)n++
+msg.textContent=!g.checked?'':ok?'✓ Correct':!v?'Unanswered':'Try again. Answer: '+key
+msg.style.color=ok?'#116540':'#97341e'
+if(!v||!g.checked||!ok)errors.push(q+' | '+(v||'Unanswered')+(g.checked?' → '+key:' (unchecked)'))
+})
+if(g.checked)checked+=g.items.length;score+=n
+let status=(g.checked?n+'/'+g.items.length:'Unchecked')+' · '+empty+' unanswered'
+g.box.querySelector('output').textContent=status;lines.push(g.title+' '+status,...errors)})
+$('#total').textContent=score+' correct · '+checked+' of 18 checked'
+return [...lines,$('#total').textContent,'Speaking days completed: '+[...document.querySelectorAll('details')].filter(d=>d.querySelectorAll(':checked').length===3).length+'/7'].join('\n')}
+$('#copy').onclick=async()=>{let t=$('textarea');t.value=render();try{await navigator.clipboard.writeText(t.value);$('#copy').textContent='Copied';setTimeout(()=>$('#copy').textContent='Copy Results',1800)}catch{t.hidden=false;t.select()}}
+;['A film you couldn’t get into at first','A series that lived up to the hype','A character you found hard to believe','A story that hit close to home','A film you wish you could watch for the first time again','A film that’s right up your alley','A recommendation for someone with very different tastes'].forEach((p,i)=>{
+let d=document.createElement('details');$('#days').append(d);d.innerHTML='<summary>Day '+(i+1)+'. '+p+'</summary>'+['Recorded my first answer','Listened back and improved one or two phrases','Recorded again with my main point and one detail'].map(x=>'<label><input type=checkbox> '+x+'</label>').join('')
+d.querySelectorAll('input').forEach((e,j)=>{let k='filmweek-v1-'+i+j;try{e.checked=localStorage[k]==='1'}catch{}e.onchange=()=>{try{localStorage[k]=+e.checked}catch{}}})})
+render()
+</script></html>
