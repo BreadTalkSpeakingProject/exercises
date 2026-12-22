@@ -52,10 +52,10 @@ if(g.checked)checked+=g.items.length;score+=n
 let status=(g.checked?n+'/'+g.items.length:'Unchecked')+' · '+empty+' unanswered'
 g.box.querySelector('output').textContent=status;lines.push(g.title+' '+status,...errors)})
 $('#total').textContent=score+' correct · '+checked+' of 18 checked'
-return [...lines,$('#total').textContent,'Speaking days completed: '+[...document.querySelectorAll('details')].filter(d=>d.querySelectorAll(':checked').length===3).length+'/7'].join('\n')}
+return [...lines,$('#total').textContent,'Speaking days completed: '+[...document.querySelectorAll('details')].filter(d=>d.querySelectorAll(':checked').length===2).length+'/7'].join('\n')}
 $('#copy').onclick=async()=>{let t=$('textarea');t.value=render();try{await navigator.clipboard.writeText(t.value);$('#copy').textContent='Copied';setTimeout(()=>$('#copy').textContent='Copy Results',1800)}catch{t.hidden=false;t.select()}}
 ;['A film you couldn’t get into at first','A series that lived up to the hype','A character you found hard to believe','A story that hit close to home','A film you wish you could watch for the first time again','A film that’s right up your alley','A recommendation for someone with very different tastes'].forEach((p,i)=>{
-let d=document.createElement('details');$('#days').append(d);d.innerHTML='<summary>Day '+(i+1)+'. '+p+'</summary>'+['Recorded my first answer','Listened back and improved one or two phrases','Recorded again with my main point and one detail'].map(x=>'<label><input type=checkbox> '+x+'</label>').join('')
-d.querySelectorAll('input').forEach((e,j)=>{let k='filmweek-v1-'+i+j;try{e.checked=localStorage[k]==='1'}catch{}e.onchange=()=>{try{localStorage[k]=+e.checked}catch{}}})})
+let d=document.createElement('details');$('#days').append(d);d.innerHTML='<summary>Day '+(i+1)+'. '+p+'</summary>'+['Recorded my original answer','Recorded my improved answer'].map(x=>'<label><input type=checkbox> '+x+'</label>').join('')
+d.querySelectorAll('input').forEach((e,j)=>{let k='filmweek-v1-'+i+(j*2);try{e.checked=localStorage[k]==='1'}catch{}e.onchange=()=>{try{localStorage[k]=+e.checked}catch{}}})})
 render()
 </script></html>
