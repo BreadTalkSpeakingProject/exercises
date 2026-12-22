@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172739">
+<title>Film Reactions | Homework</title>
+<style>
+:root{--ink:#172739;--muted:#65717f;--cream:#f6f5f0;--paper:#fff;--line:#dce1e4;--accent:#f4c65e;--accent-light:#fff3d3;--green:#176542;--green-bg:#e8f6ee;--red:#a83c36;--red-bg:#fff0ed;--shadow:0 6px 24px #1727390a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--cream);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #977019;outline-offset:3px}
+.hero{background:#172739;color:#fff;padding:56px 24px 48px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto -80px -100px auto;width:370px;height:370px;border:70px solid #ffffff08;border-radius:50%;pointer-events:none}
+.wrap{width:min(980px,calc(100% - 40px));margin:auto}
+.hero .wrap{width:min(980px,100%);position:relative;z-index:1}
+.kicker{font-weight:750;letter-spacing:.13em;text-transform:uppercase;font-size:12px;color:#f4c65e;margin:0 0 8px}
+h1{font-size:clamp(39px,8vw,66px);margin:0;letter-spacing:-.055em;line-height:1.04}
+.hero p:last-child{font-size:17px;color:#cbd5df;margin:16px 0 0;max-width:620px}
+main{padding:25px 0 48px}
+.progress-panel{display:flex;align-items:center;gap:15px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);margin-bottom:24px}
+.progress-count{font-weight:750;font-size:14px;min-width:105px}
+.progress-track{height:9px;background:#e8ebee;border-radius:12px;flex:1;overflow:hidden}
+.progress-fill{width:0;height:100%;background:#c78d16;transition:width .25s ease}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+nav a{font-size:13px;font-weight:650;color:var(--ink);text-decoration:none;padding:7px 12px;border:1px solid #d5dadc;background:#fff;border-radius:20px}
+nav a:hover{background:#fff3d3;border-color:#c78d16}
+.task{background:var(--paper);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);margin:0 0 22px;padding:clamp(18px,4vw,32px);scroll-margin-top:14px}
+.task-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:7px}
+.number{display:grid;place-items:center;min-width:39px;height:39px;border-radius:12px;color:var(--ink);background:var(--accent);font-weight:800;font-size:17px}
+h2{font-size:clamp(22px,4vw,26px);line-height:1.35;margin:1px 0 0;letter-spacing:-.025em}
+.instructions{color:var(--muted);margin:0 0 22px;line-height:1.5}
+.bank{display:flex;flex-wrap:wrap;gap:8px;background:#f4f6f7;border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:19px}
+.tile{border:1px solid #aebcc7;background:white;padding:8px 12px;border-radius:9px;text-align:left;font-size:14px;line-height:1.45;font-weight:650;transition:background .15s,transform .15s;cursor:grab}
+.tile:hover{background:var(--accent-light);border-color:#b58d37}
+.tile.selected{background:var(--accent);border-color:#a7760e;box-shadow:0 0 0 2px #e1b24844}
+.tile.used{display:none}
+.bank-text{font-size:14px;color:var(--muted);margin:0;align-self:center}
+.q{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:16px 0;border-top:1px solid #e6e9ea;align-items:start}
+.q:first-child{border-top:0}
+.qnum{font-size:13px;font-weight:750;border-radius:6px;background:#edf0f2;width:27px;height:27px;display:grid;place-items:center}
+.prompt{margin:0 0 9px;font-weight:500;line-height:1.48}
+.drop{width:100%;min-height:46px;background:#f8fafb;border:1.5px dashed #9aaab7;color:#526373;border-radius:9px;text-align:left;padding:9px 13px;font-size:14px;font-weight:600;line-height:1.45}
+.drop.filled{background:#e8eff4;border:1.5px solid #9aafbe;color:var(--ink)}
+.drop.dragover{background:var(--accent-light);border-color:#a7760e}
+.drop:disabled{opacity:.7;cursor:default}
+.answerline{display:flex;align-items:center;gap:8px}
+.clear{background:#edf1f3;border-radius:9px;color:#65717f;display:grid;place-items:center;width:37px;height:37px;flex-shrink:0;font-size:22px;line-height:1}
+.clear:hover{color:var(--red);background:var(--red-bg)}
+select,input[type=text]{width:100%;min-height:44px;background:white;border:1px solid #aebbc4;border-radius:9px;padding:10px 12px;line-height:1.4}
+select{max-width:100%}
+.blank{display:inline-block;background:#fff3d3;border-radius:5px;padding:0 6px;font-weight:700;letter-spacing:.025em}
+.options{display:grid;gap:8px}
+.option{display:flex;gap:10px;align-items:flex-start;border:1px solid #d8dfe3;border-radius:9px;padding:10px 12px;background:#fff;cursor:pointer;font-size:15px;line-height:1.45}
+.option:hover{border-color:#927028;background:#fffaf0}
+.option:has(input:checked){border-color:#a7760e;background:var(--accent-light)}
+.option input{accent-color:#927028;margin:4px 0 0;width:17px;height:17px;flex-shrink:0}
+.feedback{margin:6px 0 0;font-size:13px;line-height:1.4;font-weight:650}
+.q.ok .feedback{color:var(--green)}
+.q.bad .feedback{color:var(--red)}
+.q.ok .drop,.q.ok select,.q.ok input[type=text],.q.ok .option:has(input:checked){background:var(--green-bg);border-color:#5ca77d;color:var(--green)}
+.q.bad .drop,.q.bad select,.q.bad input[type=text],.q.bad .option:has(input:checked){background:var(--red-bg);border-color:#e09b91;color:var(--red)}
+.answer-reveal{font-size:13px;color:var(--green);font-weight:650;margin:6px 0 0}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:22px;padding-top:18px;border-top:1px solid #e6e9ea}
+.primary,.secondary,.ghost{font-weight:700;font-size:14px;border-radius:9px;padding:10px 14px;line-height:1.4}
+.primary{background:#172739;color:#fff}
+.primary:hover{background:#314b62}
+.secondary{background:#fff3d3;color:#4d3d15;border:1px solid #e8c46c}
+.secondary:hover{background:#ffe5a0}
+.ghost{color:#5d6871;background:#edf0f2}
+.ghost:hover{background:#dce3e7}
+.result{font-size:14px;font-weight:750;min-height:22px;flex:1 1 100%;margin:1px 0 0}
+.result.good{color:var(--green)}.result.retry{color:var(--red)}
+.writing-note{background:#f4f6f7;border-radius:12px;padding:14px 18px;margin:0 0 16px}
+.writing-note ul{padding-left:19px;margin:8px 0 0}
+.phrase-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.phrase{font-size:13px;background:#fff3d3;border-radius:6px;padding:5px 8px}
+textarea{width:100%;min-height:220px;resize:vertical;display:block;padding:15px;border:1px solid #aebbc4;border-radius:10px;background:#fff;line-height:1.7}
+.word-count{font-size:13px;color:var(--muted);text-align:right;margin:5px 0 10px}
+.checklist label{display:block;margin:7px 0;font-size:14px;color:#42505c}
+.checklist input{accent-color:#927028;margin-right:8px}
+.bottom{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:19px;background:#172739;color:white;border-radius:14px}
+.bottom .primary{background:var(--accent);color:var(--ink)}
+.bottom .secondary{background:transparent;color:#fff;border-color:#899aa8}
+.bottom span{font-size:14px;color:#cbd5df;flex:1}
+#copyStatus{font-size:13px}
+@media(min-width:740px){.match .q>div:last-child{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;align-items:center}.match .q .prompt{margin:0}.match .feedback,.match .answer-reveal{grid-column:2}.options{grid-template-columns:1fr 1fr 1fr}.option{min-height:65px}}
+@media(max-width:480px){.wrap{width:calc(100% - 22px)}.hero{padding:35px 18px}.task{padding:18px 14px}.q{gap:7px;grid-template-columns:26px minmax(0,1fr)}.qnum{width:25px}.tile{font-size:13px;padding:7px 9px}.progress-panel{padding:12px;gap:9px}.actions{gap:7px}.primary,.secondary,.ghost{padding:9px 12px;font-size:13px}.bottom{align-items:flex-start}.bottom span{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><p class="kicker">Homework</p><h1>Film reactions</h1><p>Practise expressions for talking about films, then write a review of your own.</p></div></header>
+<main class="wrap">
+<div class="progress-panel"><span class="progress-count" id="progressLabel">0 / 40 correct</span><div class="progress-track" role="progressbar" aria-label="Correct answers" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div></div>
+<nav aria-label="Exercises">
+<a href="#task1">1. Match</a><a href="#task2">2. Choose</a><a href="#task3">3. Drag &amp; drop</a><a href="#task4">4. Fill the gaps</a><a href="#task5">5. Reply</a><a href="#task6">6. Writing</a>
+</nav>
+<div id="exercises"></div>
+<section class="task" id="task6">
+<div class="task-head"><span class="number">6</span><h2>Write a film review</h2></div>
+<p class="instructions">Think of a film or series you've watched recently. Write 100–140 words and use at least five of the expressions from this homework.</p>
+<div class="writing-note">You could talk about:<ul><li>What you expected before watching it.</li><li>How you felt at the beginning and how your feelings changed.</li><li>What you enjoyed (or disliked) about the story, acting or ending.</li><li>Whether you'd recommend it and to whom.</li></ul></div>
+<div class="phrase-list" id="writingPhrases"></div>
+<label for="writing"><strong>Your review</strong></label>
+<textarea id="writing" placeholder="I recently watched..." aria-describedby="words"></textarea><p class="word-count" id="words">0 words</p>
+<div class="checklist"><label><input type="checkbox" class="writingCheck">I used at least five target expressions.</label><label><input type="checkbox" class="writingCheck">I included specific reasons or examples.</label><label><input type="checkbox" class="writingCheck">I checked my grammar and spelling.</label></div>
+</section>
+<div class="bottom"><button class="primary" id="copy">Copy results</button><button class="secondary" id="resetAll">Reset homework</button><span id="copyStatus" role="status">Copy your scores and review to share with your teacher.</span></div>
+</main>
+<script>
+"use strict";
+const expressions = [
+ "It hit close to home.",
+ "It didn’t live up to the hype.",
+ "It kept me guessing till the end.",
+ "I couldn’t get into it.",
+ "I found it hard to believe.",
+ "It’s right up my alley.",
+ "It took me a while to get into it.",
+ "What I really liked about it was…"
+];
+const tasks = [
+ {type:"match", title:"Match the reactions", instructions:"Match each meaning with the expression that best describes it. Select an expression, then select a matching box.", bank:expressions,
+ items:[
+ ["The film reminded me of my own experiences.",0],
+ ["I expected a lot because of the great reviews, but it disappointed me.",1],
+ ["I had no idea how the story would finish.",2],
+ ["I tried watching it, but I never became interested.",3],
+ ["Some events seemed too unrealistic.",4],
+ ["It’s exactly the kind of film I normally enjoy.",5],
+ ["At first, I wasn’t interested, but eventually I enjoyed it.",6],
+ ["I want to say which part I enjoyed the most.",7]
+ ]},
+ {type:"select", title:"Choose the expression", instructions:"Read each situation and choose the best reaction from the dropdown menu.", bank:expressions,
+ items:[
+ ["The film was about a family caring for a sick relative. It reminded me of what my own family had been through.",0],
+ ["The mystery had so many twists that I couldn’t predict what was coming next.",2],
+ ["My friends said it was the best comedy of the year, but I barely laughed.",1],
+ ["I love historical dramas, especially films about life in the 1920s.",5],
+ ["I watched the whole first episode, but I never cared about any of the characters.",3],
+ ["The first half hour dragged, but once the main story began, I was hooked.",6],
+ ["A character survived an enormous fall without even getting hurt.",4],
+ ["The cinematography was incredible. That was my favourite part of the whole film.",7]
+ ]},
+ {type:"drag", title:"Complete the film reactions", instructions:"Drag each phrase into the correct gap, or tap a phrase and then tap its gap.", bank:["close to home","live up to the hype","guessing till the end","get into it","hard to believe","right up my alley","me a while","really liked about it"],
+ items:[
+ ["Everyone told me it was brilliant, but it didn’t ___ .",1],
+ ["That scene hit ___ because the same thing happened to me.",0],
+ ["It’s ___ because I’m a huge fan of thrillers.",5],
+ ["I couldn’t ___ no matter how many episodes I watched.",3],
+ ["It took ___ to get into it, but then I loved it.",6],
+ ["The plot kept me ___ . I had no idea who was lying.",2],
+ ["I found it ___ that nobody recognised him.",4],
+ ["What I ___ was the soundtrack.",7]
+ ]},
+ {type:"input", title:"Fill in the missing words", instructions:"Type the missing words to complete each expression. You don’t need to add punctuation.",
+ items:[
+ ["The film had so many unexpected twists. It kept me ___ till the end.","guessing"],
+ ["I love quirky romantic comedies. This one is right up my ___.","alley"],
+ ["Everyone was talking about the film, but it didn’t live up to the ___.","hype"],
+ ["The story was painfully similar to mine. It hit close to ___.","home"],
+ ["I couldn’t get ___ it, even after three episodes.","into"],
+ ["I found it hard to ___ that she could escape so easily.","believe"],
+ ["It took me a ___ to get into it, but I enjoyed it in the end.","while"],
+ ["What I really liked ___ it was the clever dialogue.","about"]
+ ]},
+ {type:"radio", title:"Choose the natural reply", instructions:"Choose the reply that best answers each question.",
+ items:[
+ ["“Was the film as good as everyone said?”",1,[1,5,0]],
+ ["“Did you work out who the murderer was?”",2,[2,7,3]],
+ ["“What did you enjoy most about the film?”",7,[7,1,6],["What I really liked about it was the acting.","It didn’t live up to the hype.","It took me a while to get into it."]],
+ ["“You usually love science fiction. Is this new film your kind of thing?”",5,[5,3,4]],
+ ["“Did the story remind you of your own life?”",0,[0,1,2]],
+ ["“Did you like it straight away, or did you need some time?”",6,[6,2,4]],
+ ["“Did you think the sudden ending was realistic?”",4,[4,5,7]],
+ ["“Did the series ever grab your attention?”",3,[3,0,6]]
+ ]}
+];
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function order(n){return shuffle(Array.from({length:n},(_,i)=>i))}
+const states=tasks.map(t=>({answers:Array(t.items.length).fill(null),checked:Array(t.items.length).fill(false),revealed:false,selected:null,order:t.bank?order(t.bank.length):null,questionOrder:order(t.items.length),radioOrder:t.type==="radio"?t.items.map(()=>order(3)):null}));
+const norm=s=>String(s??"").toLowerCase().trim().replace(/[’‘]/g,"'").replace(/[.!?…]+$/,"").replace(/\s+/g," ").trim();
+const correct=(t,i)=>t.type==="input"?t.items[i][1]:t.items[i][1];
+function isCorrect(ti,i){let t=tasks[ti],v=states[ti].answers[i];return v!==null&&(t.type==="input"?norm(v)===norm(correct(t,i)):v===correct(t,i))}
+function answerText(t,i){if(t.type==="input")return correct(t,i);if(t.type==="radio"&&t.items[i][3])return t.items[i][3][t.items[i][2].indexOf(correct(t,i))];return (t.bank||expressions)[correct(t,i)]}
+function el(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function button(txt,cls,cb){let b=el("button",cls,txt);b.type="button";b.addEventListener("click",cb);return b}
+function append(p,...children){p.append(...children);return p}
+const container=document.getElementById("exercises"), allSections=[];
+function draw(){
+ tasks.forEach((t,ti)=>{
+  let sec=el("section","task "+t.type);sec.id="task"+(ti+1);
+  append(sec,append(el("div","task-head"),el("span","number",ti+1),el("h2","",t.title)),el("p","instructions",t.instructions));
+  if(t.type==="match"||t.type==="drag"){
+    const bank=el("div","bank");bank.id="bank"+ti;bank.setAttribute("aria-label","Available phrases");sec.append(bank);
+  }
+  let qs=el("div","questions");
+  states[ti].questionOrder.forEach((i,pos)=>{
+    const row=el("div","q");row.id="q"+ti+"-"+i;const label=el("span","qnum",pos+1);
+    const inner=el("div");const prompt=el("p","prompt",t.items[i][0]);prompt.id="prompt"+ti+"-"+i;
+    if(t.items[i][0].includes("___")){let [a,b]=t.items[i][0].split("___");prompt.textContent=a;prompt.append(el("span","blank","_____"),document.createTextNode(b.replace(/^ \./,".")))}
+    inner.append(prompt);
+    if(t.type==="match"||t.type==="drag"){
+      const drop=button("Choose a phrase","drop",()=>{const v=states[ti].selected;if(v!==null)assign(ti,i,v);else if(states[ti].answers[i]!==null){states[ti].selected=states[ti].answers[i];assign(ti,i,null,true)}});
+      drop.id="control"+ti+"-"+i;drop.setAttribute("aria-describedby",prompt.id);
+      drop.addEventListener("dragover",e=>{e.preventDefault();drop.classList.add("dragover")});
+      drop.addEventListener("dragleave",()=>drop.classList.remove("dragover"));
+      drop.addEventListener("drop",e=>{e.preventDefault();drop.classList.remove("dragover");try{let d=JSON.parse(e.dataTransfer.getData("text/plain"));if(d.ti===ti&&Number.isInteger(d.v)&&d.v>=0&&d.v<t.bank.length)assign(ti,i,d.v)}catch{}});
+      const clear=button("×","clear",()=>assign(ti,i,null));clear.id="clear"+ti+"-"+i;clear.setAttribute("aria-label","Remove answer");
+      inner.append(append(el("div","answerline"),drop,clear));
+    }else if(t.type==="select"){
+      const s=el("select");s.id="control"+ti+"-"+i;s.setAttribute("aria-describedby",prompt.id);
+      let blank=el("option","","Choose an expression…");blank.value="";s.append(blank);
+      states[ti].order.forEach(v=>{let o=el("option","",t.bank[v]);o.value=v;s.append(o)});
+      s.addEventListener("change",()=>setAnswer(ti,i,s.value===""?null:Number(s.value)));inner.append(s);
+    }else if(t.type==="input"){
+      let input=el("input");input.type="text";input.id="control"+ti+"-"+i;input.placeholder="Missing word(s)";input.autocomplete="off";input.spellcheck=false;input.setAttribute("aria-describedby",prompt.id);input.setAttribute("aria-label","Missing word");
+      input.addEventListener("input",()=>setAnswer(ti,i,input.value.trim()?input.value:null));inner.append(input);
+    }else if(t.type==="radio"){
+      let opts=el("div","options");opts.setAttribute("role","radiogroup");opts.setAttribute("aria-labelledby",prompt.id);
+      states[ti].radioOrder[i].forEach(k=>{let val=t.items[i][2][k],l=el("label","option"),r=el("input");r.type="radio";r.name="radio"+ti+"-"+i;r.value=val;r.addEventListener("change",()=>setAnswer(ti,i,val));append(l,r,el("span","",t.items[i][3]?.[k]||(val===7?"What I really liked about it was the acting.":expressions[val])));opts.append(l)});inner.append(opts)
+    }
+    const fb=el("p","feedback");fb.hidden=true;fb.setAttribute("aria-live","polite");const reveal=el("p","answer-reveal");reveal.hidden=true;
+    append(inner,fb,reveal);append(row,label,inner);qs.append(row);
+  });
+  const result=el("p","result");result.id="result"+ti;result.setAttribute("aria-live","polite");
+  append(sec,qs,append(el("div","actions"),button("Check answers","primary",()=>check(ti)),button("Show answers","secondary",()=>toggleReveal(ti)),button("Reset","ghost",()=>reset(ti)),result));container.append(sec);allSections.push(sec);
+  if(t.type==="match"||t.type==="drag")refreshBank(ti);
+ });
+}
+function refreshBank(ti){
+ const t=tasks[ti],s=states[ti],bank=document.getElementById("bank"+ti);bank.replaceChildren();
+ let count=0;s.order.forEach(v=>{
+   const used=s.answers.includes(v);if(used)return;count++;
+   const b=button(t.bank[v],"tile"+(s.selected===v?" selected":""),()=>{s.selected=s.selected===v?null:v;refreshBank(ti)});b.id="tile"+ti+"-"+v;b.draggable=true;b.setAttribute("aria-pressed",s.selected===v?"true":"false");
+   b.addEventListener("dragstart",e=>{s.selected=v;e.dataTransfer.setData("text/plain",JSON.stringify({ti,v}));e.dataTransfer.effectAllowed="move"});bank.append(b)
+ });
+ if(!count)bank.append(el("p","bank-text","All phrases placed. Use × to move an answer."));
+ s.answers.forEach((v,i)=>{const drop=document.getElementById("control"+ti+"-"+i);drop.textContent=v===null?"Choose a phrase":t.bank[v];drop.classList.toggle("filled",v!==null);document.getElementById("clear"+ti+"-"+i).hidden=v===null});
+}
+function assign(ti,i,v,keep=false){
+ let s=states[ti];if(v!==null){let prior=s.answers.indexOf(v);if(prior!==-1&&prior!==i){s.answers[prior]=null;s.checked[prior]=false;renderFeedback(ti,prior)}}
+ s.answers[i]=v;s.checked[i]=false;if(!keep)s.selected=null;refreshBank(ti);renderFeedback(ti,i);updateResult(ti);updateProgress()
+}
+function setAnswer(ti,i,v){let s=states[ti];s.answers[i]=v;s.checked[i]=false;renderFeedback(ti,i);updateResult(ti);updateProgress()}
+function renderFeedback(ti,i){
+ const t=tasks[ti],s=states[ti],row=document.getElementById("q"+ti+"-"+i),fb=row.querySelector(".feedback"),rv=row.querySelector(".answer-reveal");
+ row.classList.remove("ok","bad");fb.hidden=true;
+ if(s.checked[i]){const ok=isCorrect(ti,i);row.classList.add(ok?"ok":"bad");fb.hidden=false;fb.textContent=ok?"Correct!":s.answers[i]===null?"Not answered yet.":"Try again."}
+ rv.hidden=!s.revealed;rv.textContent=s.revealed?"Answer: "+answerText(t,i):""
+}
+function check(ti){states[ti].checked.fill(true);tasks[ti].items.forEach((_,i)=>renderFeedback(ti,i));updateResult(ti);updateProgress()}
+function toggleReveal(ti){const s=states[ti];s.revealed=!s.revealed;allSections[ti].querySelector(".secondary").textContent=s.revealed?"Hide answers":"Show answers";tasks[ti].items.forEach((_,i)=>renderFeedback(ti,i))}
+function updateResult(ti){
+ const s=states[ti],res=document.getElementById("result"+ti),count=s.checked.filter((c,i)=>c&&isCorrect(ti,i)).length;
+ res.className="result";if(!s.checked.some(Boolean)){res.textContent="";return}
+ res.textContent=count+" / "+tasks[ti].items.length+" correct"+(count===tasks[ti].items.length?" · Well done!":" · Review your answers and check again.");res.classList.add(count===tasks[ti].items.length?"good":"retry")
+}
+function updateProgress(){const total=tasks.reduce((a,t)=>a+t.items.length,0),score=states.reduce((a,s,ti)=>a+s.checked.filter((c,i)=>c&&isCorrect(ti,i)).length,0);document.getElementById("progressLabel").textContent=score+" / "+total+" correct";document.getElementById("progressFill").style.width=(score/total*100)+"%";document.querySelector(".progress-track").setAttribute("aria-valuenow",score)}
+function reset(ti){
+ const s=states[ti],t=tasks[ti];s.answers.fill(null);s.checked.fill(false);s.selected=null;s.revealed=false;allSections[ti].querySelector(".secondary").textContent="Show answers";
+ if(t.type==="match"||t.type==="drag")refreshBank(ti);
+ t.items.forEach((_,i)=>{if(t.type==="select"||t.type==="input")document.getElementById("control"+ti+"-"+i).value="";if(t.type==="radio")document.querySelectorAll('input[name="radio'+ti+'-'+i+'"]').forEach(r=>r.checked=false);renderFeedback(ti,i)});updateResult(ti);updateProgress()
+}
+draw();
+const writing=document.getElementById("writing");const writingBank=document.getElementById("writingPhrases");expressions.forEach(x=>writingBank.append(el("span","phrase",x)));
+function updateWords(){let count=writing.value.trim()?writing.value.trim().split(/\s+/).length:0;document.getElementById("words").textContent=count+" word"+(count===1?"":"s")}
+writing.addEventListener("input",updateWords);
+document.getElementById("resetAll").addEventListener("click",()=>{if(confirm("Clear all answers and your review?")){tasks.forEach((_,i)=>reset(i));writing.value="";document.querySelectorAll(".writingCheck").forEach(c=>c.checked=false);updateWords();document.getElementById("copyStatus").textContent="Homework reset."}});
+document.getElementById("copy").addEventListener("click",async()=>{
+ const lines=["Film Reactions Homework"];let total=0,max=0;
+ tasks.forEach((t,ti)=>{check(ti);let score=t.items.filter((_,i)=>isCorrect(ti,i)).length;lines.push((ti+1)+". "+t.title+": "+score+"/"+t.items.length);total+=score;max+=t.items.length;});
+ lines.push("Total: "+total+"/"+max,"","Film review:",writing.value.trim()||"(Not completed)");
+ let out=lines.join("\n"),status=document.getElementById("copyStatus");
+ try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(out);status.textContent="Results and review copied!"}catch{let box=el("textarea");box.value=out;box.style.position="fixed";box.style.left="-9999px";document.body.append(box);box.select();let ok=false;try{ok=document.execCommand("copy")}catch{}box.remove();if(ok)status.textContent="Results and review copied!";else{status.textContent="Select and copy your results below.";let existing=document.getElementById("copyFallback");if(!existing){existing=el("textarea");existing.id="copyFallback";existing.readOnly=true;document.querySelector(".bottom").append(existing)}existing.value=out;existing.focus();existing.select()}}
+});
+</script>
+</body>
+</html>
