@@ -20,7 +20,7 @@ const box=document.createElement('section');box.id='t'+(i+1);document.querySelec
 box.innerHTML='<h2>'+(i+1)+' · '+title+'</h2><p>'+tip+'</p>'+(i===1?'<p class="bank">'+phrases.join(' · ')+'</p>':'')+'<div class="'+([2,3].includes(i)?'grid':'')+'">'+qs.map((q,j)=>'<label><b>'+(j+1)+'</b> '+q+(i===1?'<input autocomplete="off" spellcheck="false">':'<select><option value="">Choose…</option>'+opts.map(o=>'<option>'+o+'</option>').join('')+'</select>')+'<small></small></label>').join('')+'</div><div class="actions"><button>Check</button><button>Try again</button><output></output></div>';
 const rows=[...box.querySelectorAll('input,select')].map((el,j)=>{
 const answer=opts[key[j]],msg=el.nextElementSibling;
-const ok=()=>[answer,...(i===1&&j===4?['on vacation']:[])].includes(clean(el.value));
+const ok=()=>[clean(answer),...(i===1&&j===4?['on vacation']:[])].includes(clean(el.value));
 el.oninput=()=>{msg.textContent='';box.querySelector('output').textContent='';summary()};
 return {el,ok,msg,answer,id:(i+1)+'.'+(j+1)}});
 all.push(...rows);
