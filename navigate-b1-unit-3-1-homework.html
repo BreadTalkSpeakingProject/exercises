@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.1 Homework</title><style>
+:root{color-scheme:light;--ink:#262626;--blue:#284ed8;--paper:#fffcf5;--yellow:#ffe66d;--line:#d5cdbb;--soft:#edf1ff;--green:#146343;--red:#a02f2a}
+*{box-sizing:border-box}
+body{margin:0;background:#f4efe4;color:var(--ink);font:1rem/1.55 Arial,sans-serif}
+main{width:min(960px,100%);margin:auto;padding:2rem clamp(1rem,4vw,2.4rem) 4rem}
+header{background:var(--yellow);padding:clamp(1.35rem,5vw,3rem);border:2px solid var(--ink);border-radius:1.15rem;box-shadow:5px 5px var(--ink)}
+h1{font-size:clamp(1.85rem,5vw,3.2rem);line-height:1.08;margin:0;color:#1738b1}
+h2{font-size:1.4rem;line-height:1.25;margin:0 0 .7rem}
+h3{font-size:1.27rem;margin:0 0 .7rem}
+section,.results{margin-top:1.25rem;padding:clamp(.95rem,3vw,1.6rem);background:var(--paper);border:1px solid var(--line);border-radius:1rem}
+.results{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1rem}
+.results p{margin:0;flex:1 1 17rem}
+nav{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.25rem}
+a{color:var(--blue)}nav a{padding:.32rem .62rem;background:var(--soft);border-radius:.5rem;font-size:.86rem}
+.eyebrow{display:block;color:#554b3b;font-size:.82rem;font-weight:bold;margin-bottom:.3rem}
+.badge{display:inline-grid;place-items:center;min-width:2.1rem;height:2rem;padding:0 .4rem;border-radius:.45rem;background:var(--ink);color:white;margin-right:.45rem;font-size:1rem;vertical-align:.12em}
+.bank,.inset{background:var(--soft);border-radius:.65rem;padding:.75rem 1rem}
+.bank{display:flex;flex-wrap:wrap;gap:.35rem .85rem;margin:.75rem 0 1rem}
+.bank span{white-space:normal}
+.example{margin:.65rem 0 1rem}.example span{display:block;font-weight:bold;color:#23438f}
+ol,ul{padding-inline-start:1.45rem}ol li,ul li{padding-left:.2rem;margin:.6rem 0}
+input[type=text],textarea{font:inherit;background:#fff;color:inherit;border:1.5px solid #7283ba;border-radius:.45rem;width:100%;padding:.4rem .6rem}
+input[type=text]{min-height:2.5rem} label.stacked input{margin-top:.35rem}
+input.inline{width:min(100%,var(--width,12.25rem));margin:.2rem .1em;vertical-align:baseline}
+:focus-visible{outline:3px solid #1738b1;outline-offset:3px}
+[data-status=right] input{border-color:var(--green)}[data-status=wrong] input{border-color:var(--red)}
+.feedback{display:block;font-size:.88rem;margin:.13rem 0 .3rem}
+[data-status=right] .feedback{color:var(--green)}[data-status=wrong] .feedback{color:var(--red)}[data-status=blank] .feedback{color:#705314}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;margin-top:1.05rem}
+button{color:#fff;background:var(--blue);border:1px solid transparent;border-radius:.55rem;padding:.55rem .82rem;min-height:2.55rem;font:600 .94rem Arial,sans-serif;cursor:pointer}
+button.secondary{color:var(--blue);background:#fff;border-color:#aab8e7}
+button:hover{filter:brightness(.92)}
+audio{display:block;width:min(100%,34rem);margin:.55rem 0}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{border-bottom:1px solid #d5d9e8;padding:.35rem .33rem;text-align:center}th[scope=row]{text-align:left}
+.article{margin-top:.95rem;background:#fff;border:1px solid #d9deee;border-top:5px solid var(--blue);padding:clamp(.76rem,3vw,1.2rem);border-radius:.68rem}
+.article li{margin:.74rem 0}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:.8rem;margin-top:.7rem}
+figure{margin:0}.photo-grid img{display:block;width:100%;aspect-ratio:220/201;object-fit:cover;border-radius:.55rem}
+figcaption{margin-top:.3rem}
+fieldset{padding:.52rem .7rem .62rem;border:1px solid #ddd7c8;border-radius:.55rem;margin:.55rem 0;min-width:0}
+legend{font-weight:bold;padding:0 .4rem}.choices{display:flex;flex-wrap:wrap;gap:.25rem .95rem}
+.choices label,.self-row label{display:inline-flex;align-items:center;gap:.35rem;min-height:2rem;cursor:pointer}
+input[type=radio]{accent-color:var(--blue);width:1.15rem;height:1.15rem;margin:0}
+.self-row+.self-row{margin-top:.65rem}
+textarea{margin-top:.6rem;min-height:13rem;flex:1 0 100%}
+[hidden]{display:none!important}
+
+select{font:inherit;background:#fff;color:inherit;border:1.5px solid #7283ba;border-radius:.45rem;padding:.4rem .55rem;min-height:2.5rem;max-width:100%}
+[data-status=right] select{border-color:var(--green)}[data-status=wrong] select{border-color:var(--red)}
+[data-item]>.feedback:empty{display:none}
+.answer-line{display:block;margin:.35rem 0} .answer-line input[type=text]{width:100%}
+.inline-gap input,.inline-gap select{width:min(100%,var(--width,11rem))}
+.review-title{margin:2.25rem 0 .4rem;color:#1738b1}
+section[aria-labelledby],.results{scroll-margin-top:1rem}
+article img,.exercise-photo{max-width:100%;height:auto;border-radius:.6rem;display:block;margin:.65rem 0}
+textarea.notes{min-height:5rem;resize:vertical}
+.choice-label{margin-inline-end:.8rem}
+.results textarea{font:inherit}
+</style></head>
+<body><main id="homework"><header><h1>3.1 Homework</h1></header>
+<section id="task1" data-title="Movement verbs"><span class="eyebrow">Workbook</span><h2><span class="badge">1</span>Match the definitions to the verbs.</h2>
+<div class="bank"><span>take off</span><span>drop</span><span>rise</span><span>dive</span><span>lift</span><span>jump</span><span>land</span><span>fall</span><span>climb</span></div>
+<ol start="1">
+<li><label class="inline-gap" data-item="1-1">Move upwards: <select aria-label="Item 1: Move upwards: "><option value="">Choose…</option><option>take off</option><option>drop</option><option>rise</option><option>dive</option><option>lift</option><option>jump</option><option>land</option><option>fall</option><option>climb</option></select></label></li><li><label class="inline-gap" data-item="1-2">Come down from the air: <select aria-label="Item 2: Come down from the air: "><option value="">Choose…</option><option>take off</option><option>drop</option><option>rise</option><option>dive</option><option>lift</option><option>jump</option><option>land</option><option>fall</option><option>climb</option></select></label></li><li><label class="inline-gap" data-item="1-3">Move higher using your hands and feet: <select aria-label="Item 3: Move higher using your hands and feet: "><option value="">Choose…</option><option>take off</option><option>drop</option><option>rise</option><option>dive</option><option>lift</option><option>jump</option><option>land</option><option>fall</option><option>climb</option></select></label></li><li><label class="inline-gap" data-item="1-4">Let something fall: <select aria-label="Item 4: Let something fall: "><option value="">Choose…</option><option>take off</option><option>drop</option><option>rise</option><option>dive</option><option>lift</option><option>jump</option><option>land</option><option>fall</option><option>climb</option></select></label></li><li><label class="inline-gap" data-item="1-5">Push yourself into the air using your legs: <select aria-label="Item 5: Push yourself into the air using your legs: "><option value="">Choose…</option><option>take off</option><option>drop</option><option>rise</option><option>dive</option><option>lift</option><option>jump</option><option>land</option><option>fall</option><option>climb</option></select></label></li><li><label class="inline-gap" data-item="1-6">Move something to a higher position: <select aria-label="Item 6: Move something to a higher position: "><option value="">Choose…</option><option>take off</option><option>drop</option><option>rise</option><option>dive</option><option>lift</option><option>jump</option><option>land</option><option>fall</option><option>climb</option></select></label></li><li><label class="inline-gap" data-item="1-7">Leave the ground and begin flying: <select aria-label="Item 7: Leave the ground and begin flying: "><option value="">Choose…</option><option>take off</option><option>drop</option><option>rise</option><option>dive</option><option>lift</option><option>jump</option><option>land</option><option>fall</option><option>climb</option></select></label></li><li><label class="inline-gap" data-item="1-8">Enter water head first: <select aria-label="Item 8: Enter water head first: "><option value="">Choose…</option><option>take off</option><option>drop</option><option>rise</option><option>dive</option><option>lift</option><option>jump</option><option>land</option><option>fall</option><option>climb</option></select></label></li><li><label class="inline-gap" data-item="1-9">Move down towards the ground: <select aria-label="Item 9: Move down towards the ground: "><option value="">Choose…</option><option>take off</option><option>drop</option><option>rise</option><option>dive</option><option>lift</option><option>jump</option><option>land</option><option>fall</option><option>climb</option></select></label></li>
+</ol>
+<div class="actions"></div>
+</section>
+<section id="task2" data-title="Movement prepositions"><span class="eyebrow">Workbook</span><h2><span class="badge">2</span>Choose the correct option.</h2>
+<fieldset data-item="2-1"><legend>1. The wall was low, so my brother jumped …</legend><div class="choices"><label class="choice-label"><input type="radio" name="choice-2-1" value="towards"> towards</label><label class="choice-label"><input type="radio" name="choice-2-1" value="along"> along</label><label class="choice-label"><input type="radio" name="choice-2-1" value="over"> over</label></div>it.</fieldset>
+<fieldset data-item="2-2"><legend>2. Walk …</legend><div class="choices"><label class="choice-label"><input type="radio" name="choice-2-2" value="backwards"> backwards</label><label class="choice-label"><input type="radio" name="choice-2-2" value="towards"> towards</label><label class="choice-label"><input type="radio" name="choice-2-2" value="forward"> forward</label></div>the main square. The restaurant is on the left.</fieldset>
+<fieldset data-item="2-3"><legend>3. We got …</legend><div class="choices"><label class="choice-label"><input type="radio" name="choice-2-3" value="out of"> out of</label><label class="choice-label"><input type="radio" name="choice-2-3" value="through"> through</label><label class="choice-label"><input type="radio" name="choice-2-3" value="over"> over</label></div>the car when we arrived.</fieldset>
+<fieldset data-item="2-4"><legend>4. I walked …</legend><div class="choices"><label class="choice-label"><input type="radio" name="choice-2-4" value="along"> along</label><label class="choice-label"><input type="radio" name="choice-2-4" value="round and round"> round and round</label><label class="choice-label"><input type="radio" name="choice-2-4" value="into"> into</label></div>the room and sat opposite the interviewer.</fieldset>
+<fieldset data-item="2-5"><legend>5. It’s quicker to go …</legend><div class="choices"><label class="choice-label"><input type="radio" name="choice-2-5" value="forward"> forward</label><label class="choice-label"><input type="radio" name="choice-2-5" value="through"> through</label><label class="choice-label"><input type="radio" name="choice-2-5" value="out of"> out of</label></div>the park if it’s open.</fieldset>
+<fieldset data-item="2-6"><legend>6. We couldn’t turn the car around, so we drove …</legend><div class="choices"><label class="choice-label"><input type="radio" name="choice-2-6" value="backwards"> backwards</label><label class="choice-label"><input type="radio" name="choice-2-6" value="forwards"> forwards</label><label class="choice-label"><input type="radio" name="choice-2-6" value="towards"> towards</label></div>down the track.</fieldset>
+<fieldset data-item="2-7"><legend>7. She can’t decide. She keeps going …</legend><div class="choices"><label class="choice-label"><input type="radio" name="choice-2-7" value="into"> into</label><label class="choice-label"><input type="radio" name="choice-2-7" value="out of"> out of</label><label class="choice-label"><input type="radio" name="choice-2-7" value="round and round"> round and round</label></div>in circles.</fieldset>
+<fieldset data-item="2-8"><legend>8. We went for a walk …</legend><div class="choices"><label class="choice-label"><input type="radio" name="choice-2-8" value="along"> along</label><label class="choice-label"><input type="radio" name="choice-2-8" value="into"> into</label><label class="choice-label"><input type="radio" name="choice-2-8" value="through"> through</label></div>the path by the river.</fieldset>
+<div class="actions"></div>
+</section>
+<section id="task3" data-title="Prepositions in context"><span class="eyebrow">Workbook</span><h2><span class="badge">3</span>Complete this account of a walk in the countryside.</h2>
+<div class="bank"><span>over</span><span>towards</span><span>backwards</span><span>into</span><span>through</span><span>forward</span><span>along</span><span>out of</span></div>
+<ol start="1">
+<li><label class="inline-gap" data-item="3-1">We went <select aria-label="Item 1: We went  a field."><option value="">Choose…</option><option>over</option><option>towards</option><option>backwards</option><option>into</option><option>through</option><option>forward</option><option>along</option><option>out of</option></select> a field.</label></li><li><label class="inline-gap" data-item="3-2">We walked <select aria-label="Item 2: We walked  the side of the field beside a wall."><option value="">Choose…</option><option>over</option><option>towards</option><option>backwards</option><option>into</option><option>through</option><option>forward</option><option>along</option><option>out of</option></select> the side of the field beside a wall.</label></li><li><label class="inline-gap" data-item="3-3">The path led <select aria-label="Item 3: The path led  a narrow gate."><option value="">Choose…</option><option>over</option><option>towards</option><option>backwards</option><option>into</option><option>through</option><option>forward</option><option>along</option><option>out of</option></select> a narrow gate.</label></li><li><label class="inline-gap" data-item="3-4">A friend stood still while I moved <select aria-label="Item 4: A friend stood still while I moved ."><option value="">Choose…</option><option>over</option><option>towards</option><option>backwards</option><option>into</option><option>through</option><option>forward</option><option>along</option><option>out of</option></select>.</label></li><li><label class="inline-gap" data-item="3-5">We came <select aria-label="Item 5: We came  the field at the other end."><option value="">Choose…</option><option>over</option><option>towards</option><option>backwards</option><option>into</option><option>through</option><option>forward</option><option>along</option><option>out of</option></select> the field at the other end.</label></li><li><label class="inline-gap" data-item="3-6">I stepped <select aria-label="Item 6: I stepped  to take a photo of the gate."><option value="">Choose…</option><option>over</option><option>towards</option><option>backwards</option><option>into</option><option>through</option><option>forward</option><option>along</option><option>out of</option></select> to take a photo of the gate.</label></li><li><label class="inline-gap" data-item="3-7">We climbed <select aria-label="Item 7: We climbed  a low wall."><option value="">Choose…</option><option>over</option><option>towards</option><option>backwards</option><option>into</option><option>through</option><option>forward</option><option>along</option><option>out of</option></select> a low wall.</label></li><li><label class="inline-gap" data-item="3-8">Finally, we headed <select aria-label="Item 8: Finally, we headed  the village."><option value="">Choose…</option><option>over</option><option>towards</option><option>backwards</option><option>into</option><option>through</option><option>forward</option><option>along</option><option>out of</option></select> the village.</label></li>
+</ol>
+<div class="actions"></div>
+</section>
+<section id="task4" data-title="Past simple and time expressions"><span class="eyebrow">Workbook</span><h2><span class="badge">4</span>Rewrite each sentence using the prompt.</h2>
+<ol start="1">
+<li><label class="answer-line" data-item="4-1">The plane from Madrid lands at 22.40. (night) → <input type="text" class="inline" autocomplete="off" aria-label="Item 1: The plane from Madrid lands at 22.40. (night) → "></label></li><li><label class="answer-line" data-item="4-2">The sun rises every morning. (two hours) → <input type="text" class="inline" autocomplete="off" aria-label="Item 2: The sun rises every morning. (two hours) → "></label></li><li><label class="answer-line" data-item="4-3">Do you go on holiday every year? (the summer) → <input type="text" class="inline" autocomplete="off" aria-label="Item 3: Do you go on holiday every year? (the summer) → "></label></li><li><label class="answer-line" data-item="4-4">We have a family meal every weekend. (day before yesterday) → <input type="text" class="inline" autocomplete="off" aria-label="Item 4: We have a family meal every weekend. (day before yesterday) → "></label></li><li><label class="answer-line" data-item="4-5">I don’t climb trees. (I was young) → <input type="text" class="inline" autocomplete="off" aria-label="Item 5: I don’t climb trees. (I was young) → "></label></li><li><label class="answer-line" data-item="4-6">My friends go clubbing. (three days) → <input type="text" class="inline" autocomplete="off" aria-label="Item 6: My friends go clubbing. (three days) → "></label></li><li><label class="answer-line" data-item="4-7">Do you spend time with relatives? (other day) → <input type="text" class="inline" autocomplete="off" aria-label="Item 7: Do you spend time with relatives? (other day) → "></label></li><li><label class="answer-line" data-item="4-8">We don’t do housework during the week. (Tuesday) → <input type="text" class="inline" autocomplete="off" aria-label="Item 8: We don’t do housework during the week. (Tuesday) → "></label></li>
+</ol>
+<div class="actions"></div>
+</section>
+<section id="task5" data-title="Regular past verbs"><span class="eyebrow">Workbook</span><h2><span class="badge">5</span>Choose the verb with an extra syllable in the past form. Workbook track 3.1: listen and check with your teacher.</h2>
+<fieldset data-item="5-1"><legend>1. Which verb has an extra syllable?</legend><div class="choices"><label class="choice-label"><input type="radio" name="choice-5-1" value="dived"> dived</label><label class="choice-label"><input type="radio" name="choice-5-1" value="dropped"> dropped</label><label class="choice-label"><input type="radio" name="choice-5-1" value="landed"> landed</label><label class="choice-label"><input type="radio" name="choice-5-1" value="jumped"> jumped</label></div></fieldset>
+<fieldset data-item="5-2"><legend>2. Which verb has an extra syllable?</legend><div class="choices"><label class="choice-label"><input type="radio" name="choice-5-2" value="lifted"> lifted</label><label class="choice-label"><input type="radio" name="choice-5-2" value="booked"> booked</label><label class="choice-label"><input type="radio" name="choice-5-2" value="climbed"> climbed</label><label class="choice-label"><input type="radio" name="choice-5-2" value="walked"> walked</label></div></fieldset>
+<fieldset data-item="5-3"><legend>3. Which verb has an extra syllable?</legend><div class="choices"><label class="choice-label"><input type="radio" name="choice-5-3" value="arrived"> arrived</label><label class="choice-label"><input type="radio" name="choice-5-3" value="travelled"> travelled</label><label class="choice-label"><input type="radio" name="choice-5-3" value="turned"> turned</label><label class="choice-label"><input type="radio" name="choice-5-3" value="wanted"> wanted</label></div></fieldset>
+<fieldset data-item="5-4"><legend>4. Which verb has an extra syllable?</legend><div class="choices"><label class="choice-label"><input type="radio" name="choice-5-4" value="waited"> waited</label><label class="choice-label"><input type="radio" name="choice-5-4" value="asked"> asked</label><label class="choice-label"><input type="radio" name="choice-5-4" value="looked"> looked</label><label class="choice-label"><input type="radio" name="choice-5-4" value="worked"> worked</label></div></fieldset>
+<fieldset data-item="5-5"><legend>5. Which verb has an extra syllable?</legend><div class="choices"><label class="choice-label"><input type="radio" name="choice-5-5" value="called"> called</label><label class="choice-label"><input type="radio" name="choice-5-5" value="played"> played</label><label class="choice-label"><input type="radio" name="choice-5-5" value="painted"> painted</label><label class="choice-label"><input type="radio" name="choice-5-5" value="listened"> listened</label></div></fieldset>
+<fieldset data-item="5-6"><legend>6. Which verb has an extra syllable?</legend><div class="choices"><label class="choice-label"><input type="radio" name="choice-5-6" value="danced"> danced</label><label class="choice-label"><input type="radio" name="choice-5-6" value="helped"> helped</label><label class="choice-label"><input type="radio" name="choice-5-6" value="watched"> watched</label><label class="choice-label"><input type="radio" name="choice-5-6" value="started"> started</label></div></fieldset>
+<div class="actions"></div>
+</section>
+<section id="task6" data-title="The first man in space"><span class="eyebrow">Workbook</span><h2><span class="badge">6</span>Complete the short biography with the past simple of the verbs in brackets.</h2>
+<ol start="1">
+<li><label class="inline-gap" data-item="6-1">In April 1961 Yuri Gagarin <input type="text" class="inline" autocomplete="off" aria-label="Item 1: In April 1961 Yuri Gagarin  (become) the first human in space."> (become) the first human in space.</label></li><li><label class="inline-gap" data-item="6-2">His spacecraft Vostok 1 <input type="text" class="inline" autocomplete="off" aria-label="Item 2: His spacecraft Vostok 1  (take off) early that morning."> (take off) early that morning.</label></li><li><label class="inline-gap" data-item="6-3">He <input type="text" class="inline" autocomplete="off" aria-label="Item 3: He  (fly) around the Earth once."> (fly) around the Earth once.</label></li><li><label class="inline-gap" data-item="6-4">He <input type="text" class="inline" autocomplete="off" aria-label="Item 4: He  (parachute) to the ground."> (parachute) to the ground.</label></li><li><label class="inline-gap" data-item="6-5">He <input type="text" class="inline" autocomplete="off" aria-label="Item 5: He  (not land) at the planned location."> (not land) at the planned location.</label></li><li><label class="inline-gap" data-item="6-6">He <input type="text" class="inline" autocomplete="off" aria-label="Item 6: He  (finish) the flight in a field."> (finish) the flight in a field.</label></li><li><label class="inline-gap" data-item="6-7">A farmer and his daughter <input type="text" class="inline" autocomplete="off" aria-label="Item 7: A farmer and his daughter  (see) him."> (see) him.</label></li><li><label class="inline-gap" data-item="6-8">At first they <input type="text" class="inline" autocomplete="off" aria-label="Item 8: At first they  (be) frightened."> (be) frightened.</label></li><li><label class="inline-gap" data-item="6-9">He became famous after he <input type="text" class="inline" autocomplete="off" aria-label="Item 9: He became famous after he  (return) to Earth."> (return) to Earth.</label></li><li><label class="inline-gap" data-item="6-10">He <input type="text" class="inline" autocomplete="off" aria-label="Item 10: He  (not retire) from work."> (not retire) from work.</label></li><li><label class="inline-gap" data-item="6-11">He <input type="text" class="inline" autocomplete="off" aria-label="Item 11: He  (travel) internationally."> (travel) internationally.</label></li><li><label class="inline-gap" data-item="6-12">Later he <input type="text" class="inline" autocomplete="off" aria-label="Item 12: Later he  (work) for the air force."> (work) for the air force.</label></li><li><label class="inline-gap" data-item="6-13">He <input type="text" class="inline" autocomplete="off" aria-label="Item 13: He  (help) test aircraft."> (help) test aircraft.</label></li><li><label class="inline-gap" data-item="6-14">In 1968 his plane <input type="text" class="inline" autocomplete="off" aria-label="Item 14: In 1968 his plane  (crash)."> (crash).</label></li><li><label class="inline-gap" data-item="6-15">He <input type="text" class="inline" autocomplete="off" aria-label="Item 15: He  (die) aged 34."> (die) aged 34.</label></li>
+</ol>
+<div class="actions"></div>
+</section>
+<section id="task7" data-title="Writing"><span class="eyebrow">Writing</span><h2><span class="badge">7</span>Write five sentences about a memorable day. Use past simple and at least three movement verbs or expressions of time.</h2>
+<label class="answer-line">Your answer<textarea data-open="Your answer" class="notes" rows="3"></textarea></label>
+
+</section>
+<section aria-labelledby="self"><h2 id="self">I can …</h2><div id="self-check"></div></section>
+<div class="results" role="region" aria-label="Results">
+<p id="total" aria-live="polite"></p><button type="button" id="copy">Copy results</button>
+<span id="copy-status" role="status"></span><textarea id="export" readonly hidden aria-label="Results to copy"></textarea>
+</div></main><script>
+const keys = {"1": {"1": {"answers": ["rise"], "question": "Move upwards: ___"}, "2": {"answers": ["land"], "question": "Come down from the air: ___"}, "3": {"answers": ["climb"], "question": "Move higher using your hands and feet: ___"}, "4": {"answers": ["drop"], "question": "Let something fall: ___"}, "5": {"answers": ["jump"], "question": "Push yourself into the air using your legs: ___"}, "6": {"answers": ["lift"], "question": "Move something to a higher position: ___"}, "7": {"answers": ["take off"], "question": "Leave the ground and begin flying: ___"}, "8": {"answers": ["dive"], "question": "Enter water head first: ___"}, "9": {"answers": ["fall"], "question": "Move down towards the ground: ___"}}, "2": {"1": {"answers": ["over"], "question": "The wall was low, so my brother jumped … [towards / along / over] it."}, "2": {"answers": ["towards"], "question": "Walk … [backwards / towards / forward] the main square. The restaurant is on the left."}, "3": {"answers": ["out of"], "question": "We got … [out of / through / over] the car when we arrived."}, "4": {"answers": ["into"], "question": "I walked … [along / round and round / into] the room and sat opposite the interviewer."}, "5": {"answers": ["through"], "question": "It’s quicker to go … [forward / through / out of] the park if it’s open."}, "6": {"answers": ["backwards"], "question": "We couldn’t turn the car around, so we drove … [backwards / forwards / towards] down the track."}, "7": {"answers": ["round and round"], "question": "She can’t decide. She keeps going … [into / out of / round and round] in circles."}, "8": {"answers": ["along"], "question": "We went for a walk … [along / into / through] the path by the river."}}, "3": {"1": {"answers": ["into"], "question": "We went ___ a field."}, "2": {"answers": ["along"], "question": "We walked ___ the side of the field beside a wall."}, "3": {"answers": ["through"], "question": "The path led ___ a narrow gate."}, "4": {"answers": ["forward"], "question": "A friend stood still while I moved ___."}, "5": {"answers": ["out of"], "question": "We came ___ the field at the other end."}, "6": {"answers": ["backwards"], "question": "I stepped ___ to take a photo of the gate."}, "7": {"answers": ["over"], "question": "We climbed ___ a low wall."}, "8": {"answers": ["towards"], "question": "Finally, we headed ___ the village."}}, "4": {"1": {"answers": ["The plane from Madrid landed at 22.40 last night."], "question": "The plane from Madrid lands at 22.40. (night) → ___"}, "2": {"answers": ["The sun rose two hours ago."], "question": "The sun rises every morning. (two hours) → ___"}, "3": {"answers": ["Did you go on holiday in the summer?", "Did you go on holiday last summer?"], "question": "Do you go on holiday every year? (the summer) → ___"}, "4": {"answers": ["We had a family meal the day before yesterday."], "question": "We have a family meal every weekend. (day before yesterday) → ___"}, "5": {"answers": ["I didn’t climb trees when I was young.", "I did not climb trees when I was young."], "question": "I don’t climb trees. (I was young) → ___"}, "6": {"answers": ["My friends went clubbing three days ago."], "question": "My friends go clubbing. (three days) → ___"}, "7": {"answers": ["Did you spend time with relatives the other day?"], "question": "Do you spend time with relatives? (other day) → ___"}, "8": {"answers": ["We didn’t do housework on Tuesday.", "We did not do housework on Tuesday.", "We didn’t do housework last Tuesday.", "We did not do housework last Tuesday."], "question": "We don’t do housework during the week. (Tuesday) → ___"}}, "5": {"1": {"answers": ["landed"], "question": "Which verb has an extra syllable? [dived / dropped / landed / jumped] "}, "2": {"answers": ["lifted"], "question": "Which verb has an extra syllable? [lifted / booked / climbed / walked] "}, "3": {"answers": ["wanted"], "question": "Which verb has an extra syllable? [arrived / travelled / turned / wanted] "}, "4": {"answers": ["waited"], "question": "Which verb has an extra syllable? [waited / asked / looked / worked] "}, "5": {"answers": ["painted"], "question": "Which verb has an extra syllable? [called / played / painted / listened] "}, "6": {"answers": ["started"], "question": "Which verb has an extra syllable? [danced / helped / watched / started] "}}, "6": {"1": {"answers": ["became"], "question": "In April 1961 Yuri Gagarin ___ (become) the first human in space."}, "2": {"answers": ["took off"], "question": "His spacecraft Vostok 1 ___ (take off) early that morning."}, "3": {"answers": ["flew"], "question": "He ___ (fly) around the Earth once."}, "4": {"answers": ["parachuted"], "question": "He ___ (parachute) to the ground."}, "5": {"answers": ["didn’t land", "did not land"], "question": "He ___ (not land) at the planned location."}, "6": {"answers": ["finished"], "question": "He ___ (finish) the flight in a field."}, "7": {"answers": ["saw"], "question": "A farmer and his daughter ___ (see) him."}, "8": {"answers": ["were"], "question": "At first they ___ (be) frightened."}, "9": {"answers": ["returned"], "question": "He became famous after he ___ (return) to Earth."}, "10": {"answers": ["didn’t retire", "did not retire"], "question": "He ___ (not retire) from work."}, "11": {"answers": ["travelled", "traveled"], "question": "He ___ (travel) internationally."}, "12": {"answers": ["worked"], "question": "Later he ___ (work) for the air force."}, "13": {"answers": ["helped"], "question": "He ___ (help) test aircraft."}, "14": {"answers": ["crashed"], "question": "In 1968 his plane ___ (crash)."}, "15": {"answers": ["died"], "question": "He ___ (die) aged 34."}}};
+const selfStatements = ["describe movement", "talk about finished past events"];
+const selfOptions = ['Very well', 'Quite well', 'More practice'];
+const tasks = new Map(Array.from(document.querySelectorAll('section[data-title]:has(.actions)'), section => [Number(section.id.slice(4)), { section, items: [] }]));
+const total = document.querySelector('#total');
+const exportBox = document.querySelector('#export');
+const copyStatus = document.querySelector('#copy-status');
+
+function element(tag, value = '', className = '') {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  node.className = className;
+  return node;
+}
+
+function register(task, index, field, inputs, answers, question) {
+  const feedback = element('span', '', 'feedback');
+  feedback.id = `feedback-${task}-${index}`;
+  field.append(feedback);
+  inputs.forEach(input => input.setAttribute('aria-describedby', feedback.id));
+  const read = inputs[0].type === 'radio'
+    ? () => inputs.find(input => input.checked)?.value || ''
+    : () => inputs[0].value.trim();
+  const item = { index, field, inputs, answers, question, feedback, read, status: 'unchecked' };
+  const entry = tasks.get(task);
+  entry.items.push(item);
+  inputs.forEach(input => input.addEventListener('input', () => {
+    paint(item, 'unchecked');
+    updateSummary();
+  }));
+}
+
+function radioOptions(group, options, container) {
+  return options.map(option => {
+    const label = element('label');
+    const radio = element('input');
+    radio.type = 'radio';
+    radio.name = group;
+    radio.value = option;
+    label.append(radio, document.createTextNode(option));
+    container.append(label);
+    return radio;
+  });
+}
+
+function normalized(value) {
+  return value.toLowerCase().replace(/[‘’]/g, "'").replace(/\bdon't\b/g, 'do not')
+    .replace(/[.,!?]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function paint(item, status) {
+  item.status = status;
+  item.field.dataset.status = status;
+  item.feedback.textContent = {
+    unchecked: '', right: 'Correct.', wrong: `Correct answer: ${item.answers[0]}`, blank: 'Unanswered.'
+  }[status];
+  item.inputs.forEach(input => input.setAttribute('aria-invalid', String(status === 'wrong')));
+}
+
+function check(task) {
+  task.items.forEach(item => {
+    const value = normalized(item.read());
+    const matches = item.answers.some(answer => normalized(answer) === value);
+    paint(item, value === '' ? 'blank' : matches ? 'right' : 'wrong');
+  });
+  updateSummary();
+}
+
+function reset(task) {
+  for (const item of task.items) {
+    for (const input of item.inputs) {
+      if (input.type === 'radio') input.checked = false;
+      else input.value = '';
+    }
+    paint(item, 'unchecked');
+  }
+  task.items[0].inputs[0].focus();
+  updateSummary();
+}
+
+function stats(task) {
+  const right = task.items.filter(item => item.status === 'right').length;
+  const empty = task.items.filter(item => !item.read()).length;
+  const unchecked = task.items.filter(item => item.read() && item.status === 'unchecked').length;
+  const count = task.items.length;
+  return { right, count, empty, unchecked };
+}
+
+function formatStats({ right, count, empty, unchecked }) {
+  return `${right}/${count} correct · ${empty} unanswered · ${unchecked} entered but unchecked`;
+}
+
+function totals() {
+  const sum = { right: 0, count: 0, empty: 0, unchecked: 0 };
+  for (const task of tasks.values()) {
+    const result = stats(task);
+    for (const key of Object.keys(sum)) sum[key] += result[key];
+  }
+  return sum;
+}
+
+function updateSummary() {
+  for (const task of tasks.values()) task.score.textContent = formatStats(stats(task));
+  total.textContent = `Total · ${formatStats(totals())}`;
+  exportBox.hidden = true;
+  copyStatus.textContent = '';
+}
+
+function report() {
+  const lines = ['3.1 Homework', `Total · ${formatStats(totals())}`];
+  for (const [number, task] of tasks) {
+    lines.push('', `Exercise ${number} · ${task.section.dataset.title} · ${formatStats(stats(task))}`);
+    for (const item of task.items) {
+      if (item.status === 'wrong') lines.push(`  ${item.index}. ${item.question} | Your answer: ${item.read()} | Correct answer: ${item.answers[0]}`);
+      else if (!item.read()) lines.push(`  ${item.index}. Unanswered`);
+      else if (item.status === 'unchecked') lines.push(`  ${item.index}. Unchecked | Your answer: ${item.read()}`);
+    }
+  }
+  const ratings = selfStatements.map((prompt, index) => {
+    const value = document.querySelector(`input[name="self-${index}"]:checked`)?.value;
+    return value ? `  I can ${prompt} · ${value}` : '';
+  }).filter(Boolean);
+  if (ratings.length) lines.push('', 'Self-assessment', ...ratings);
+  for (const el of document.querySelectorAll('[data-open]')) lines.push('', el.dataset.open + ': ' + (el.value.trim() || '(unanswered)')); return lines.join('\n');
+}
+
+
+for (const field of document.querySelectorAll('[data-item]')) {
+  const [number, item] = field.dataset.item.split('-');
+  const {answers, question} = keys[number][item];
+  register(Number(number), item, field, Array.from(field.querySelectorAll('input,select')), answers, question);
+}
+
+  selfStatements.forEach((prompt, index) => {
+    const group = element('fieldset', '', 'self-row');
+    const options = element('div', '', 'choices');
+    group.append(element('legend', prompt), options);
+    radioOptions(`self-${index}`, selfOptions, options).forEach(input => input.addEventListener('change', updateSummary));
+    document.querySelector('#self-check').append(group);
+  });
+
+  for (const task of tasks.values()) {
+    const checkButton = element('button', 'Check answers');
+    const resetButton = element('button', 'Try again', 'secondary');
+    checkButton.type = resetButton.type = 'button';
+    checkButton.addEventListener('click', () => check(task));
+    resetButton.addEventListener('click', () => reset(task));
+    task.score = element('span', '', 'feedback');
+    task.score.setAttribute('aria-live', 'polite');
+    task.section.querySelector('.actions').append(checkButton, resetButton, task.score);
+  }
+
+  document.querySelector('#copy').addEventListener('click', async () => {
+    const value = report();
+    try {
+      await navigator.clipboard.writeText(value);
+      copyStatus.textContent = 'Results copied.';
+    } catch {
+      exportBox.hidden = false;
+      exportBox.value = value;
+      exportBox.focus();
+      exportBox.select();
+      copyStatus.textContent = 'Select and copy the results below.';
+    }
+  });
+  updateSummary();
+</script></body></html>
