@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>City life · Vocabulary</title>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:880px;padding:24px 16px 80px;background:#fffcf5;color:#20232b;font:17px/1.48 Arial}header,section,footer{border:2px solid;border-radius:20px;box-shadow:5px 5px #20232b;padding:clamp(15px,4vw,32px);margin-bottom:28px;background:white}header{background:#ffe66d}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(34px,6vw,54px);letter-spacing:-2px}h2,b{color:#284ed8}nav{display:flex;gap:8px}a,button{background:#242730;color:white;border:0;border-radius:10px;padding:12px 16px;font:bold 16px Arial;cursor:pointer;text-decoration:none}button+button{background:#dde6ff;color:#203990;margin-left:8px}label{display:block;padding:13px 0;border-bottom:1px solid #e6e5e0}select,input,textarea{font:inherit;width:100%;padding:10px;border:1px solid #858a97;border-radius:8px;background:white;color:#21242c;margin-top:6px}small,output{display:block;font-weight:bold;margin:6px 0;color:#9e3821}.ok{color:#126242}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}.grid label{background:#edf1ff;border-radius:12px;padding:15px}.bank{background:#fff4bb;border-radius:10px;padding:12px}.actions{margin-top:20px}footer{background:#dde6ff}textarea{height:240px}</style>
+<header><b>2.3 &nbsp; / &nbsp; VOCABULARY</b><h1>City life</h1><p>Phrases with <i>on</i> and a vocabulary review</p><nav><a href="#t1">1</a><a href="#t2">2</a><a href="#t3">3</a><a href="#t4">4</a><a href="#t5">5</a></nav></header><main></main><footer><h2>Your results</h2><p id="score" aria-live="polite"></p><button id="copy">Copy results</button><textarea hidden aria-label="Results"></textarea></footer>
+<script>
+const phrases=['on TV','on the left','on business','on public transport','on holiday','on the internet','on time','on the way'];
+const tasks=[
+['What does it mean?','Match each clue to a phrase.',phrases,['online','during the journey','the opposite of “on the right”','away for a break at the beach','shown on television','arriving at the agreed time','by bus, tram or metro','travelling for work'],[5,7,1,4,0,6,3,2]],
+['In conversation','Type a phrase with <i>on</i> from Exercise 1 in each gap.',phrases,[
+'Can you buy some bread ___ home?<br>Of course. No problem.',
+'Where’s your partner?<br>He’s away ___. He has an important meeting in Brussels.',
+'How do I get to your house?<br>Walk down Princess Street towards the church. It’s ___, opposite the bank on your right.',
+'Do you want to go by car?<br>No, let’s go ___. It’s quicker.',
+'Aren’t your parents at home?<br>No, they’re ___ in Majorca.'],[7,2,1,3,4]],
+['In the street','Complete each group in alphabetical order. Use each word once.',['statue','street performer','safe','market place','crowded','pavement artist'],['Adjectives · ___, dirty, dull, huge, lively, …','Adjectives · … huge, lively, ___','People · ___, souvenir seller, street cleaner, …','People · … souvenir seller, street cleaner, ___','Places and things · ___, parking space, pedestrian area, …','Places and things · … rubbish, stall, ___'],[4,2,5,1,3,0]],
+['Household objects','Choose a heading for each group. What else could you add to each one?',['things to clean with','things in the bathroom','things in the bedroom','things to light when it gets dark','things in the kitchen','things in the sitting room'],['Chest of drawers · duvet · wardrobe · sheet','Dishwasher · cooker · microwave oven · pan','Mirror · tap · towel · washbasin','Carpet · satellite TV','Cloth · dustpan and brush','Candle'],[2,4,1,5,0,3]],
+['Phrases and definitions','Complete the missing half of each pair.',['on business','positioned on the right-hand side','on the way','checking news and information online'],['on the internet → ___','___ → for work reasons','on the right → ___','___ → travelling towards a place'],[3,0,1,2]]];
+const all=[],clean=s=>s.trim().toLowerCase().replace(/[.!?]+$/,'').replace(/\s+/g,' ');
+tasks.forEach(([title,tip,opts,qs,key],i)=>{
+const box=document.createElement('section');box.id='t'+(i+1);document.querySelector('main').append(box);
+box.innerHTML='<h2>'+(i+1)+' · '+title+'</h2><p>'+tip+'</p>'+(i===1?'<p class="bank">'+phrases.join(' · ')+'</p>':'')+'<div class="'+([2,3].includes(i)?'grid':'')+'">'+qs.map((q,j)=>'<label><b>'+(j+1)+'</b> '+q+(i===1?'<input autocomplete="off" spellcheck="false">':'<select><option value="">Choose…</option>'+opts.map(o=>'<option>'+o+'</option>').join('')+'</select>')+'<small></small></label>').join('')+'</div><div class="actions"><button>Check</button><button>Try again</button><output></output></div>';
+const rows=[...box.querySelectorAll('input,select')].map((el,j)=>{
+const answer=opts[key[j]],msg=el.nextElementSibling;
+const ok=()=>[answer,...(i===1&&j===4?['on vacation']:[])].includes(clean(el.value));
+el.oninput=()=>{msg.textContent='';box.querySelector('output').textContent='';summary()};
+return {el,ok,msg,answer,id:(i+1)+'.'+(j+1)}});
+all.push(...rows);
+box.querySelector('button').onclick=()=>{rows.forEach(({el,ok,msg,answer})=>{msg.className=ok()?'ok':'';msg.textContent=ok()?'✓ Correct':el.value.trim()?'Answer: '+answer:'Try this one first.'});box.querySelector('output').textContent=rows.filter(r=>r.ok()).length+' / '+rows.length;summary()};
+box.querySelector('button+button').onclick=()=>{rows.forEach(r=>{if(!r.ok())r.el.value='';r.msg.textContent=''});box.querySelector('output').textContent='';summary();(rows.find(r=>!r.ok())||rows[0]).el.focus()}
+});
+const score=document.querySelector('#score'),copy=document.querySelector('#copy'),area=document.querySelector('textarea');
+function summary(){score.textContent=all.filter(r=>r.el.value.trim()).length+' of '+all.length+' completed';copy.textContent='Copy results';area.hidden=true}
+summary();copy.onclick=async()=>{const result='City life 2.3 · '+all.filter(r=>r.ok()).length+'/'+all.length+'\n'+all.map(r=>r.id+' '+(r.el.value||'…')+(r.ok()?' ✓':' ✗')).join('\n');try{await navigator.clipboard.writeText(result);copy.textContent='Copied!'}catch{area.hidden=false;area.value=result;area.select();copy.textContent='Select and copy below'}}
+</script></html>
