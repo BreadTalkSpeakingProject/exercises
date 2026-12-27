@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dining Out Vocabulary</title>
+<style>
+:root{--ink:#252528;--paper:#fffdf6;--yellow:#ffe66d;--blue:#284ed8;--pale:#e2e8ff;--pink:#ffe1dc;--green:#196d43;--red:#a3262e;--muted:#62636b;--stroke:#dedddd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--yellow);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button,input,select,a{touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}main{max-width:1040px;margin:auto;padding:30px 22px 56px}h1{font-size:clamp(2rem,4.7vw,3.55rem);line-height:1.04;color:var(--blue);margin:14px 0 25px;letter-spacing:-.055em}h2{font-size:clamp(1.3rem,2.4vw,1.8rem);letter-spacing:-.035em;margin:0;line-height:1.15}p{margin:0}nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px}nav a{text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:8px 11px;font-weight:650;font-size:.86rem}nav a:hover{background:var(--pale)}.overview{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:17px 18px;box-shadow:4px 4px var(--ink)}.summary{flex:1;min-width:190px}.summary strong{font-size:1.1rem}.summary span{color:var(--muted);font-size:.87rem}.meter{height:9px;border-radius:20px;background:#e6e5e3;margin-top:8px;overflow:hidden}.meter div{height:100%;width:0;background:var(--blue);transition:width .25s}.btn{border:0;border-radius:9px;background:var(--blue);color:white;padding:11px 16px;cursor:pointer;font-weight:720;min-height:44px}.btn:hover{background:#1837b4}.secondary{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink)}.secondary:hover{background:var(--pale)}.task{background:var(--paper);border:2px solid var(--ink);box-shadow:5px 5px var(--ink);border-radius:20px;margin:27px 0 34px;padding:24px;scroll-margin-top:14px}.heading{display:flex;align-items:center;gap:12px;margin-bottom:12px}.num{display:grid;place-items:center;min-width:42px;height:42px;border-radius:10px;background:var(--ink);color:#fff;font-size:1.15rem;font-weight:800}.instruction{color:var(--muted);margin:0 0 20px}.rows{display:grid;gap:9px}.row{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(160px,35%);align-items:center;gap:10px;background:#f4f4f2;border-radius:12px;padding:12px 14px;min-height:65px;border:1px solid transparent}.row:nth-child(odd){background:#f0f3ff}.row.correct{background:#e8f7ed;border-color:#68a988}.row.wrong{background:#fff0ef;border-color:#d98e8e}.row.unanswered{background:#fff5d6;border-color:#e3c66e}.index{font-weight:750;color:#6b6d79;font-size:.85rem}.prompt{font-weight:530;overflow-wrap:anywhere}select,input{width:100%;min-height:44px;padding:8px 11px;background:white;color:var(--ink);border:1.5px solid #aeb2c0;border-radius:8px}select{cursor:pointer}.feedback{grid-column:2/-1;font-size:.87rem;line-height:1.45;color:var(--green)}.wrong .feedback{color:var(--red)}.unanswered .feedback{color:#785919}.feedback:empty{display:none}.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:17px}.score{margin-left:auto;font-size:.92rem;color:var(--muted);font-weight:650}.bank{display:flex;flex-wrap:wrap;gap:8px;padding:14px;background:var(--pale);border:1px solid #c9d2fa;border-radius:14px;margin-bottom:14px}.tile{background:white;border:1.5px solid #929bce;border-radius:8px;padding:9px 13px;color:var(--ink);cursor:grab;font-weight:650;min-height:42px}.tile[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}.tile.used{opacity:.42}.drop{padding:9px 12px;border:2px dashed #9aa8d8;border-radius:9px;background:white;min-height:45px;color:#686b80;text-align:left;cursor:pointer}.drop.filled{border-style:solid;border-color:#8896c9;color:var(--ink);font-weight:650}.drop.over{background:var(--pale)}.choices{display:flex;flex-direction:column;gap:7px}.choice{display:flex;gap:8px;align-items:center;background:white;border:1px solid #c4c5cc;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:.91rem;min-height:40px}.choice:has(input:checked){border-color:var(--blue);background:#e7edff}.choice input{width:17px;min-height:0;height:17px;flex:none;margin:0;accent-color:var(--blue)}.mc-row{grid-template-columns:30px minmax(0,1fr)}.mc-row .choices{grid-column:2}.footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-top:28px}.copy-alert{font-size:.89rem;font-weight:650;color:var(--ink)}dialog{width:min(720px,94vw);max-height:85vh;border:2px solid var(--ink);border-radius:14px;padding:20px;background:var(--paper)}dialog::backdrop{background:#0007}textarea{width:100%;height:55vh;border:1px solid #aaa;border-radius:7px;padding:12px;font:14px/1.5 ui-monospace,monospace;resize:vertical}dialog h2{margin-bottom:10px}dialog .actions{justify-content:flex-end}
+@media(min-width:760px){.mc-row .choices{flex-direction:row;flex-wrap:wrap}.choice{flex:1 1 29%}}
+@media(max-width:600px){main{padding:22px 12px 40px}.task{padding:16px;box-shadow:3px 3px var(--ink);margin:20px 0 27px}.row{grid-template-columns:25px minmax(0,1fr);padding:11px;gap:7px}.row>select,.row>input,.row>.drop{grid-column:2}.feedback{grid-column:2}.score{margin-left:0;width:100%}.overview{padding:13px}.overview .btn{width:100%}.bank{gap:6px;padding:10px}.tile{font-size:.88rem;padding:8px 10px}.heading{gap:9px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body><main><h1>Dining Out Vocabulary</h1>
+<div class="overview"><div class="summary"><strong id="total">0 / 36 points</strong><br><span id="status">No tasks checked yet</span><div class="meter" role="progressbar" aria-label="Overall correct answers" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div></div><button class="btn" id="copy-top">Copy Results</button></div>
+<nav id="nav" aria-label="Tasks"></nav><div id="tasks"></div>
+<div class="footer"><button class="btn" id="copy-bottom">Copy Results</button><span class="copy-alert" id="copy-alert" role="status"></span></div>
+</main><dialog id="copy-dialog"><h2>Copy your results</h2><p>Select and copy the text below.</p><textarea id="copy-text" readonly aria-label="Homework results"></textarea><div class="actions"><button class="btn secondary" id="close-dialog">Close</button></div></dialog>
+<script>
+"use strict";
+const tasks=[
+{title:"At the table",type:"select",instruction:"Match each definition with the right word or phrase.",bank:["garnish","cutlery","beer on tap","napkin","condiments","coaster"],items:[
+["A small mat that protects the table from a glass or cup.","coaster"],
+["The sauces and seasonings provided to add flavour to food.","condiments"],
+["Beer served directly from a keg rather than a bottle.","beer on tap"],
+["Knives, forks and spoons as a group.","cutlery"],
+["A piece of paper or cloth used to wipe your mouth while eating.","napkin"],
+["Something added to decorate a dish or drink, such as a lime wedge.","garnish"]]},
+{title:"Build the chunks",type:"drag",instruction:"Drag the endings into the matching boxes, or tap an ending and then tap a box. Tap a completed box again to clear it.",bank:["a special request","the bill","glassware","of drinks","on tap","a refill","service charge","drink"],items:[
+["offer a complimentary …","drink"],["settle …","the bill"],["replace chipped …","glassware"],["order a round …","of drinks"],["accommodate …","a special request"],["pay a …","service charge"],["serve beer …","on tap"],["ask for …","a refill"]]},
+{title:"A night out",type:"select",instruction:"Complete the sentences with the best phrase.",bank:["accommodated a special request","ordered a round of drinks","serve beer on tap","settled the bill","offered a complimentary drink","replaced the chipped glassware","asked for a refill","paid a service charge"],items:[
+["The staff noticed a broken edge on one of our glasses and immediately _____.","replaced the chipped glassware"],
+["The restaurant didn't normally make a dish without dairy, but they _____ for my friend.","accommodated a special request"],
+["We were ready to leave, so we _____ and went home.","settled the bill"],
+["I asked the bartender whether they _____ or only sell bottled beer.","serve beer on tap"],
+["Our drinks arrived warm, so the manager _____ to make up for the mistake.","offered a complimentary drink"],
+["My water glass was empty, so I _____.","asked for a refill"],
+["To celebrate his promotion, Mark _____ for everyone at the table.","ordered a round of drinks"],
+["An additional 10% was added to the total, so we _____ as well as paying for our food.","paid a service charge"]]},
+{title:"Choose the natural word",type:"choice",instruction:"Choose the word or phrase that best fits each situation.",items:[
+["You want something to wipe your mouth while eating.", "napkin",["tissue","napkin","coaster"],"At the table, a napkin (also called a serviette) is used for wiping your mouth."],
+["You need something to blow your nose.", "tissue",["garnish","serviette","tissue"],"A tissue is usually used for your nose."],
+["The fork is dirty and the knife is missing. What do you need?", "clean cutlery",["clean glassware","clean cutlery","fresh condiments"]],
+["The glass is damaged at the rim. How would you describe it?", "chipped glassware",["chipped glassware","a complimentary drink","a service charge"]],
+["Your glass has left a wet ring on the table. What would help?", "a coaster",["a garnish","cutlery","a coaster"]],
+["The bartender adds a sprig of mint to the cocktail for presentation.", "a garnish",["a garnish","a refill","a round of drinks"]]]},
+{title:"Recall the chunks",type:"type",instruction:"Type the missing word or words. Use the expressions from the lesson.",items:[
+["Could I ask for a _____ of water?","refill"],
+["We were offered a _____ drink because of the delay.","complimentary"],
+["Does this pub serve beer _____?","on tap"],
+["Let's settle the _____ before the bar closes.","bill"],
+["They managed to accommodate a special _____.","request"],
+["The restaurant adds a 12% _____ charge to every bill.","service"],
+["He ordered a _____ of drinks for the group.","round"],
+["The waiter replaced the chipped _____.","glassware"]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const state=tasks.map(t=>({answers:t.items.map(()=>""),checked:false,selected:""}));
+const normalize=s=>String(s).trim().toLowerCase().replace(/\s+/g," ").replace(/[.!?]+$/,"");
+const isCorrect=(t,i,answer)=>normalize(answer)===normalize(t.items[i][1]);
+const countAll=tasks.reduce((a,t)=>a+t.items.length,0);
+const names=["Match definitions","Build chunks","Complete sentences","Choose the word","Recall"];
+const el=id=>document.getElementById(id);
+function render(){
+ el("nav").innerHTML=tasks.map((t,i)=>'<a href="#task-'+(i+1)+'">'+(i+1)+'. '+esc(names[i])+'</a>').join("");
+ el("tasks").innerHTML=tasks.map((t,i)=>{
+ let bank=t.type==="drag"?'<div class="bank" aria-label="Phrase endings">'+t.bank.map(a=>'<button type="button" class="tile" draggable="true" data-tile="'+esc(a)+'" aria-pressed="false">'+esc(a)+'</button>').join("")+'</div>':"";
+ const rows=t.items.map((q,j)=>{
+ let control="";
+ if(t.type==="select")control='<select data-answer="'+j+'" aria-label="Answer '+(j+1)+'"><option value="">Choose…</option>'+t.bank.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("")+'</select>';
+ if(t.type==="drag")control='<button class="drop" type="button" data-drop="'+j+'" aria-label="Choose ending for question '+(j+1)+'">Choose an ending</button>';
+ if(t.type==="type")control='<input data-answer="'+j+'" type="text" autocomplete="off" spellcheck="false" aria-label="Answer '+(j+1)+'" placeholder="Type here">';
+ if(t.type==="choice")control='<div class="choices" role="group" aria-label="Answer '+(j+1)+'">'+q[2].map(x=>'<label class="choice"><input type="radio" name="q'+i+'-'+j+'" data-answer="'+j+'" value="'+esc(x)+'">'+esc(x)+'</label>').join("")+'</div>';
+ return '<div class="row '+(t.type==="choice"?"mc-row":"")+'" data-row="'+j+'"><span class="index">'+(j+1)+'.</span><span class="prompt">'+esc(q[0])+'</span>'+control+'<div class="feedback" aria-live="polite"></div></div>';
+ }).join("");
+ return '<section class="task" id="task-'+(i+1)+'" data-task="'+i+'"><div class="heading"><span class="num">'+(i+1)+'</span><h2>'+esc(t.title)+'</h2></div><p class="instruction">'+esc(t.instruction)+'</p>'+bank+'<div class="rows">'+rows+'</div><div class="actions"><button class="btn" type="button" data-check>Check answers</button><button class="btn secondary" type="button" data-retry>Try again</button><span class="score" aria-live="polite">Not checked</span></div></section>';
+ }).join("");
+ document.querySelectorAll(".task").forEach(bind);
+ updateTotal();
+}
+function stats(i){const t=tasks[i],s=state[i],answered=s.answers.filter(x=>normalize(x)!=="").length,correct=s.checked?s.answers.filter((x,j)=>isCorrect(t,j,x)).length:0;return {answered,correct,unanswered:t.items.length-answered,checked:s.checked,total:t.items.length};}
+function updateTotal(){const ss=tasks.map((_,i)=>stats(i));let correct=ss.reduce((a,s)=>a+s.correct,0), checked=ss.filter(s=>s.checked).length,unanswered=ss.reduce((a,s)=>a+s.unanswered,0);el("total").textContent=correct+" / "+countAll+" points";el("status").textContent=checked+" of "+tasks.length+" tasks checked · "+unanswered+" unanswered";const pct=Math.round(correct/countAll*100);el("bar").style.width=pct+"%";el("bar").parentElement.setAttribute("aria-valuenow",pct);}
+function clearValidation(i,section){state[i].checked=false;section.querySelectorAll(".row").forEach(row=>{row.classList.remove("correct","wrong","unanswered");row.querySelector(".feedback").textContent="";});section.querySelector(".score").textContent="Not checked";updateTotal();}
+function showDrag(i,section){const s=state[i];section.querySelectorAll("[data-tile]").forEach(b=>{b.classList.toggle("used",s.answers.includes(b.dataset.tile));b.setAttribute("aria-pressed",String(s.selected===b.dataset.tile));});section.querySelectorAll("[data-drop]").forEach(b=>{const a=s.answers[Number(b.dataset.drop)];b.textContent=a||"Choose an ending";b.classList.toggle("filled",Boolean(a));});}
+function assign(i,j,value,section){const s=state[i];if(value){const prior=s.answers.indexOf(value);if(prior>=0&&prior!==j)s.answers[prior]="";}s.answers[j]=value;s.selected="";showDrag(i,section);clearValidation(i,section);}
+function bind(section){const i=Number(section.dataset.task),t=tasks[i],s=state[i];
+ section.querySelectorAll("[data-answer]").forEach(control=>{const handler=()=>{s.answers[Number(control.dataset.answer)]=control.value;clearValidation(i,section);};control.addEventListener(control.type==="text"?"input":"change",handler);});
+ section.querySelectorAll("[data-tile]").forEach(b=>{b.addEventListener("click",()=>{s.selected=s.selected===b.dataset.tile?"":b.dataset.tile;showDrag(i,section);});b.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",b.dataset.tile);e.dataTransfer.effectAllowed="move";s.selected=b.dataset.tile;showDrag(i,section);});});
+ section.querySelectorAll("[data-drop]").forEach(b=>{const j=Number(b.dataset.drop);b.addEventListener("click",()=>{if(s.selected)assign(i,j,s.selected,section);else if(s.answers[j])assign(i,j,"",section);});b.addEventListener("dragover",e=>{e.preventDefault();b.classList.add("over");});b.addEventListener("dragleave",()=>b.classList.remove("over"));b.addEventListener("drop",e=>{e.preventDefault();b.classList.remove("over");let v=e.dataTransfer.getData("text/plain");if(t.bank.includes(v))assign(i,j,v,section);});});
+ section.querySelector("[data-check]").addEventListener("click",()=>check(i,section));
+ section.querySelector("[data-retry]").addEventListener("click",()=>retry(i,section));
+}
+function check(i,section){const t=tasks[i],s=state[i];s.checked=true;section.querySelectorAll(".row").forEach((row,j)=>{const a=s.answers[j],ok=isCorrect(t,j,a),empty=!normalize(a),f=row.querySelector(".feedback");row.classList.remove("correct","wrong","unanswered");row.classList.add(empty?"unanswered":ok?"correct":"wrong");f.textContent=empty?"Unanswered. Correct answer: "+t.items[j][1]:ok?"Correct.":"Correct answer: "+t.items[j][1]+".";if(t.items[j][3]&&!ok)f.textContent+=" "+t.items[j][3];});const v=stats(i);section.querySelector(".score").textContent=v.correct+" / "+v.total+" correct"+(v.unanswered?" · "+v.unanswered+" unanswered":"");updateTotal();}
+function retry(i,section){const t=tasks[i],s=state[i];s.answers.fill("");s.selected="";section.querySelectorAll("[data-answer]").forEach(c=>{if(c.type==="radio")c.checked=false;else c.value="";});if(t.type==="drag")showDrag(i,section);clearValidation(i,section);}
+function results(){let output=["Dining Out Vocabulary",""];let total=0;tasks.forEach((t,i)=>{const v=stats(i);total+=v.correct;output.push((i+1)+". "+t.title+": "+(v.checked?v.correct+"/"+v.total+" correct":"Not checked")+" | "+v.answered+"/"+v.total+" answered");t.items.forEach((q,j)=>{const a=state[i].answers[j];if(!normalize(a))output.push("  "+(j+1)+". Unanswered: "+q[0]+(v.checked?" | Correct: "+q[1]:""));else if(!v.checked)output.push("  "+(j+1)+". Unchecked: "+q[0]+" | Your answer: "+a);else if(!isCorrect(t,j,a))output.push("  "+(j+1)+". "+q[0]+" | Your answer: "+a+" | Correct: "+q[1]);});output.push("");});output.push("Total: "+total+"/"+countAll+" points (checked answers only)");return output.join("\n");}
+async function copyResults(){const output=results();try{if(!navigator.clipboard)throw Error("Clipboard unavailable");await navigator.clipboard.writeText(output);el("copy-alert").textContent="Results copied."; }catch(e){el("copy-text").value=output;const d=el("copy-dialog");if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");el("copy-text").focus();el("copy-text").select();el("copy-alert").textContent="Select and copy the results."}}
+el("copy-top").addEventListener("click",copyResults);el("copy-bottom").addEventListener("click",copyResults);el("close-dialog").addEventListener("click",()=>{const d=el("copy-dialog");if(typeof d.close==="function")d.close();else d.removeAttribute("open");});render();
+</script></body></html>
